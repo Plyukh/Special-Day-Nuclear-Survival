@@ -1,11 +1,12 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class InfoPanel : MonoBehaviour
 {
     [SerializeField] private Image icon;
-    [SerializeField] private Text nameText;
-    [SerializeField] private Text descriptionText;
+    [SerializeField] private TMP_Text nameText;
+    [SerializeField] private TMP_Text descriptionText;
 
     [SerializeField] private LanguageManager languageManager;
 
@@ -15,35 +16,13 @@ public class InfoPanel : MonoBehaviour
         {
             icon.sprite = iconInfo.icon;
         }
-        if(iconInfo.nameIcon != "")
+        if(iconInfo.nameIcon != "" || iconInfo.engNameIcon != "")
         {
-            if(languageManager.currentLanguage == Language.Russian)
-            {
-                nameText.text = iconInfo.nameIcon;
-            }
-            else if(languageManager.currentLanguage == Language.English)
-            {
-                nameText.text = iconInfo.engNameIcon;
-            }
-            else if (languageManager.currentLanguage == Language.Indonesian)
-            {
-                nameText.text = iconInfo.indonesianNameIcon;
-            }
+            nameText.text = iconInfo.LocalizedName(languageManager.currentLanguage);
         }
-        if(iconInfo.descriptionIcon != "")
+        if(iconInfo.descriptionIcon != "" || iconInfo.engDescriptionIcon != "")
         {
-            if (languageManager.currentLanguage == Language.Russian)
-            {
-                descriptionText.text = iconInfo.descriptionIcon;
-            }
-            else if (languageManager.currentLanguage == Language.English)
-            {
-                descriptionText.text = iconInfo.engDescriptionIcon;
-            }
-            else if (languageManager.currentLanguage == Language.Indonesian)
-            {
-                descriptionText.text = iconInfo.indonesianDescriptionIcon;
-            }
+            descriptionText.text = iconInfo.LocalizedDescription(languageManager.currentLanguage);
         }
     }
 }

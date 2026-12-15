@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -48,18 +49,11 @@ public class ExperienceSystem : MonoBehaviour
     {
         if (print)
         {
-            if (languageManager.currentLanguage == Language.Russian)
-            {
-                EventLog.Print("Вы получили " + value + " очков опыта", Color.green);
-            }
-            else if(languageManager.currentLanguage == Language.English)
-            {
-                EventLog.Print("You have gained " + value + " experience points", Color.green);
-            }
-            else if (languageManager.currentLanguage == Language.Indonesian)
-            {
-                EventLog.Print("Kamu telah mendapatkan " + value + " poin pengalaman", Color.green);
-            }
+            EventLog.Print(Localization.Format(languageManager.currentLanguage,
+                "Р’С‹ РїРѕР»СѓС‡РёР»Рё {0} РѕС‡РєРѕРІ РѕРїС‹С‚Р°",
+                "You have gained {0} experience points",
+                "Kamu telah mendapatkan {0} poin pengalaman",
+                value), Color.green);
             audioSource.Play();
         }
 
@@ -102,9 +96,12 @@ public class ExperienceSystem : MonoBehaviour
     {
         nextLvlXP = lvl * 1000;
 
+        if (xpSlider == null)
+            return;
+
         xpSlider.maxValue = nextLvlXP;
         xpSlider.value = currentXP;
-        xpSlider.transform.GetChild(1).GetComponent<Text>().text = currentXP + "/" + nextLvlXP;
+        xpSlider.transform.GetChild(1).GetComponent<TMP_Text>().text = currentXP + "/" + nextLvlXP;
     }
     public static void ActiveLvlSmallIcon()
     {

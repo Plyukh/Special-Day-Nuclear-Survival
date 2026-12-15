@@ -11,6 +11,16 @@ public class Perk : MonoBehaviour
     public string perkDescription;
     public string engPerkDescription;
     public string indonesianPerkDescription;
+
+    public string LocalizedName(Language language)
+    {
+        return Localization.T(language, perkName, engPerkName, indonesianPerkName);
+    }
+
+    public string LocalizedDescription(Language language)
+    {
+        return Localization.T(language, perkDescription, engPerkDescription, indonesianPerkDescription);
+    }
     public int id;
 
     public Sprite perkSprite;

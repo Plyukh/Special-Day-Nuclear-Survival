@@ -130,52 +130,23 @@ public class RepairObject : Interactable
                                 }
                             }
 
-                            if (languageManager.currentLanguage == Language.Russian)
-                            {
-                                EventLog.Print("Применение навыка \"" + CurrentSkill.ruName + "\" прошел успешно", Color.green);
-                            }
-                            else if (languageManager.currentLanguage == Language.English)
-                            {
-                                EventLog.Print("The skill \"" + CurrentSkill.engName + "\" was successfully applied", Color.green);
-                            }
-                            else if (languageManager.currentLanguage == Language.Indonesian)
-                            {
-                                EventLog.Print("Keterampilan \"" + CurrentSkill.indonesianName + "\" berhasil diterapkan", Color.green);
-                            }
+                            EventLog.Print(Localization.Format(languageManager.currentLanguage,
+                                "РџСЂРёРјРµРЅРµРЅРёРµ РЅР°РІС‹РєР° \"{0}\" РїСЂРѕС€Р»Рѕ СѓСЃРїРµС€РЅРѕ",
+                                "The skill \"{0}\" was successfully applied",
+                                "Keterampilan \"{0}\" berhasil diterapkan",
+                                CurrentSkill.LocalizedName(languageManager.currentLanguage)), Color.green);
                             ExperienceSystem.AddXP(25);
                             NextRepairObject(nextRepairObject[i], items[i]);
                             return;
                         }
                         else if (i == items.Length - 1 && points >= needSkill.points)
                         {
-                            if (languageManager.currentLanguage == Language.Russian)
-                            {
-                                EventLog.Print("Отсутствует предмет для починки", Color.red);
-                            }
-                            else if (languageManager.currentLanguage == Language.English)
-                            {
-                                EventLog.Print("Missing item to repair", Color.red);
-                            }
-                            else if (languageManager.currentLanguage == Language.Indonesian)
-                            {
-                                EventLog.Print("Item yang hilang untuk diperbaiki", Color.red);
-                            }
+                            EventLog.Print(Localization.T(languageManager.currentLanguage, "РћС‚СЃСѓС‚СЃС‚РІСѓРµС‚ РїСЂРµРґРјРµС‚ РґР»СЏ РїРѕС‡РёРЅРєРё", "Missing item to repair", "Item yang hilang untuk diperbaiki"), Color.red);
                             return;
                         }
                         else if (points < needSkill.points)
                         {
-                            if (languageManager.currentLanguage == Language.Russian)
-                            {
-                                EventLog.Print("Недостаточно навыка", Color.red);
-                            }
-                            else if (languageManager.currentLanguage == Language.English)
-                            {
-                                EventLog.Print("Not enough skill", Color.red);
-                            }
-                            else if (languageManager.currentLanguage == Language.Indonesian)
-                            {
-                                EventLog.Print("Tidak cukup keterampilan", Color.red);
-                            }
+                            EventLog.Print(Localization.T(languageManager.currentLanguage, "РќРµРґРѕСЃС‚Р°С‚РѕС‡РЅРѕ РЅР°РІС‹РєР°", "Not enough skill", "Keterampilan tidak cukup"), Color.red);
                             return;
                         }
                     }
@@ -192,85 +163,34 @@ public class RepairObject : Interactable
                                 break;
                             }
                         }
-                        if (languageManager.currentLanguage == Language.Russian)
-                        {
-                            EventLog.Print("Применение навыка \"" + CurrentSkill.ruName + "\" прошел успешно", Color.green);
-                        }
-                        else if (languageManager.currentLanguage == Language.English)
-                        {
-                            EventLog.Print("The skill \"" + CurrentSkill.engName + "\" was successfully applied", Color.green);
-                        }
-                        else if (languageManager.currentLanguage == Language.Indonesian)
-                        {
-                            EventLog.Print("Keterampilan \"" + CurrentSkill.indonesianName + "\" berhasil diterapkan", Color.green);
-                        }
+                        EventLog.Print(Localization.Format(languageManager.currentLanguage,
+                            "РџСЂРёРјРµРЅРµРЅРёРµ РЅР°РІС‹РєР° \"{0}\" РїСЂРѕС€Р»Рѕ СѓСЃРїРµС€РЅРѕ",
+                            "The skill \"{0}\" was successfully applied",
+                            "Keterampilan \"{0}\" berhasil diterapkan",
+                            CurrentSkill.LocalizedName(languageManager.currentLanguage)), Color.green);
                         ExperienceSystem.AddXP(25);
                         NextRepairObject(nextRepairObject[1]);
                         return;
                     }
                     else
                     {
-                        if (languageManager.currentLanguage == Language.Russian)
-                        {
-                            EventLog.Print("Недостаточно навыка", Color.red);
-                        }
-                        else if (languageManager.currentLanguage == Language.English)
-                        {
-                            EventLog.Print("Not enough skill", Color.red);
-                        }
-                        else if (languageManager.currentLanguage == Language.Indonesian)
-                        {
-                            EventLog.Print("Tidak cukup keterampilan", Color.red);
-                        }
+                        EventLog.Print(Localization.T(languageManager.currentLanguage, "РќРµРґРѕСЃС‚Р°С‚РѕС‡РЅРѕ РЅР°РІС‹РєР°", "Not enough skill", "Keterampilan tidak cukup"), Color.red);
                     }
                 }
             }
             else
             {
-                if (languageManager.currentLanguage == Language.Russian)
-                {
-                    EventLog.Print("Ничего не происходит", Color.red);
-                }
-                else if (languageManager.currentLanguage == Language.English)
-                {
-                    EventLog.Print("Nothing happens", Color.red);
-                }
-                else if (languageManager.currentLanguage == Language.Indonesian)
-                {
-                    EventLog.Print("Tidak terjadi apa-apa", Color.red);
-                }
+                EventLog.Print(Localization.T(languageManager.currentLanguage, "РќРёС‡РµРіРѕ РЅРµ РїСЂРѕРёСЃС…РѕРґРёС‚", "Nothing happens", "Tidak terjadi apa-apa"), Color.red);
             }
         }
         else
         {
-            if (languageManager.currentLanguage == Language.Russian)
-            {
-                EventLog.Print("Ничего не происходит", Color.red);
-            }
-            else if (languageManager.currentLanguage == Language.English)
-            {
-                EventLog.Print("Nothing happens", Color.red);
-            }
-            else if (languageManager.currentLanguage == Language.Indonesian)
-            {
-                EventLog.Print("Tidak terjadi apa-apa", Color.red);
-            }
+            EventLog.Print(Localization.T(languageManager.currentLanguage, "РќРёС‡РµРіРѕ РЅРµ РїСЂРѕРёСЃС…РѕРґРёС‚", "Nothing happens", "Tidak terjadi apa-apa"), Color.red);
         }
     }
 
     public override void Use()
     {
-        if (languageManager.currentLanguage == Language.Russian)
-        {
-            EventLog.Print("Вы уже починили это", Color.green);
-        }
-        else if (languageManager.currentLanguage == Language.English)
-        {
-            EventLog.Print("You've already fixed it", Color.green);
-        }
-        else if (languageManager.currentLanguage == Language.Indonesian)
-        {
-            EventLog.Print("Kamu sudah memperbaikinya", Color.green);
-        }
+        EventLog.Print(Localization.T(languageManager.currentLanguage, "Р’С‹ СѓР¶Рµ РїРѕС‡РёРЅРёР»Рё СЌС‚Рѕ", "You've already fixed it", "Kamu sudah memperbaikinya"), Color.green);
     }
 }

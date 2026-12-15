@@ -32,6 +32,16 @@ public class Skill : MonoBehaviour
     public string engDescription;
     public string indonesianDescription;
 
+    public string LocalizedName(Language language)
+    {
+        return Localization.T(language, ruName, engName, indonesianName);
+    }
+
+    public string LocalizedDescription(Language language)
+    {
+        return Localization.T(language, ruDescription, engDescription, indonesianDescription);
+    }
+
     private void Update()
     {
         points = attributePoints + lvlPoints + newPoints;

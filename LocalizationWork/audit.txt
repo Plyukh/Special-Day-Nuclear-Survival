@@ -1,0 +1,211 @@
+files: 252
+raw triples: 12805
+mod field hits: 23702
+unique: 5769
+missing english: 665
+missing russian: 84
+missing indonesian: 778
+english contains cyrillic: 1
+indonesian contains cyrillic: 5
+indonesian equals english (len>12): 34
+russian equals english latin (len>8): 0
+
+by group:
+answer: 1383
+answerFemale: 1352
+charName: 167
+desc: 24
+iconDesc: 19
+iconName: 17
+itemDesc: 76
+itemName: 78
+locName: 14
+npcFemale: 1112
+npcMale: 1149
+perkDesc: 20
+perkName: 20
+questDesc: 176
+questName: 62
+skillName: 20
+ui: 80
+
+---- missing english (up to 40) ----
+[answerFemale] RU=Кажется, я попала не на ту вечеринку. | ID= | \Scenes\Church.unity
+[answerFemale] RU=Ладно, это не мое дело. Прощай. | ID= | \Scenes\Bar.unity
+[npcFemale] RU=Извини, ты, наверное, к Епископу. Я привык сразу вырезать новеньких, извини. | ID= | \Scenes\Lighthouse.unity
+[npcFemale] RU=Я помню тебя! Тебя везем бесплатно. | ID= | \Scenes\Ship.unity
+[answer] RU=Может, ты все же расскажешь в чем дело? | ID= | \Scenes\Church.unity
+[answerFemale] RU=Давай обойдемся без цветов. Я подарю тебе любовь ничуть не хуже чем она. | ID= | \Scenes\Bar.unity
+[answerFemale] RU=Блядь! Как же вы заебали меня, конченные спермобаки! | ID= | \Scenes\Ship.unity
+[charName] RU=Майор | ID= | \Prefabs\Other\Canvas.prefab
+[answerFemale] RU=Понятно... Не буду вас беспокоить, всего доброго. | ID= | \Scenes\Mine.unity
+[answer] RU=Оно и к лучшему, я передумал жрать с тобой это дерьмо. | ID= | \Scenes\Lighthouse.unity
+[answerFemale] RU=Я не люблю разбираться в таких делах, удачи. | ID= | \Scenes\ChurchShelter.unity
+[npcMale] RU=Ладно, еще подождем, может быть, ситуация немного уляжется. Держи бабки, это за нас троих. | ID= | \Scenes\Lighthouse.unity
+[answerFemale] RU=Ебучий скамер, я набью тебе ебальник! | ID= | \Scenes\Bar.unity
+[npcFemale] RU=Ну что, передумала? | ID= | \Prefabs\Objects\Characters\NPC.prefab
+[npcMale] RU=Ты сам согласился играть. Деньги не возвращаю. | ID= | \Scenes\Bar.unity
+[answer] RU=Так тебе и нужно! | ID= | \Scenes\Lighthouse.unity
+[answer] RU=Я еще не говорил с ним, извини. | ID= | \Scenes\Lighthouse.unity
+[npcMale] RU=Ты самый обычный дилетант. Давай ты отойдешь, мне не о чем с тобой говорить. | ID= | \Scenes\Bar.unity
+[answer] RU=Сейчас я не имею такой суммы, вернемся к этому в другой раз. | ID= | \Scenes\Factory.unity
+[answer] RU=Солнечный свет. | ID= | \Scenes\ChurchShelter.unity
+[npcMale] RU=Нашел книгу? | ID= | \Scenes\ChurchShelter.unity
+[answerFemale] RU=Тогда поговорим об этом позже. | ID= | \Scenes\Dump.unity
+[answerFemale] RU=Давайте соблюдать субординацию! | ID= | \Scenes\Lighthouse.unity
+[npcMale] RU=А вот же он! Как я мог забыть? Вот растяпа! Проходи. | ID= | \Prefabs\Objects\Characters\NPC.prefab
+[answerFemale] RU=Палево. | ID= | \Scenes\ScienceCenter.unity
+[answer] RU=Я понял, подробности не нужны. | ID= | \Scenes\Lighthouse.unity
+[answer] RU=Все в порядке, я уже ухожу. | ID= | \Scenes\ScienceCenter.unity
+[answerFemale] RU=Нашла. | ID= | \Prefabs\Objects\Characters\NPC.prefab
+[npcMale] RU=Это не так! Ты думаешь, что я хочу подарить своей самой-самой сраный букетик из соседней клумбы?! Нет! Этот букет особенный... Эти цветы имеют иммунитет к радиации и находятся они в радиационной зоне. Я тоже иммунен к радиации. Сорвав этот букет - я докажу ей, что даже такой урод, как я, может проявить свои особенности, чтобы обрести себя. | ID= | \Scenes\Bar.unity
+[npcFemale] RU=Это информация совершенно... Ладно, чего уж там, все равно женщина ничего не поймет. Мы одна из научных групп, которые охотятся за объектами, которые представляют определенный интерес для науки, другими словами, РНО или Радиоационные Неопознанные Объекты. | ID= | \Scenes\Lighthouse.unity
+[npcMale] RU=Ааа, просто путешественник... Тогда послушай меня, путешественник. Ты же выслушаешь меня? Ты же хочешь меня выслушать, не так ли? | ID= | \Scenes\Lighthouse.unity
+[answerFemale] RU=Давай еще раз! | ID= | \Scenes\Bar.unity
+[answer] RU=Это развяжет тебе язык. | ID= | \Prefabs\Objects\Characters\NPC.prefab
+[answer] RU=Пиздец тебе. | ID= | \Prefabs\Objects\Characters\NPC.prefab
+[answer] RU=Буду так любезен. | ID= | \Scenes\Lighthouse.unity
+[npcFemale] RU=Это Черный Дембель, тот самый, из легенд. | ID= | \Scenes\Random Encounter 5.unity
+[answer] RU=Я забыл его. Вернусь, позже. | ID= | \Scenes\ScienceCenter.unity
+[answerFemale] RU=Каких белых?! Каких черных?! Ебаный рот... | ID= | \Scenes\Lighthouse.unity
+[answer] RU=Как же это глупо - мечтать восстановить этот металл. | ID= | \Scenes\Ship.unity
+[answerFemale] RU=Нет, не заблудилась. Я лучше пойду. | ID= | \Scenes\Random Encounter 2.unity
+
+---- missing russian (up to 40) ----
+[npcFemale] EN=Come back when you get there. | ID=Kembalilah saat kamu sampai di sana. | \Scenes\Motel.unity
+[answerFemale] EN=I won't let that happen. | ID=Aku tidak akan membiarkan itu terjadi. | \Scenes\Motel.unity
+[answer] EN=Thank you. | ID=Terima kasih. | \Scenes\Factory.unity
+[npcFemale] EN=That's it, that's it! Now get lost! You can say hi to her mom! Ha ha ha! | ID=Itu dia, itu dia! Sekarang pergilah! Anda bisa menyapa ibunya! Ha ha ha! | \Scenes\Motel.unity
+[npcMale] EN=Get out of here, scarecrow! | ID=Keluar dari sini, dasar orang-orangan sawah! | \Scenes\Motel.unity
+[npcMale] EN=Forget about the girl. | ID=Lupakan gadis itu. | \Scenes\Motel.unity
+[npcFemale] EN=Maybe we do, maybe we don't. | ID=Mungkin kita melakukannya, dan mungkin tidak. | \Scenes\Motel.unity
+[answerFemale] EN=The bastards! | ID=Bajingan itu! | \Scenes\Motel.unity
+[answer] EN=Yes, thank you, goodbye. | ID=Ya, terima kasih, selamat tinggal. | \Scenes\Motel.unity
+[npcFemale] EN=I wish you would have told me. There's this girl, but I can't remember where the key went. | ID=Saya akan langsung mengatakannya. Kami memiliki seorang gadis, tetapi saya tidak ingat ke mana perginya kuncinya. | \Scenes\Motel.unity
+[answer] EN=I'll pass it on. | ID=Aku akan menyampaikannya. | \Scenes\Motel.unity
+[answerFemale] EN=I'm looking for a girl. Maybe you have it? | ID=Aku sedang mencari seorang gadis. Mungkin Anda memilikinya? | \Scenes\Motel.unity
+[answerFemale] EN=Well, if you insist... | ID=Nah, jika Anda bersikeras... | \Scenes\Motel.unity
+[answerFemale] EN=Great idea! May I join you? | ID=Ide bagus! Bolehkah saya bergabung dengan Anda? | \Scenes\Motel.unity
+[answerFemale] EN=Found. | ID=Ditemukan. | \Scenes\Motel.unity
+[answer] EN=I'm leaving. | ID=Aku akan pergi. | \Scenes\Motel.unity
+[npcMale] EN=Did you find my memory? | ID=Apa kau menemukan ingatanku? | \Scenes\Motel.unity
+[answer] EN=Fuck you. | ID=Persetan denganmu. | \Scenes\Motel.unity
+[answerFemale] EN=I'll pass it on. | ID=Aku akan menyampaikannya. | \Scenes\Motel.unity
+[answerFemale] EN=Thank you. | ID=Terima kasih. | \Scenes\Factory.unity
+[npcFemale] EN=Hey, honey, what's up?! | ID=Hei, sayang, apa kabar?! | \Scenes\Motel.unity
+[npcMale] EN=You want me to tell you again, dummy? Get the fuck away from this place! | ID=Apakah Anda ingin mengulanginya, orang-orangan sawah? Enyahlah dari tempat ini! | \Scenes\Motel.unity
+[answerFemale] EN=It'll refresh your memory. | ID=Ini akan menyegarkan ingatan Anda. | \Scenes\Motel.unity
+[npcFemale] EN=Did you do all your chores? | ID=Sudahkah Anda melakukan semua bisnis Anda? | \Scenes\Motel.unity
+[answer] EN=Found. | ID=Ditemukan. | \Scenes\Motel.unity
+[answerFemale] EN=Thanks for the invitation. I'll be sure to stop by. | ID=Terima kasih atas undangannya. Aku pasti akan datang. | \Scenes\Motel.unity
+[answer] EN=I see. | ID=Sudah jelas. | \Scenes\Motel.unity
+[answerFemale] EN=I gotta run. | ID=Aku harus lari. | \Scenes\Motel.unity
+[answer] EN=I don't have anything else. | ID=Saya tidak punya apa-apa lagi. | \Scenes\Motel.unity
+[answer] EN=Great idea! May I join you? | ID=Ide bagus! Bolehkah saya bergabung dengan Anda? | \Scenes\Motel.unity
+[npcFemale] EN=Is the mother worried?! Ha ha ha! It's better for a mother not to know what will happen to her daughter! This little fool ran away, thinking that it was safe on the surface and that adventures awaited her! Ha ha ha! We'll rape her and then throw the pieces in the trash can! | ID=Apakah sang ibu khawatir?! Ha ha ha! Lebih baik seorang ibu tidak tahu apa yang akan terjadi pada putrinya! Si bodoh kecil ini melarikan diri, berpikir bahwa itu aman di permukaan dan petualangan menantinya! Ha ha ha! Kami akan memperkosanya, lalu kami akan membuang potongannya ke tempat sampah! | \Scenes\Motel.unity
+[answerFemale] EN=Pig. | ID=Babi. | \Scenes\Motel.unity
+[answerFemale] EN=Yes, I think I really got lost. | ID=Ya, saya pikir saya benar-benar tersesat. | \Scenes\Motel.unity
+[charName] EN=Raider 1 | ID=Raider 1 | \Scenes\Motel.unity
+[npcFemale] EN=There he is! How could I forget? What an asshole! Come on in. | ID=Dan ini dia! Bagaimana aku bisa lupa? Sungguh orang yang kikuk! Masuklah. | \Scenes\Motel.unity
+[answerFemale] EN=I'll teach you how to talk to girls. | ID=Aku akan mengajarimu cara berbicara dengan gadis-gadis. | \Scenes\Motel.unity
+[npcFemale] EN=Hey, sweetheart, lost at this late hour? | ID=Hei, sayang, apa kau tersesat di tengah malam ini? | \Scenes\Motel.unity
+[answerFemale] EN=I'd better go. | ID=Lebih baik aku pergi. | \Scenes\Motel.unity
+[answer] EN=Asshole. | ID=Brengsek. | \Scenes\Motel.unity
+[answer] EN=I won't let that happen. | ID=Aku tidak akan membiarkan itu terjadi. | \Scenes\Motel.unity
+
+---- missing indonesian (up to 60) ----
+[answerFemale] RU=Кажется, я попала не на ту вечеринку. | EN= | \Scenes\Church.unity
+[answerFemale] RU=Ладно, это не мое дело. Прощай. | EN= | \Scenes\Bar.unity
+[npcFemale] RU=Мои глаза не могут нарадоваться. Ты славно потрудилась, чтобы восстановить ее. | EN=My eyes can't get enough of it. You've worked really hard to restore it. | \Scenes\Dump.unity
+[npcFemale] RU=Извини, ты, наверное, к Епископу. Я привык сразу вырезать новеньких, извини. | EN= | \Scenes\Lighthouse.unity
+[npcFemale] RU=Я помню тебя! Тебя везем бесплатно. | EN= | \Scenes\Ship.unity
+[answer] RU=Может, ты все же расскажешь в чем дело? | EN= | \Scenes\Church.unity
+[answerFemale] RU=Давай обойдемся без цветов. Я подарю тебе любовь ничуть не хуже чем она. | EN= | \Scenes\Bar.unity
+[answerFemale] RU=Блядь! Как же вы заебали меня, конченные спермобаки! | EN= | \Scenes\Ship.unity
+[charName] RU=Майор | EN= | \Prefabs\Other\Canvas.prefab
+[answerFemale] RU=Понятно... Не буду вас беспокоить, всего доброго. | EN= | \Scenes\Mine.unity
+[answer] RU=Оно и к лучшему, я передумал жрать с тобой это дерьмо. | EN= | \Scenes\Lighthouse.unity
+[answerFemale] RU=Я не люблю разбираться в таких делах, удачи. | EN= | \Scenes\ChurchShelter.unity
+[npcMale] RU=Ладно, еще подождем, может быть, ситуация немного уляжется. Держи бабки, это за нас троих. | EN= | \Scenes\Lighthouse.unity
+[answerFemale] RU=Ебучий скамер, я набью тебе ебальник! | EN= | \Scenes\Bar.unity
+[npcFemale] RU=Ну что, передумала? | EN= | \Prefabs\Objects\Characters\NPC.prefab
+[npcMale] RU=Ты сам согласился играть. Деньги не возвращаю. | EN= | \Scenes\Bar.unity
+[answer] RU=Так тебе и нужно! | EN= | \Scenes\Lighthouse.unity
+[answer] RU=Я еще не говорил с ним, извини. | EN= | \Scenes\Lighthouse.unity
+[npcMale] RU=Ты самый обычный дилетант. Давай ты отойдешь, мне не о чем с тобой говорить. | EN= | \Scenes\Bar.unity
+[answerFemale] RU=Все правильно. Такова воля Божья. | EN=Everything is right. This is God's will. | \Scenes\Lighthouse.unity
+[answer] RU=Сейчас я не имею такой суммы, вернемся к этому в другой раз. | EN= | \Scenes\Factory.unity
+[answer] RU=Солнечный свет. | EN= | \Scenes\ChurchShelter.unity
+[npcMale] RU=Нашел книгу? | EN= | \Scenes\ChurchShelter.unity
+[answerFemale] RU=Тогда поговорим об этом позже. | EN= | \Scenes\Dump.unity
+[answerFemale] RU=Давайте соблюдать субординацию! | EN= | \Scenes\Lighthouse.unity
+[npcMale] RU=А вот же он! Как я мог забыть? Вот растяпа! Проходи. | EN= | \Prefabs\Objects\Characters\NPC.prefab
+[answerFemale] RU=Палево. | EN= | \Scenes\ScienceCenter.unity
+[npcMale] RU=Я рад, что ты согласен со мной, я даже перехотел тебя убивать. Тогда иди и скажи этому на выходе, что я заручился поддержкой. | EN=I'm glad you agree with me, I even stopped wanting to kill you. Then go and tell this one on the way out that I've enlisted support. | \Scenes\Lighthouse.unity
+[answer] RU=Я понял, подробности не нужны. | EN= | \Scenes\Lighthouse.unity
+[answer] RU=Все в порядке, я уже ухожу. | EN= | \Scenes\ScienceCenter.unity
+[answerFemale] RU=Нашла. | EN= | \Prefabs\Objects\Characters\NPC.prefab
+[answer] RU=Я сказал, что не буду отвечать на твои глупые вопросы! | EN=I said I won't answer your stupid questions! | \Scenes\Random Encounter 7.unity
+[answerFemale] RU=Договорились. | EN=Agreed. | \Scenes\Lighthouse.unity
+[npcFemale] RU=Мы бесконечно благодарны тебе, гладкокожий. Ты исполнила волю Природы, но тебе нужно оставить нас. | EN=We are eternally grateful to you, smooth-skinned. You have fulfilled the will of Nature, but you need to leave us. | \Scenes\ChurchShelter.unity
+[npcMale] RU=Это не так! Ты думаешь, что я хочу подарить своей самой-самой сраный букетик из соседней клумбы?! Нет! Этот букет особенный... Эти цветы имеют иммунитет к радиации и находятся они в радиационной зоне. Я тоже иммунен к радиации. Сорвав этот букет - я докажу ей, что даже такой урод, как я, может проявить свои особенности, чтобы обрести себя. | EN= | \Scenes\Bar.unity
+[npcFemale] RU=Это информация совершенно... Ладно, чего уж там, все равно женщина ничего не поймет. Мы одна из научных групп, которые охотятся за объектами, которые представляют определенный интерес для науки, другими словами, РНО или Радиоационные Неопознанные Объекты. | EN= | \Scenes\Lighthouse.unity
+[npcMale] RU=Ааа, просто путешественник... Тогда послушай меня, путешественник. Ты же выслушаешь меня? Ты же хочешь меня выслушать, не так ли? | EN= | \Scenes\Lighthouse.unity
+[ui] RU=Характеристики | EN=Specifications | \Scenes\CharecterCreator.unity
+[answerFemale] RU=Давай еще раз! | EN= | \Scenes\Bar.unity
+[answer] RU=Это развяжет тебе язык. | EN= | \Prefabs\Objects\Characters\NPC.prefab
+[answer] RU=Пиздец тебе. | EN= | \Prefabs\Objects\Characters\NPC.prefab
+[answer] RU=Буду так любезен. | EN= | \Scenes\Lighthouse.unity
+[npcFemale] RU=Это Черный Дембель, тот самый, из легенд. | EN= | \Scenes\Random Encounter 5.unity
+[answer] RU=Я забыл его. Вернусь, позже. | EN= | \Scenes\ScienceCenter.unity
+[answerFemale] RU=Каких белых?! Каких черных?! Ебаный рот... | EN= | \Scenes\Lighthouse.unity
+[answer] RU=Как же это глупо - мечтать восстановить этот металл. | EN= | \Scenes\Ship.unity
+[answerFemale] RU=Нет, не заблудилась. Я лучше пойду. | EN= | \Scenes\Random Encounter 2.unity
+[answerFemale] RU=Тех, кто похожи на людей? | EN= | \Scenes\Ship.unity
+[answer] RU=Извини, я не хотел тебя трогать. | EN= | \Scenes\ChurchShelter.unity
+[answer] RU=Ебаный рот. | EN= | \Scenes\Random Encounter 2.unity
+[answer] RU=Вот твой букет. | EN= | \Scenes\Bar.unity
+[npcFemale] RU=Sayangku, betapa kita telah berdosa... Kita seharusnya tidak melakukan ini. Tolong tinggalkan aku sendiri. | EN= | \Scenes\Bunker.unity
+[answerFemale] RU=Кажется я заблудилась. | EN= | \Prefabs\Objects\Characters\NPC.prefab
+[answerFemale] RU=Работодатель не виноват, что у него нет работы! | EN= | \Scenes\Lighthouse.unity
+[answerFemale] RU=Нет, ты права. Я запуталась, извини. | EN=No, you're right. I'm confused, I'm sorry. | \Scenes\Ship.unity
+[npcFemale] RU=Возможно... У меня завалялся гребной винт, но без аккумулятора он бесполезен. Найдешь мне аккумулятор - буду возить тебя бесплатно. Но для тебя, красотка, я сделаю исключение. | EN= | \Scenes\Ship.unity
+[npcFemale] RU=Дело в том, что этот букет находится под охраной каких-то уродов. Фанатики думают, что этот цветок не просто так пережил все невзгоды. Теперь у них целый культ вокруг этого букета. Мне нужна твоя помощь. Добудь мне это растение любым способом. А что ты будешь делать с этими уродами, то это меня не волнует. | EN= | \Scenes\Bar.unity
+[answerFemale] RU=Женщина. | EN= | \Scenes\ChurchShelter.unity
+[npcMale] RU=Ты правда хочешь меня выслушать? Ой, извини. Я снова начинаю быть неуверенным лопухом. Понимаешь, я очень сильно облучен, это видно по моей морде. Раньше, до того как это произошло, я был красавцем, а сейчас... Я до сих пор не могу себя принять таким. Я настоящий урод! | EN= | \Scenes\Bar.unity
+[npcMale] RU=Отчаливаем! | EN= | \Scenes\Ship.unity
+
+---- english has cyrillic (up to 30) ----
+[npcFemale] EN=Что тебе нужно? | RU=Что тебе нужно?
+
+---- indonesian equals english (up to 30) ----
+[answer] Mikhail Afanasievich Bulgakov.
+[answerFemale] Leo Nikolaevich Tolstoy.
+[answer] Peter Jackson.
+[answerFemale] Fyodor Mikhailovich Dostoevsky.
+[charName] The Scavenger
+[answer] Fyodor Mikhailovich Dostoevsky.
+[answerFemale] Anton Pavlovich Chekhov.
+[answer] Christopher Nolan.
+[perkName] The Scavenger
+[questName] Medic [XP: 3000]
+[answerFemale] Olivier Nakash.
+[answer] Olivier Nakash.
+[answerFemale] Mikhail Afanasievich Bulgakov.
+[answer] William Shakespeare.
+[answerFemale] Bernard Shaw.
+[itemName] First Aid Kit
+[answer] Leo Nikolaevich Tolstoy.
+[answerFemale] William Shakespeare.
+[itemName] Wasteland Rebel
+[answer] Alexander Sergeyevich Pushkin.
+[answerFemale] Wilkins Coffee?
+[answer] Bernard Shaw.
+[perkName] The Heartthrob
+[answerFemale] Frank Darabont.
+[charName] The Dead Raider 2
+[answerFemale] Peter Jackson.
+[answerFemale] Christopher Nolan.
+[answer] Anton Pavlovich Chekhov.
+[answer] Tennessee Williams.
+[answerFemale] Alexander Sergeyevich Pushkin.

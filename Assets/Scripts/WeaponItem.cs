@@ -139,18 +139,7 @@ public class WeaponItem : Item
 
                 if (character.tag == "Player")
                 {
-                    if(character.combatSystem.languageManager.currentLanguage == Language.Russian)
-                    {
-                        EventLog.Print("Промах!", Color.red);
-                    }
-                    else if (character.combatSystem.languageManager.currentLanguage == Language.English)
-                    {
-                        EventLog.Print("Miss!", Color.red);
-                    }
-                    else if (character.combatSystem.languageManager.currentLanguage == Language.Indonesian)
-                    {
-                        EventLog.Print("Nona!", Color.red);
-                    }
+                    EventLog.Print(Localization.T(character.combatSystem.languageManager.currentLanguage, "\u041F\u0440\u043E\u043C\u0430\u0445!", "Miss!", "Meleset!"), Color.red);
                 }
                 return;
             }

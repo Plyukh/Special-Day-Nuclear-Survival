@@ -29,6 +29,13 @@ public class DialogueNode
     public string engFemaleNPCText;
     public string indonesianFemaleNPCText;
     public Answer[] PlayerAnswer;
+
+    public string NpcText(bool male, Language language)
+    {
+        if (male)
+            return Localization.T(language, maleNPCText, engMaleNPCText, indonesianMaleNPCText);
+        return Localization.T(language, femaleNPCText, engFemaleNPCText, indonesianFemaleNPCText);
+    }
 }
 
 
@@ -42,6 +49,14 @@ public class Answer
     public string FemaleText;
     public string EngFemaleText;
     public string IndonesianFemaleText;
+
+    public string Line(bool male, Language language)
+    {
+        if (male)
+            return Localization.T(language, Text, EngText, IndonesianText);
+        return Localization.T(language, FemaleText, EngFemaleText, IndonesianFemaleText);
+    }
+
     public int ToNode;
     public int Quest;
     public int QuestPart;

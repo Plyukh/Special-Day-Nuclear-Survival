@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,32 +14,21 @@ public class Blueprint : MonoBehaviour
     {
         transform.GetChild(1).GetComponent<Image>().sprite = blueprintItem.itemSprite;
         transform.GetChild(2).GetComponent<Image>().sprite = blueprintItem.itemTypeSprite;
-        if (languageManager.currentLanguage == Language.Russian)
-        {
-            transform.GetChild(1).GetChild(0).GetComponent<Text>().text = blueprintItem.itemName;
-        }
-        else if (languageManager.currentLanguage == Language.English)
-        {
-            transform.GetChild(1).GetChild(0).GetComponent<Text>().text = blueprintItem.englishItemName;
-        }
-        else if (languageManager.currentLanguage == Language.Indonesian)
-        {
-            transform.GetChild(1).GetChild(0).GetComponent<Text>().text = blueprintItem.indonesianItemName;
-        }
+        transform.GetChild(1).GetChild(0).GetComponent<TMP_Text>().text = blueprintItem.LocalizedName(languageManager.currentLanguage);
 
         if (blueprintItem.stack)
         {
-            transform.GetChild(3).GetComponent<Text>().text = blueprintItem.number.ToString();
+            transform.GetChild(3).GetComponent<TMP_Text>().text = blueprintItem.number.ToString();
         }
         else
         {
-            transform.GetChild(3).GetComponent<Text>().text = "";
+            transform.GetChild(3).GetComponent<TMP_Text>().text = "";
         }
     }
 
     public void UpdateNumberText()
     {
         int newAmmo = Mathf.RoundToInt(blueprintItem.number / 4 + blueprintItem.number);
-        transform.GetChild(3).GetComponent<Text>().text = newAmmo.ToString();
+        transform.GetChild(3).GetComponent<TMP_Text>().text = newAmmo.ToString();
     }
 }

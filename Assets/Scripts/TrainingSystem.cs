@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -42,7 +43,7 @@ public class TrainingSystem : MonoBehaviour
 
     [SerializeField] private Button nextButton;
 
-    [SerializeField] private Text descriptionText;
+    [SerializeField] private TMP_Text descriptionText;
 
     [SerializeField] private Interactable[] interactableObjects;
 
@@ -76,7 +77,7 @@ public class TrainingSystem : MonoBehaviour
                 {
                     for (int y = 0; y < interactableObjects[trainingParts[0].interactableObjectIndexActiveF[x]].transform.parent.parent.parent.parent.parent.parent.GetChild(5).childCount; y++)
                     {
-                        interactableObjects[trainingParts[0].interactableObjectIndexActiveF[x]].transform.parent.parent.parent.parent.parent.parent.GetChild(5).GetChild(y).GetComponent<Outline>().OutlineWidth = 0;
+                        OutlineVisibility.Hide(interactableObjects[trainingParts[0].interactableObjectIndexActiveF[x]].transform.parent.parent.parent.parent.parent.parent.GetChild(5).GetChild(y).GetComponent<Outline>());
                     }
                 }
                 interactableObjects[trainingParts[0].interactableObjectIndexActiveF[x]].training = true;
@@ -409,22 +410,11 @@ public class TrainingSystem : MonoBehaviour
                             playerDialoguePrefab.interactable = false;
                         }
 
-                        if(languageManager.currentLanguage == Language.Russian)
-                        {
-                            descriptionText.text = trainingParts[i].Description[0];
-                        }
-                        else if(languageManager.currentLanguage == Language.English)
-                        {
-                            descriptionText.text = trainingParts[i].EngDescription[0];
-                        }
-                        else if (languageManager.currentLanguage == Language.Indonesian)
-                        {
-                            descriptionText.text = trainingParts[i].IndonesianDescription[0];
-                        }
+                        descriptionText.text = trainingParts[i].Line(0, languageManager.currentLanguage);
                         currentDescriptionIndex = j;
                         return;
                     }
-                    else if (descriptionText.text == trainingParts[i].Description[j] || descriptionText.text == trainingParts[i].EngDescription[j] || descriptionText.text == trainingParts[i].IndonesianDescription[j])
+                    else if (descriptionText.text == trainingParts[i].Line(j, languageManager.currentLanguage))
                     {
                         // Last Description
                         if (j + 1 == trainingParts[i].Description.Length - 1)
@@ -615,7 +605,7 @@ public class TrainingSystem : MonoBehaviour
                                     {
                                         for (int y = 0; y < interactableObjects[trainingParts[i].interactableObjectIndexActiveT[x]].transform.parent.parent.parent.parent.parent.parent.GetChild(5).childCount; y++)
                                         {
-                                            interactableObjects[trainingParts[i].interactableObjectIndexActiveT[x]].transform.parent.parent.parent.parent.parent.parent.GetChild(5).GetChild(y).GetComponent<Outline>().OutlineWidth = 2;
+                                            OutlineVisibility.Show(interactableObjects[trainingParts[i].interactableObjectIndexActiveT[x]].transform.parent.parent.parent.parent.parent.parent.GetChild(5).GetChild(y).GetComponent<Outline>(), 2f);
                                         }
                                     }
                                     interactableObjects[trainingParts[i].interactableObjectIndexActiveT[x]].training = false;
@@ -633,7 +623,7 @@ public class TrainingSystem : MonoBehaviour
                                     {
                                         for (int y = 0; y < interactableObjects[trainingParts[i].interactableObjectIndexActiveF[x]].transform.parent.parent.parent.parent.parent.parent.GetChild(5).childCount; y++)
                                         {
-                                            interactableObjects[trainingParts[i].interactableObjectIndexActiveF[x]].transform.parent.parent.parent.parent.parent.parent.GetChild(5).GetChild(y).GetComponent<Outline>().OutlineWidth = 0;
+                                            OutlineVisibility.Hide(interactableObjects[trainingParts[i].interactableObjectIndexActiveF[x]].transform.parent.parent.parent.parent.parent.parent.GetChild(5).GetChild(y).GetComponent<Outline>());
                                         }
                                     }
                                     interactableObjects[trainingParts[i].interactableObjectIndexActiveF[x]].training = true;
@@ -647,18 +637,7 @@ public class TrainingSystem : MonoBehaviour
                         }
                         else
                         {
-                            if (languageManager.currentLanguage == Language.Russian)
-                            {
-                                descriptionText.text = trainingParts[i].Description[currentDescriptionIndex + 1];
-                            }
-                            else if (languageManager.currentLanguage == Language.English)
-                            {
-                                descriptionText.text = trainingParts[i].EngDescription[currentDescriptionIndex + 1];
-                            }
-                            else if (languageManager.currentLanguage == Language.Indonesian)
-                            {
-                                descriptionText.text = trainingParts[i].IndonesianDescription[currentDescriptionIndex + 1];
-                            }
+                            descriptionText.text = trainingParts[i].Line(currentDescriptionIndex + 1, languageManager.currentLanguage);
                             currentDescriptionIndex = j + 1;
                             return;
                         }
@@ -683,20 +662,20 @@ public class TrainingSystem : MonoBehaviour
     {
         complete = true;
 
-        // Завершение части квеста, если нужно
+        // Р—Р°РІРµСЂС€РµРЅРёРµ С‡Р°СЃС‚Рё РєРІРµСЃС‚Р°, РµСЃР»Рё РЅСѓР¶РЅРѕ
         if (CompleteQuest)
         {
             questSystem.CompletePart(12, 0);
         }
 
-        // Разрешить передвижение игрока
+        // Р Р°Р·СЂРµС€РёС‚СЊ РїРµСЂРµРґРІРёР¶РµРЅРёРµ РёРіСЂРѕРєР°
         player.characterMovement.canMove = true;
 
-        // Сброс состояний тренировки
+        // РЎР±СЂРѕСЃ СЃРѕСЃС‚РѕСЏРЅРёР№ С‚СЂРµРЅРёСЂРѕРІРєРё
         dragAndDrop.training = false;
         dragAndDrop.trainingSteal = false;
 
-        // Включение интерактивности кнопок
+        // Р’РєР»СЋС‡РµРЅРёРµ РёРЅС‚РµСЂР°РєС‚РёРІРЅРѕСЃС‚Рё РєРЅРѕРїРѕРє
         var buttons = new[]
         {
         inventoryButton, stealthButton, craftButton, characterButton,
@@ -710,7 +689,7 @@ public class TrainingSystem : MonoBehaviour
             button.interactable = true;
         }
 
-        // Обработка интерактивных объектов
+        // РћР±СЂР°Р±РѕС‚РєР° РёРЅС‚РµСЂР°РєС‚РёРІРЅС‹С… РѕР±СЉРµРєС‚РѕРІ
         foreach (var obj in interactableObjects)
         {
             if (obj.Outline != null)
@@ -728,7 +707,7 @@ public class TrainingSystem : MonoBehaviour
                         var outline = outlineParent.GetChild(i).GetComponent<Outline>();
                         if (outline != null)
                         {
-                            outline.OutlineWidth = 2;
+                            OutlineVisibility.Show(outline, 2f);
                         }
                     }
                 }
@@ -737,7 +716,7 @@ public class TrainingSystem : MonoBehaviour
             obj.training = false;
         }
 
-        // Сохранение и отключение объекта
+        // РЎРѕС…СЂР°РЅРµРЅРёРµ Рё РѕС‚РєР»СЋС‡РµРЅРёРµ РѕР±СЉРµРєС‚Р°
         saveScript.Save();
         gameObject.SetActive(false);
     }
@@ -851,6 +830,14 @@ public class TrainingSystem : MonoBehaviour
         public string[] Description;
         public string[] EngDescription;
         public string[] IndonesianDescription;
+
+        public string Line(int index, Language language)
+        {
+            string russian = Description != null && index < Description.Length ? Description[index] : "";
+            string english = EngDescription != null && index < EngDescription.Length ? EngDescription[index] : "";
+            string indonesian = IndonesianDescription != null && index < IndonesianDescription.Length ? IndonesianDescription[index] : "";
+            return Localization.T(language, russian, english, indonesian);
+        }
 
         public Room Room;
 

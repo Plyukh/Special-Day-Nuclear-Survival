@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
@@ -9,52 +10,70 @@ public class DialogueSystem : MonoBehaviour
     [SerializeField] private Map map;
     [SerializeField] private QuestSystem questSystem;
     [SerializeField] private GameObject lockPickingIcon;
-    private Camera dialogueCamera;
     private Character player;
 
-    [SerializeField] private Text NPCText;
+    [SerializeField] private TMP_Text NPCText;
     [SerializeField] private GameObject dialogueGrid;
     [SerializeField] private Button dialogueButton;
     [SerializeField] private GameObject skipButton;
     [SerializeField] private GameObject sexObject;
 
-    [SerializeField] private Text NPCName;
-    [SerializeField] private Text PlayerName;
+    [SerializeField] private TMP_Text NPCName;
+    [SerializeField] private TMP_Text PlayerName;
 
     private Dialogue currentDialogue;
 
     public bool skip;
 
+    static DialogueSystem activeInstance;
+    static int lastClosedFrame = -1;
+
+    public bool IsDialogueOpen => transform.childCount > 0 && transform.GetChild(0).gameObject.activeInHierarchy;
+    public static bool IsAnyDialogueOpen => activeInstance != null && activeInstance.IsDialogueOpen;
+    public static bool WasClosedThisFrame => lastClosedFrame == Time.frameCount;
+
+    private void OnEnable()
+    {
+        activeInstance = this;
+    }
+
+    private void OnDisable()
+    {
+        if (activeInstance == this)
+            activeInstance = null;
+    }
+
     public void StartDialogue()
     {
-        dialogueCamera = GameObject.FindGameObjectWithTag("Dialogue Camera").GetComponent<Camera>();
+        activeInstance = this;
         player = GameObject.FindGameObjectWithTag("Player").GetComponent<Character>();
         PlayerName.text = player.characterName;
     }
 
     public void StartDialogue(GameObject parent, Dialogue dialogue)
     {
+        activeInstance = this;
+        if (player == null)
+        {
+            GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+            if (playerObj != null)
+                player = playerObj.GetComponent<Character>();
+        }
+        if (player != null && player.characterMovement != null)
+        {
+            player.characterMovement.StopMovement();
+            player.characterMovement.canMove = false;
+        }
+
         Camera.main.GetComponent<CameraZoom>().OnPlayerPosition();
         Camera.main.GetComponent<CameraZoom>().OnPointerObject();
 
-        if(languageManager.currentLanguage == Language.Russian)
-        {
-            NPCName.text = dialogue.transform.parent.GetComponent<Character>().characterName;
-        }
-        else if (languageManager.currentLanguage == Language.English)
-        {
-            NPCName.text = dialogue.transform.parent.GetComponent<Character>().engCharacterName;
-        }
-        else if (languageManager.currentLanguage == Language.Indonesian)
-        {
-            NPCName.text = dialogue.transform.parent.GetComponent<Character>().indonesianCharacterName;
-        }
+        Character speaker = dialogue.transform.parent.GetComponent<Character>();
+        NPCName.text = speaker.LocalizedName(languageManager.currentLanguage);
 
         currentDialogue = dialogue;
 
-        dialogueCamera.transform.SetParent(parent.transform);
-        dialogueCamera.transform.localPosition = new Vector3(0, 0, 0);
-        dialogueCamera.transform.localRotation = Quaternion.Euler(0, 0, 0);
+        PortraitCameras.BeginDialogue(parent.transform);
 
         transform.GetChild(0).gameObject.SetActive(true);
 
@@ -74,36 +93,8 @@ public class DialogueSystem : MonoBehaviour
             Destroy(dialogueGrid.transform.GetChild(i).gameObject);
         }
 
-        if (player.male)
-        {
-            if (languageManager.currentLanguage == Language.Russian)
-            {
-                StartCoroutine(DialogueTextCoroutine(currentDialogue.nodes[currentDialogue.currentNode].maleNPCText));
-            }
-            else if (languageManager.currentLanguage == Language.English)
-            {
-                StartCoroutine(DialogueTextCoroutine(currentDialogue.nodes[currentDialogue.currentNode].engMaleNPCText));
-            }
-            else if (languageManager.currentLanguage == Language.Indonesian)
-            {
-                StartCoroutine(DialogueTextCoroutine(currentDialogue.nodes[currentDialogue.currentNode].indonesianMaleNPCText));
-            }
-        }
-        else
-        {
-            if (languageManager.currentLanguage == Language.Russian)
-            {
-                StartCoroutine(DialogueTextCoroutine(currentDialogue.nodes[currentDialogue.currentNode].femaleNPCText));
-            }
-            else if (languageManager.currentLanguage == Language.English)
-            {
-                StartCoroutine(DialogueTextCoroutine(currentDialogue.nodes[currentDialogue.currentNode].engFemaleNPCText));
-            }
-            else if (languageManager.currentLanguage == Language.Indonesian)
-            {
-                StartCoroutine(DialogueTextCoroutine(currentDialogue.nodes[currentDialogue.currentNode].indonesianFemaleNPCText));
-            }
-        }
+        DialogueNode nodeData = currentDialogue.nodes[currentDialogue.currentNode];
+        StartCoroutine(DialogueTextCoroutine(nodeData.NpcText(player.male, languageManager.currentLanguage)));
     }
 
     public void SkipDialogue()
@@ -119,6 +110,8 @@ public class DialogueSystem : MonoBehaviour
 
     void EndDialogue(int node, bool aggressive = false)
     {
+        lastClosedFrame = Time.frameCount;
+
         if (aggressive)
         {
             player.characterMovement.MoveToCombat();
@@ -126,6 +119,7 @@ public class DialogueSystem : MonoBehaviour
 
         player.characterMovement.canMove = true;
         Camera.main.GetComponent<CameraZoom>().OnExitObject();
+        PortraitCameras.EndDialogue();
 
         currentDialogue.currentNode = node;
         transform.GetChild(0).gameObject.SetActive(false);
@@ -133,8 +127,12 @@ public class DialogueSystem : MonoBehaviour
 
     public void CloseDialogueWindow()
     {
-        player.characterMovement.canMove = true;
+        lastClosedFrame = Time.frameCount;
+
+        if (player != null && player.characterMovement != null)
+            player.characterMovement.canMove = true;
         Camera.main.GetComponent<CameraZoom>().OnExitObject();
+        PortraitCameras.EndDialogue();
 
         transform.GetChild(0).gameObject.SetActive(false);
     }
@@ -166,7 +164,7 @@ public class DialogueSystem : MonoBehaviour
     void KillCharacter(HealthSystem healthSystem)
     {
         healthSystem.ApplyDamage(1000, Body.Torso, DamageType.Blunt);
-        if (healthSystem.GetComponent<Character>().characterName == "”ÒÚ‡‚¯ËÈ ÃÓˇÍ")
+        if (healthSystem.GetComponent<Character>().characterName == "–£—Å—Ç–∞–≤—à–∏–π –ú–æ—Ä—è–∫")
         {
             //googlePlayAchievements.UnlockAchievement(5);
         }
@@ -240,7 +238,15 @@ public class DialogueSystem : MonoBehaviour
 
     void LoadScene(string sceneName, Fog fog)
     {
-        map.PlayerMapPoint.transform.position = fog.transform.position;
+        if (fog != null)
+        {
+            map.PlayerMapPoint.transform.position = fog.transform.position;
+            Button fogButton = fog.GetComponent<Button>();
+            if (fogButton != null)
+            {
+                map.lastCell = fogButton;
+            }
+        }
         saveScript.SaveToSettings();
         saveScript.GetComponent<SceneManagerScript>().LoadScene(sceneName);
     }
@@ -262,7 +268,7 @@ public class DialogueSystem : MonoBehaviour
             {
                 Button button = Instantiate(dialogueButton, dialogueGrid.transform);
                 button.onClick.AddListener(AddSound);
-                Text textDialogue = button.transform.GetChild(1).GetComponent<Text>();
+                TMP_Text textDialogue = button.transform.GetChild(1).GetComponent<TMP_Text>();
 
                 Skills skill = currentDialogue.nodes[currentDialogue.currentNode].PlayerAnswer[i].Skill;
                 int skillCheck = currentDialogue.nodes[currentDialogue.currentNode].PlayerAnswer[i].SkillCheck;
@@ -286,50 +292,12 @@ public class DialogueSystem : MonoBehaviour
 
                 if (skillCheck > 0)
                 {
-                    if(languageManager.currentLanguage == Language.Russian)
-                    {
-                        button.transform.GetChild(1).GetComponent<Text>().text = "[" + player.FindSkill(skill).ruName + " " + (player.FindSkill(skill).points + dopPoints) + "/" + skillCheck + "] ";
-                    }
-                    else if (languageManager.currentLanguage == Language.English)
-                    {
-                        button.transform.GetChild(1).GetComponent<Text>().text = "[" + player.FindSkill(skill).engName + " " + (player.FindSkill(skill).points + dopPoints) + "/" + skillCheck + "] ";
-                    }
-                    else if (languageManager.currentLanguage == Language.Indonesian)
-                    {
-                        button.transform.GetChild(1).GetComponent<Text>().text = "[" + player.FindSkill(skill).indonesianName + " " + (player.FindSkill(skill).points + dopPoints) + "/" + skillCheck + "] ";
-                    }
+                    string skillName = player.FindSkill(skill).LocalizedName(languageManager.currentLanguage);
+                    button.transform.GetChild(1).GetComponent<TMP_Text>().text = "[" + skillName + " " + (player.FindSkill(skill).points + dopPoints) + "/" + skillCheck + "] ";
                 }
 
-                if (player.male)
-                {
-                    if (languageManager.currentLanguage == Language.Russian)
-                    {
-                        textDialogue.text += currentDialogue.nodes[currentDialogue.currentNode].PlayerAnswer[i].Text;
-                    }
-                    else if (languageManager.currentLanguage == Language.English)
-                    {
-                        textDialogue.text += currentDialogue.nodes[currentDialogue.currentNode].PlayerAnswer[i].EngText;
-                    }
-                    else if (languageManager.currentLanguage == Language.Indonesian)
-                    {
-                        textDialogue.text += currentDialogue.nodes[currentDialogue.currentNode].PlayerAnswer[i].IndonesianText;
-                    }
-                }
-                else
-                {
-                    if (languageManager.currentLanguage == Language.Russian)
-                    {
-                        textDialogue.text += currentDialogue.nodes[currentDialogue.currentNode].PlayerAnswer[i].FemaleText;
-                    }
-                    else if (languageManager.currentLanguage == Language.English)
-                    {
-                        textDialogue.text += currentDialogue.nodes[currentDialogue.currentNode].PlayerAnswer[i].EngFemaleText;
-                    }
-                    else if (languageManager.currentLanguage == Language.Indonesian)
-                    {
-                        textDialogue.text += currentDialogue.nodes[currentDialogue.currentNode].PlayerAnswer[i].IndonesianFemaleText;
-                    }
-                }
+                Answer answer = currentDialogue.nodes[currentDialogue.currentNode].PlayerAnswer[i];
+                textDialogue.text += answer.Line(player.male, languageManager.currentLanguage);
 
                 for (int j = 0; j < button.transform.GetChild(0).childCount; j++)
                 {
@@ -338,12 +306,12 @@ public class DialogueSystem : MonoBehaviour
                         button.transform.GetChild(0).GetChild(j).gameObject.SetActive(true);
                         if (currentDialogue.nodes[currentDialogue.currentNode].PlayerAnswer[i].answerType == AnswerType.Quest)
                         {
-                            button.transform.GetChild(1).GetComponent<Text>().color = Color.yellow;
+                            button.transform.GetChild(1).GetComponent<TMP_Text>().color = Color.yellow;
                             button.transform.GetChild(0).GetChild(j).GetComponent<Image>().color = Color.yellow;
                         }
                         else
                         {
-                            button.transform.GetChild(1).GetComponent<Text>().color = Color.white;
+                            button.transform.GetChild(1).GetComponent<TMP_Text>().color = Color.white;
                             button.transform.GetChild(0).GetChild(j).GetComponent<Image>().color = Color.white;
                         }
                         break;

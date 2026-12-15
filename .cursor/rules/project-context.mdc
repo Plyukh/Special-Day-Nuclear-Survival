@@ -1,0 +1,21 @@
+---
+description: Карта проекта Special Day и обязанность читать docs/agent перед изменениями
+alwaysApply: true
+---
+
+# Special Day: Nuclear Survival
+
+Unity 6000.7.0f1, URP 17.7, Android (target SDK 36). Продукт `Special Day: Nuclear Survival`, компания Poor Folk, версия в `ProjectSettings` — 1.1.3. Игровой код — `Assets/Scripts` (глобальный namespace, без asmdef). Сцены — `Assets/Scenes`.
+
+Не менять вендорный код: `Assets/StompyRobot`, `Assets/TextMesh Pro`, `Assets/ExternalDependencyManager`, `Assets/Plugins`, `Assets/_Assets`.
+
+Перед нетривиальной задачей прочитай нужный файл и следуй ему:
+
+- Системы и связи: `docs/agent/architecture.md`
+- Сцены и PlayerPrefs: `docs/agent/persistence.md`
+- Как менять код: `docs/agent/conventions.md`
+- Оглавление: `docs/agent/README.md`
+
+Если меняешь ключи сохранений, список сцен в билде, роль класса или жёсткую привязку UI — обнови соответствующий документ в том же изменении.
+
+Не переименовывай сцену `CharecterCreator`, ключи `PlayerPrefs` и публичные сериализованные поля без миграции. Опечатки в API (`radiactive`, `UpdateStot`, `PlayerMapPotionIndex`, `TakeEquppedWeapon`) — часть контракта сцен и сохранений.

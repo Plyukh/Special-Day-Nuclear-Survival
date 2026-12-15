@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -88,13 +89,29 @@ public class HealthSystem : MonoBehaviour
         }
     }
 
+    Camera worldCamera;
+    Slider trackedHpSlider;
+    RectTransform hpBarRect;
+    Transform hpAnchor;
+
     private void Update()
     {
         if(tag == "NPC" && hpSlider != null && hpSlider.gameObject.activeInHierarchy)
         {
-            RectTransform rect = hpSlider.transform.parent.parent.parent.GetComponent<RectTransform>();
-            rect.position = Camera.main.WorldToScreenPoint(gameObject.transform.GetChild(0).position);
-            rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, rect.anchoredPosition.y);
+            if (worldCamera == null)
+                worldCamera = Camera.main;
+            if (worldCamera == null)
+                return;
+
+            if (trackedHpSlider != hpSlider)
+            {
+                trackedHpSlider = hpSlider;
+                hpBarRect = hpSlider.transform.parent.parent.parent.GetComponent<RectTransform>();
+                hpAnchor = transform.GetChild(0);
+            }
+
+            hpBarRect.position = worldCamera.WorldToScreenPoint(hpAnchor.position);
+            hpBarRect.anchoredPosition = new Vector2(hpBarRect.anchoredPosition.x, hpBarRect.anchoredPosition.y);
         }
     }
 
@@ -340,18 +357,11 @@ public class HealthSystem : MonoBehaviour
                 health = maxHealth;
             }
 
-            if (character.combatSystem.languageManager.currentLanguage == Language.Russian)
-            {
-                EventLog.Print(character.characterName + " восстанавливает здоровье на " + heal, Color.green);
-            }
-            else if (character.combatSystem.languageManager.currentLanguage == Language.English)
-            {
-                EventLog.Print(character.characterName + " restores health by " + heal, Color.green);
-            }
-            else if (character.combatSystem.languageManager.currentLanguage == Language.Indonesian)
-            {
-                EventLog.Print(character.characterName + " memulihkan kesehatan dengan " + heal, Color.green);
-            }
+            EventLog.Print(Localization.Format(character.combatSystem.languageManager.currentLanguage,
+                "{0} \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u0442 \u0437\u0434\u043E\u0440\u043E\u0432\u044C\u0435 \u043D\u0430 {1}",
+                "{0} restores health by {1}",
+                "{0} memulihkan kesehatan sebesar {1}",
+                character.characterName, heal), Color.green);
         }
         else if(healRad > 0)
         {
@@ -361,18 +371,11 @@ public class HealthSystem : MonoBehaviour
                 GetComponent<Radiation>().currentRad = 0;
             }
 
-            if (character.combatSystem.languageManager.currentLanguage == Language.Russian)
-            {
-                EventLog.Print(character.characterName + " вывел радиацию на " + healRad, Color.green);
-            }
-            else if (character.combatSystem.languageManager.currentLanguage == Language.English)
-            {
-                EventLog.Print(character.characterName + " increased the radiation by " + healRad, Color.green);
-            }
-            else if (character.combatSystem.languageManager.currentLanguage == Language.Indonesian)
-            {
-                EventLog.Print(character.characterName + " meningkatkan radiasi sebesar " + healRad, Color.green);
-            }
+            EventLog.Print(Localization.Format(character.combatSystem.languageManager.currentLanguage,
+                "{0} \u0432\u044B\u0432\u0435\u043B \u0440\u0430\u0434\u0438\u0430\u0446\u0438\u044E \u043D\u0430 {1}",
+                "{0} reduces radiation by {1}",
+                "{0} mengurangi radiasi sebesar {1}",
+                character.characterName, healRad), Color.green);
         }
 
         heal = -1;
@@ -397,18 +400,11 @@ public class HealthSystem : MonoBehaviour
     {
         health = maxHealth;
 
-        if (character.combatSystem.languageManager.currentLanguage == Language.Russian)
-        {
-            EventLog.Print(character.characterName + " восстанавливает здоровье", Color.green);
-        }
-        else if (character.combatSystem.languageManager.currentLanguage == Language.English)
-        {
-            EventLog.Print(character.characterName + " restores health", Color.green);
-        }
-        else if (character.combatSystem.languageManager.currentLanguage == Language.Indonesian)
-        {
-            EventLog.Print(character.characterName + " memulihkan kesehatan", Color.green);
-        }
+        EventLog.Print(Localization.Format(character.combatSystem.languageManager.currentLanguage,
+            "{0} \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u0442 \u0437\u0434\u043E\u0440\u043E\u0432\u044C\u0435",
+            "{0} restores health",
+            "{0} memulihkan kesehatan",
+            character.characterName), Color.green);
 
         heal = -1;
 
@@ -514,25 +510,26 @@ public class HealthSystem : MonoBehaviour
     {
         for (int i = 0; i < skins.transform.childCount; i++)
         {
-            skins.transform.GetChild(i).GetComponent<Outline>().OutlineWidth = 2;
+            OutlineVisibility.Show(skins.transform.GetChild(i).GetComponent<Outline>(), 2f);
         }
     }
     public void ActiveSteathOutline(bool value)
     {
-        if (value)
+        for (int i = 0; i < skins.transform.childCount; i++)
         {
-            for (int i = 0; i < skins.transform.childCount; i++)
+            Outline outline = skins.transform.GetChild(i).GetComponent<Outline>();
+            if (outline == null)
+                continue;
+
+            if (value)
             {
-                skins.transform.GetChild(i).GetComponent<Outline>().OutlineColor = Color.red;
-                skins.transform.GetChild(i).GetComponent<Outline>().OutlineWidth = 2;
+                outline.OutlineColor = Color.red;
+                OutlineVisibility.Show(outline, 2f);
             }
-        }
-        else
-        {
-            for (int i = 0; i < skins.transform.childCount; i++)
+            else
             {
-                skins.transform.GetChild(i).GetComponent<Outline>().OutlineColor = Color.white;
-                skins.transform.GetChild(i).GetComponent<Outline>().OutlineWidth = 0;
+                outline.OutlineColor = Color.white;
+                OutlineVisibility.Hide(outline);
             }
         }
     }
@@ -546,14 +543,14 @@ public class HealthSystem : MonoBehaviour
             dopHpSlider.maxValue = maxHealth / 2;
             dopHpSlider.value = health / 2;
 
-            hpSlider.transform.parent.parent.GetChild(2).GetComponent<Text>().text = health + "/" + maxHealth;
+            hpSlider.transform.parent.parent.GetChild(2).GetComponent<TMP_Text>().text = health + "/" + maxHealth;
         }
         else
         {
             hpSlider.maxValue = maxHealth;
             hpSlider.value = health;
 
-            hpSlider.transform.GetChild(1).GetComponent<Text>().text = health + "/" + maxHealth;
+            hpSlider.transform.GetChild(1).GetComponent<TMP_Text>().text = health + "/" + maxHealth;
         }
     }
     public void UpdateButton()
@@ -577,13 +574,13 @@ public class HealthSystem : MonoBehaviour
                     }
                 }
             }
-            healButton.transform.GetChild(2).GetChild(1).GetComponent<Text>().text = character.Inventory.medicineSlot.item.number.ToString();
+            healButton.transform.GetChild(2).GetChild(1).GetComponent<TMP_Text>().text = character.Inventory.medicineSlot.item.number.ToString();
         }
         else
         {
             healButton.interactable = false;
             healButton.transform.GetChild(1).GetComponent<Image>().sprite = doctorSprite;
-            healButton.transform.GetChild(2).GetChild(1).GetComponent<Text>().text = "0";
+            healButton.transform.GetChild(2).GetChild(1).GetComponent<TMP_Text>().text = "0";
         }
     }
     public void UpdatePerks(Skills skill)
@@ -652,7 +649,7 @@ public class HealthSystem : MonoBehaviour
 public class PlayerDeath
 {
     public GameObject window;
-    public Text deathText;
+    public TMP_Text deathText;
     public string[] texts;
     public string[] engTexts;
     public string[] indonesianTexts;
@@ -660,17 +657,8 @@ public class PlayerDeath
     public void RandomText(Character character)
     {
         int random = Random.Range(0, texts.Length);
-        if (character.combatSystem.languageManager.currentLanguage == Language.Russian)
-        {
-            deathText.text = texts[random];
-        }
-        else if (character.combatSystem.languageManager.currentLanguage == Language.English)
-        {
-            deathText.text = engTexts[random];
-        }
-        else if (character.combatSystem.languageManager.currentLanguage == Language.Indonesian)
-        {
-            deathText.text = indonesianTexts[random];
-        }
+        string english = engTexts != null && random < engTexts.Length ? engTexts[random] : "";
+        string indonesian = indonesianTexts != null && random < indonesianTexts.Length ? indonesianTexts[random] : "";
+        deathText.text = Localization.T(character.combatSystem.languageManager.currentLanguage, texts[random], english, indonesian);
     }
 }

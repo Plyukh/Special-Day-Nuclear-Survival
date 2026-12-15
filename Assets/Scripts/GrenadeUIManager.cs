@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -55,14 +56,14 @@ public class GrenadeUIManager : MonoBehaviour
                 }
             }
             grenadeButton.transform.GetChild(1).GetComponent<RectTransform>().sizeDelta = newSize;
-            grenadeButton.transform.GetChild(2).GetChild(1).GetComponent<Text>().text = character.Inventory.grenadeSlot.item.number.ToString();
+            grenadeButton.transform.GetChild(2).GetChild(1).GetComponent<TMP_Text>().text = character.Inventory.grenadeSlot.item.number.ToString();
         }
         else
         {
             grenadeButton.interactable = false;
             grenadeButton.transform.GetChild(1).GetComponent<Image>().sprite = grenadeSprite;
             grenadeButton.transform.GetChild(1).GetComponent<RectTransform>().sizeDelta = baseSize;
-            grenadeButton.transform.GetChild(2).GetChild(1).GetComponent<Text>().text = "0";
+            grenadeButton.transform.GetChild(2).GetChild(1).GetComponent<TMP_Text>().text = "0";
         }
     }
 }

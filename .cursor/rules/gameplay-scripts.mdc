@@ -1,0 +1,19 @@
+---
+description: Ограничения при правке игровых скриптов Special Day
+globs: Assets/Scripts/**/*.cs
+alwaysApply: false
+---
+
+# Скрипты `Assets/Scripts`
+
+Сверяйся с `docs/agent/conventions.md` и `docs/agent/persistence.md`.
+
+- Игрок — тег `Player`. NPC — тег `NPC`. Поиск через `FindGameObjectWithTag` / `FindFirstObjectByType` — существующий стиль, не вводи сервис-локатор заново и не вычищай его в чужом методе.
+- Клик и тап только через `PrimaryPointerInput`. Проект на старом Input Manager (`activeInputHandler: 0`).
+- Текст для игрока идёт через `Localization.T`. `Language`: 0 Russian, 1 English, 2 Indonesian, дальше языки не вставлять в середину. Русский, английский и индонезийский остаются в старых полях.
+- Новый интерактив — наследник `Interactable`, реализация `Use` / `Use(Animator)` / `UseSkill`. Объект должен попасть в массивы `SceneManagerScript`, если его состояние сохраняется.
+- Индексы массивов `SceneManagerScript` совпадают с объектами сцены. Вставка в середину ломает сохранения.
+- Сохранение недоступно, пока `StealthSystem.stealth` или `CombatSystem.combat`.
+- `fpsTarget == -1` значит «без лимита», но в `Application.targetFrameRate` писать `9999`, не `-1`.
+- Не двигать детей объекта `Canvas`: `Inventory.StartInventory` берёт панель как `Canvas` child 11.
+- Мир рисует только `MainCamera`. Портретные камеры с `targetTexture` держит `PortraitCameras`: они выключены, пока закрыты диалог и инвентарь.

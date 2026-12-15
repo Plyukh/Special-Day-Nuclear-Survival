@@ -23,26 +23,24 @@ public class CubeObject : Interactable
 
     public void ClickMesh()
     {
+        if (outlineSuppressed || outline == null)
+            return;
+
+        if (!outline.enabled)
+            outline.enabled = true;
         outline.OutlineWidth = 3;
         click = true;
     }
 
     public new void Update()
     {
-        base.Update();
-
+        // ClickMesh sets width 3 for this click. The old Update put the room
+        // width back first, so the swell to 10 never actually ran. Clear the
+        // click and let the room rule settle on the next pass, once.
         if (click)
-        {
-            if (outline.OutlineWidth >= 10)
-            {
-                outline.OutlineWidth = 3;
-                click = false;
-            }
-            else
-            {
-                outline.OutlineWidth += 0.5f;
-            }
-        }
+            click = false;
+
+        base.Update();
 
         if (cachedRoom == null)
             cachedRoom = GetComponentInParent<Room>();

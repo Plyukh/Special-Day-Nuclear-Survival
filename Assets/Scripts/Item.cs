@@ -36,6 +36,16 @@ public class Item : MonoBehaviour
     public bool equipped;
     public int needStrength;
 
+    public string LocalizedName(Language language)
+    {
+        return Localization.T(language, itemName, englishItemName, indonesianItemName);
+    }
+
+    public string LocalizedDescription(Language language)
+    {
+        return Localization.T(language, itemDescription, englishItemDescription, indonesianItemDescription);
+    }
+
     public bool CheckAttribute(Attributes Attributes)
     {
         if (Attributes.Strength < needStrength)

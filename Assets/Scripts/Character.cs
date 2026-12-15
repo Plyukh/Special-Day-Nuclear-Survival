@@ -6,6 +6,11 @@ public class Character : MonoBehaviour
     public string engCharacterName;
     public string indonesianCharacterName;
 
+    public string LocalizedName(Language language)
+    {
+        return Localization.T(language, characterName, engCharacterName, indonesianCharacterName);
+    }
+
     [SerializeField] private GameObject hair;
     [SerializeField] private GameObject beard;
     [SerializeField] private GameObject accessories;

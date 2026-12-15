@@ -75,6 +75,22 @@ public class StealthSystem : MonoBehaviour
     bool StealPerk1Active => perkStealSlot1 != null && perkStealSlot1.Active;
     bool StealPerk2Active => perkStealSlot2 != null && perkStealSlot2.Active;
 
+    bool lightIconsReady;
+    bool lightIconsShowSun;
+
+    void ApplyStealthLightIcons()
+    {
+        if (lightIconsReady && lightIconsShowSun == light)
+            return;
+
+        lightIconsReady = true;
+        lightIconsShowSun = light;
+        if (sunIcon != null && sunIcon.gameObject.activeSelf != light)
+            sunIcon.gameObject.SetActive(light);
+        if (moonIcon != null && moonIcon.gameObject.activeSelf == light)
+            moonIcon.gameObject.SetActive(!light);
+    }
+
     public void Stealth()
     {
         if (stealth)
@@ -164,20 +180,13 @@ public class StealthSystem : MonoBehaviour
                     baseRisk = 50;
                 }
 
-                if (sunIcon != null)
-                    sunIcon.gameObject.SetActive(true);
-                if (moonIcon != null)
-                    moonIcon.gameObject.SetActive(false);
+                ApplyStealthLightIcons();
             }
             else
             {
                 baseRisk = 25;
                 EffectsUI.SteathEffect(true, true);
-
-                if (sunIcon != null)
-                    sunIcon.gameObject.SetActive(false);
-                if (moonIcon != null)
-                    moonIcon.gameObject.SetActive(true);
+                ApplyStealthLightIcons();
             }
 
             GameObject combatTargetGo = character.combatSystem.Target();

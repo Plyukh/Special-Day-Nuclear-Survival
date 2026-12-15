@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -26,8 +27,8 @@ public class QuestSystem : MonoBehaviour
     [SerializeField] private Button quest;
     [SerializeField] private GameObject questPart;
 
-    [SerializeField] private Text questName;
-    [SerializeField] private Text questDescription;
+    [SerializeField] private TMP_Text questName;
+    [SerializeField] private TMP_Text questDescription;
 
     [SerializeField] private Color32 completeColor, activeColor;
 
@@ -92,20 +93,9 @@ public class QuestSystem : MonoBehaviour
     {
         Button questObject = Instantiate(this.quest, questGrid);
         questObject.transform.GetChild(0).GetComponent<Image>().color = color;
-        questObject.transform.GetChild(1).GetComponent<Text>().color = color;
+        questObject.transform.GetChild(1).GetComponent<TMP_Text>().color = color;
 
-        if(languageManager.currentLanguage == Language.Russian)
-        {
-            questObject.transform.GetChild(1).GetComponent<Text>().text = quest.Name;
-        }
-        else if(languageManager.currentLanguage == Language.English)
-        {
-            questObject.transform.GetChild(1).GetComponent<Text>().text = quest.EnglishName;
-        }
-        else if (languageManager.currentLanguage == Language.Indonesian)
-        {
-            questObject.transform.GetChild(1).GetComponent<Text>().text = quest.IndonesianName;
-        }
+        questObject.transform.GetChild(1).GetComponent<TMP_Text>().text = quest.LocalizedName(languageManager.currentLanguage);
 
         questObject.onClick.AddListener(() => AddSound());
         questObject.onClick.AddListener(() => ShowQuestDescription(quest));
@@ -123,21 +113,8 @@ public class QuestSystem : MonoBehaviour
     }
     void ShowQuestDescription(Quest quest)
     {
-        if(languageManager.currentLanguage == Language.Russian)
-        {
-            questName.text = quest.Name;
-            questDescription.text = quest.Description;
-        }
-        else if(languageManager.currentLanguage == Language.English)
-        {
-            questName.text = quest.EnglishName;
-            questDescription.text = quest.EnglishDescription;
-        }
-        else if (languageManager.currentLanguage == Language.Indonesian)
-        {
-            questName.text = quest.IndonesianName;
-            questDescription.text = quest.IndonesianDescription;
-        }
+        questName.text = quest.LocalizedName(languageManager.currentLanguage);
+        questDescription.text = quest.LocalizedDescription(languageManager.currentLanguage);
 
         for (int i = 0; i < questPartGrid.transform.childCount; i++)
         {
@@ -150,18 +127,7 @@ public class QuestSystem : MonoBehaviour
             {
                 GameObject questPart = Instantiate(this.questPart, questPartGrid.transform);
 
-                if (languageManager.currentLanguage == Language.Russian)
-                {
-                    questPart.transform.GetChild(1).GetComponent<Text>().text = quest.QuestParts[i].Description;
-                }
-                else if (languageManager.currentLanguage == Language.English)
-                {
-                    questPart.transform.GetChild(1).GetComponent<Text>().text = quest.QuestParts[i].EnglishDescription;
-                }
-                else if (languageManager.currentLanguage == Language.Indonesian)
-                {
-                    questPart.transform.GetChild(1).GetComponent<Text>().text = quest.QuestParts[i].IndonesianDescription;
-                }
+                questPart.transform.GetChild(1).GetComponent<TMP_Text>().text = quest.QuestParts[i].LocalizedDescription(languageManager.currentLanguage);
 
                 if (quest.QuestParts[i].Complete)
                 {
@@ -279,6 +245,16 @@ public class Quest
     public string EnglishDescription;
     public string IndonesianDescription;
 
+    public string LocalizedName(Language language)
+    {
+        return Localization.T(language, Name, EnglishName, IndonesianName);
+    }
+
+    public string LocalizedDescription(Language language)
+    {
+        return Localization.T(language, Description, EnglishDescription, IndonesianDescription);
+    }
+
     public int XP;
 
     public QuestPart[] QuestParts;
@@ -299,6 +275,12 @@ public class QuestPart
     public string Description;
     public string EnglishDescription;
     public string IndonesianDescription;
+
+    public string LocalizedDescription(Language language)
+    {
+        return Localization.T(language, Description, EnglishDescription, IndonesianDescription);
+    }
+
     public QuestType QuestType;
     public Item Item;
     public string characterName;

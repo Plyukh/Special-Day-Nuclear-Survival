@@ -1,0 +1,397 @@
+﻿diff --git a/Assets/Scripts/CharacterInfo.cs b/Assets/Scripts/CharacterInfo.cs
+index a89430dd..11984d61 100644
+--- a/Assets/Scripts/CharacterInfo.cs
++++ b/Assets/Scripts/CharacterInfo.cs
+@@ -39,5 +39,5 @@ public class CharacterInfo : MonoBehaviour
+         if(languageManager.currentLanguage == Language.Russian)
+         {
+-            pointsText.text = "���������������� ����: " + character.Attributes.points.ToString();
++            pointsText.text = "���������������� ����: " + character.Attributes.points.ToString();
+         }
+         else if (languageManager.currentLanguage == Language.English)
+@@ -72,5 +72,5 @@ public class CharacterInfo : MonoBehaviour
+             if(languageManager.currentLanguage == Language.Russian)
+             {
+-                lvlText.text = "������� �������\n" + ExperienceSystem.lvl.ToString();
++                lvlText.text = "������� �������\n" + ExperienceSystem.lvl.ToString();
+             }
+             else if (languageManager.currentLanguage == Language.English)
+diff --git a/Assets/Scripts/DialogueSystem.cs b/Assets/Scripts/DialogueSystem.cs
+index 71644e70..448b8c02 100644
+--- a/Assets/Scripts/DialogueSystem.cs
++++ b/Assets/Scripts/DialogueSystem.cs
+@@ -10,5 +10,4 @@ public class DialogueSystem : MonoBehaviour
+     [SerializeField] private QuestSystem questSystem;
+     [SerializeField] private GameObject lockPickingIcon;
+-    private Camera dialogueCamera;
+     private Character player;
+ 
+@@ -28,5 +27,4 @@ public class DialogueSystem : MonoBehaviour
+     public void StartDialogue()
+     {
+-        dialogueCamera = GameObject.FindGameObjectWithTag("Dialogue Camera").GetComponent<Camera>();
+         player = GameObject.FindGameObjectWithTag("Player").GetComponent<Character>();
+         PlayerName.text = player.characterName;
+@@ -53,7 +51,5 @@ public class DialogueSystem : MonoBehaviour
+         currentDialogue = dialogue;
+ 
+-        dialogueCamera.transform.SetParent(parent.transform);
+-        dialogueCamera.transform.localPosition = new Vector3(0, 0, 0);
+-        dialogueCamera.transform.localRotation = Quaternion.Euler(0, 0, 0);
++        PortraitCameras.BeginDialogue(parent.transform);
+ 
+         transform.GetChild(0).gameObject.SetActive(true);
+@@ -127,4 +123,5 @@ public class DialogueSystem : MonoBehaviour
+         player.characterMovement.canMove = true;
+         Camera.main.GetComponent<CameraZoom>().OnExitObject();
++        PortraitCameras.EndDialogue();
+ 
+         currentDialogue.currentNode = node;
+@@ -136,4 +133,5 @@ public class DialogueSystem : MonoBehaviour
+         player.characterMovement.canMove = true;
+         Camera.main.GetComponent<CameraZoom>().OnExitObject();
++        PortraitCameras.EndDialogue();
+ 
+         transform.GetChild(0).gameObject.SetActive(false);
+@@ -167,5 +165,5 @@ public class DialogueSystem : MonoBehaviour
+     {
+         healthSystem.ApplyDamage(1000, Body.Torso, DamageType.Blunt);
+-        if (healthSystem.GetComponent<Character>().characterName == "�������� �����")
++        if (healthSystem.GetComponent<Character>().characterName == "�������� �����")
+         {
+             //googlePlayAchievements.UnlockAchievement(5);
+diff --git a/Assets/Scripts/DragAndDrop.cs b/Assets/Scripts/DragAndDrop.cs
+index 07c5bf18..b459fd62 100644
+--- a/Assets/Scripts/DragAndDrop.cs
++++ b/Assets/Scripts/DragAndDrop.cs
+@@ -368,5 +368,5 @@ public class DragAndDrop : MonoBehaviour
+         else if (slot.slotType == ItemType.Weapon)
+         {
+-            //����� �� ����
++            //����� �� ����
+             int StrengthPenalty = 0;
+ 
+@@ -387,5 +387,5 @@ public class DragAndDrop : MonoBehaviour
+             }
+ 
+-            //����������� ���������
++            //����������� ���������
+             float HitChance = 0;
+ 
+@@ -398,13 +398,13 @@ public class DragAndDrop : MonoBehaviour
+                 if (weapon.weaponType == WeaponType.OneHandMeleeWeapon || weapon.weaponType == WeaponType.TwoHandsMeleeWeapon)
+                 {
+-                    //����������� ���������
++                    //����������� ���������
+                     HitChance = 25 + Mathf.CeilToInt(player.FindSkill(Skills.MeleeWeapons).points / 2) - (20 * StrengthPenalty);
+ 
+-                    //���������� ��������
++                    //���������� ��������
+                     UpdateAmmoText(null);
+                 }
+                 else
+                 {
+-                    //����� �� ����
++                    //����� �� ����
+                     if (weapon.needStrength > player.Attributes.Strength)
+                     {
+@@ -412,5 +412,5 @@ public class DragAndDrop : MonoBehaviour
+                     }
+ 
+-                    //����������� ���������
++                    //����������� ���������
+                     if (weapon.englishItemName == "Flamethrower" || weapon.weaponType == WeaponType.RocketLauncher)
+                     {
+@@ -433,9 +433,9 @@ public class DragAndDrop : MonoBehaviour
+                     }
+ 
+-                    //���������� ��������
++                    //���������� ��������
+                     UpdateAmmoText(weapon);
+                 }
+ 
+-                // ������
++                // ������
+                 weaponInfo[0].transform.GetChild(1).GetComponent<Text>().text = weapon.minDamage + "-" + weapon.maxDamage;
+                 for (int i = 0; i < weaponInfo[0].transform.GetChild(0).childCount; i++)
+@@ -450,8 +450,8 @@ public class DragAndDrop : MonoBehaviour
+                     }
+                 }
+-                // ���������
++                // ���������
+                 weaponInfo[2].transform.GetChild(1).GetComponent<Text>().text = Distance.ToString();
+ 
+-                //���������� � ����
++                //���������� � ����
+ 
+                    //MeleeWeapons Perk
+@@ -489,8 +489,8 @@ public class DragAndDrop : MonoBehaviour
+             else
+             {
+-                //����������� ���������
++                //����������� ���������
+                 HitChance = 25 + Mathf.CeilToInt(player.FindSkill(Skills.Unarmed).points / 2) - (20 * StrengthPenalty);
+ 
+-                //������
++                //������
+                 int minDamage = Mathf.CeilToInt(player.FindSkill(Skills.Unarmed).points / 25);
+                 int maxDamage = Mathf.CeilToInt(player.FindSkill(Skills.Unarmed).points / 25 + (player.Attributes.Strength + player.Attributes.Agility));
+@@ -518,11 +518,11 @@ public class DragAndDrop : MonoBehaviour
+                     }
+                 }
+-                //���������
++                //���������
+                 weaponInfo[2].transform.GetChild(1).GetComponent<Text>().text = "1,75";
+ 
+-                //���������� ��������
++                //���������� ��������
+                 UpdateAmmoText(null);
+ 
+-                //���������� � ����
++                //���������� � ����
+                 weaponInfo[4].transform.GetChild(1).GetComponent<Text>().text = player.Attributes.Strength.ToString();
+                 weaponInfo[4].transform.GetChild(1).GetComponent<Text>().color = Color.white;
+@@ -539,5 +539,5 @@ public class DragAndDrop : MonoBehaviour
+             }
+ 
+-            //����������� ���������
++            //����������� ���������
+             if (HitChance > 100)
+             {
+@@ -614,5 +614,5 @@ public class DragAndDrop : MonoBehaviour
+                         if(languageManager.currentLanguage == Language.Russian)
+                         {
+-                            infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ �������: " + medkit.maxHeal + " ]" + '\n' + Description;
++                            infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ �������: " + medkit.maxHeal + " ]" + '\n' + Description;
+                         }
+                         else if(languageManager.currentLanguage == Language.English)
+@@ -629,5 +629,5 @@ public class DragAndDrop : MonoBehaviour
+                         if (languageManager.currentLanguage == Language.Russian)
+                         {
+-                            infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ �������: " + newMin + "-" + medkit.maxHeal + " ]" + '\n' + Description;
++                            infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ �������: " + newMin + "-" + medkit.maxHeal + " ]" + '\n' + Description;
+                         }
+                         else if (languageManager.currentLanguage == Language.English)
+@@ -645,5 +645,5 @@ public class DragAndDrop : MonoBehaviour
+                     if (languageManager.currentLanguage == Language.Russian)
+                     {
+-                        infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ ������� ��������: " + medkit.removeRadiation + " ]" + '\n' + Description;
++                        infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ ������� ��������: " + medkit.removeRadiation + " ]" + '\n' + Description;
+                     }
+                     else if (languageManager.currentLanguage == Language.English)
+@@ -663,5 +663,5 @@ public class DragAndDrop : MonoBehaviour
+                 if (languageManager.currentLanguage == Language.Russian)
+                 {
+-                    infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ ����: " + weapon.minDamage + "-" + weapon.maxDamage + " ]" + '\n' + Description;
++                    infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ ����: " + weapon.minDamage + "-" + weapon.maxDamage + " ]" + '\n' + Description;
+                 }
+                 else if (languageManager.currentLanguage == Language.English)
+@@ -680,5 +680,5 @@ public class DragAndDrop : MonoBehaviour
+                 if (languageManager.currentLanguage == Language.Russian)
+                 {
+-                    infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ �������������� ������: " + (backpack.dopSlots - 10) + " ]" + '\n' + Description;
++                    infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ �������������� ������: " + (backpack.dopSlots - 10) + " ]" + '\n' + Description;
+                 }
+                 else if (languageManager.currentLanguage == Language.English)
+@@ -697,5 +697,5 @@ public class DragAndDrop : MonoBehaviour
+                 if (languageManager.currentLanguage == Language.Russian)
+                 {
+-                    infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ ������� ������� ]" + '\n' + Description;
++                    infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ ������� ������� ]" + '\n' + Description;
+                 }
+                 else if (languageManager.currentLanguage == Language.English)
+@@ -712,5 +712,5 @@ public class DragAndDrop : MonoBehaviour
+                 if (languageManager.currentLanguage == Language.Russian)
+                 {
+-                    infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ ��������� ]" + '\n' + Description;
++                    infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ ��������� ]" + '\n' + Description;
+                 }
+                 else if (languageManager.currentLanguage == Language.English)
+diff --git a/Assets/Scripts/ExperienceSystem.cs b/Assets/Scripts/ExperienceSystem.cs
+index 5a2f68b8..0b02e4ec 100644
+--- a/Assets/Scripts/ExperienceSystem.cs
++++ b/Assets/Scripts/ExperienceSystem.cs
+@@ -51,5 +51,5 @@ public class ExperienceSystem : MonoBehaviour
+             if (languageManager.currentLanguage == Language.Russian)
+             {
+-                EventLog.Print("�� �������� " + value + " ����� �����", Color.green);
++                EventLog.Print("�� �������� " + value + " ����� �����", Color.green);
+             }
+             else if(languageManager.currentLanguage == Language.English)
+diff --git a/Assets/Scripts/HealthSystem.cs b/Assets/Scripts/HealthSystem.cs
+index e29eb859..e8b0014b 100644
+--- a/Assets/Scripts/HealthSystem.cs
++++ b/Assets/Scripts/HealthSystem.cs
+@@ -343,5 +343,5 @@ public class HealthSystem : MonoBehaviour
+             if (character.combatSystem.languageManager.currentLanguage == Language.Russian)
+             {
+-                EventLog.Print(character.characterName + " ��������������� �������� �� " + heal, Color.green);
++                EventLog.Print(character.characterName + " ��������������� �������� �� " + heal, Color.green);
+             }
+             else if (character.combatSystem.languageManager.currentLanguage == Language.English)
+@@ -364,5 +364,5 @@ public class HealthSystem : MonoBehaviour
+             if (character.combatSystem.languageManager.currentLanguage == Language.Russian)
+             {
+-                EventLog.Print(character.characterName + " ����� �������� �� " + healRad, Color.green);
++                EventLog.Print(character.characterName + " ����� �������� �� " + healRad, Color.green);
+             }
+             else if (character.combatSystem.languageManager.currentLanguage == Language.English)
+@@ -400,5 +400,5 @@ public class HealthSystem : MonoBehaviour
+         if (character.combatSystem.languageManager.currentLanguage == Language.Russian)
+         {
+-            EventLog.Print(character.characterName + " ��������������� ��������", Color.green);
++            EventLog.Print(character.characterName + " ��������������� ��������", Color.green);
+         }
+         else if (character.combatSystem.languageManager.currentLanguage == Language.English)
+diff --git a/Assets/Scripts/Inventory.cs b/Assets/Scripts/Inventory.cs
+index d89a288f..9862435f 100644
+--- a/Assets/Scripts/Inventory.cs
++++ b/Assets/Scripts/Inventory.cs
+@@ -105,8 +105,10 @@ public class Inventory : MonoBehaviour
+         }
+         Camera.main.GetComponent<CameraZoom>().InventoryCamera(false);
++        PortraitCameras.SetInventory(false);
+     }
+ 
+     public void ShowInventory(bool barter = false)
+     {
++        PortraitCameras.SetInventory(true);
+         Camera.main.GetComponent<CameraZoom>().OnPointerObject();
+         Camera.main.GetComponent<CameraZoom>().InventoryCamera(true);
+@@ -406,4 +408,5 @@ public class Inventory : MonoBehaviour
+     public void CloseInventory()
+     {
++        PortraitCameras.SetInventory(false);
+         Camera.main.GetComponent<CameraZoom>().InventoryCamera(false);
+ 
+@@ -542,5 +545,5 @@ public class Inventory : MonoBehaviour
+                 if(languageManager.currentLanguage == Language.Russian)
+                 {
+-                    carryWeightText.text = "   ����������!  " + currentCarryWeight + "/" + maxCarryWeight;
++                    carryWeightText.text = "   ����������!  " + currentCarryWeight + "/" + maxCarryWeight;
+                 }
+                 else if(languageManager.currentLanguage == Language.English)
+diff --git a/Assets/Scripts/LanguageComponent.cs b/Assets/Scripts/LanguageComponent.cs
+index 3428249d..d92c245e 100644
+--- a/Assets/Scripts/LanguageComponent.cs
++++ b/Assets/Scripts/LanguageComponent.cs
+@@ -18,16 +18,7 @@ public class LanguageComponent : MonoBehaviour
+         }
+ 
+-        if(language == Language.Russian)
+-        {
+-            LanguageText.text = ruText;
+-        }
+-        else if(language == Language.English)
+-        {
+-            LanguageText.text = engText;
+-        }
+-        else if (language == Language.Indonesian)
+-        {
+-            LanguageText.text = indonesianText;
+-        }
++        string value = Localization.T(language, ruText, engText, indonesianText);
++        if (LanguageText != null)
++            LanguageText.text = value;
+     }
+ }
+diff --git a/Assets/Scripts/PerkSystem.cs b/Assets/Scripts/PerkSystem.cs
+index b78dfe7c..4c82e935 100644
+--- a/Assets/Scripts/PerkSystem.cs
++++ b/Assets/Scripts/PerkSystem.cs
+@@ -39,5 +39,5 @@ public class PerkSystem : MonoBehaviour
+         if (languageManager.currentLanguage == Language.Russian)
+         {
+-            pointText.text = "���������������� ���� ������: " + points.ToString();
++            pointText.text = "���������������� ���� ������: " + points.ToString();
+         }
+         else if (languageManager.currentLanguage == Language.English)
+@@ -205,5 +205,5 @@ public class PerkSystem : MonoBehaviour
+         if (languageManager.currentLanguage == Language.Russian)
+         {
+-            pointText.text = "���������������� ���� ������: " + points.ToString();
++            pointText.text = "���������������� ���� ������: " + points.ToString();
+         }
+         else if (languageManager.currentLanguage == Language.English)
+diff --git a/Assets/Scripts/QuestSystem.cs b/Assets/Scripts/QuestSystem.cs
+index f1fddf1c..a4ac4ce6 100644
+--- a/Assets/Scripts/QuestSystem.cs
++++ b/Assets/Scripts/QuestSystem.cs
+@@ -280,4 +280,14 @@ public class Quest
+     public string IndonesianDescription;
+ 
++    public string LocalizedName(Language language)
++    {
++        return Localization.T(language, Name, EnglishName, IndonesianName);
++    }
++
++    public string LocalizedDescription(Language language)
++    {
++        return Localization.T(language, Description, EnglishDescription, IndonesianDescription);
++    }
++
+     public int XP;
+ 
+@@ -300,4 +310,10 @@ public class QuestPart
+     public string EnglishDescription;
+     public string IndonesianDescription;
++
++    public string LocalizedDescription(Language language)
++    {
++        return Localization.T(language, Description, EnglishDescription, IndonesianDescription);
++    }
++
+     public QuestType QuestType;
+     public Item Item;
+diff --git a/Assets/Scripts/Slot.cs b/Assets/Scripts/Slot.cs
+index b05c55fe..cad34471 100644
+--- a/Assets/Scripts/Slot.cs
++++ b/Assets/Scripts/Slot.cs
+@@ -35,5 +35,5 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IBeginDragHandler, IDra
+     public void UpdateStot(bool Trigger = true)
+     {
+-        //���� ��� ��������
++        //���� ��� ��������
+         if(slotSprite == null)
+         {
+diff --git a/Assets/Scripts/TrainingSystem.cs b/Assets/Scripts/TrainingSystem.cs
+index 31c5e833..bc123769 100644
+--- a/Assets/Scripts/TrainingSystem.cs
++++ b/Assets/Scripts/TrainingSystem.cs
+@@ -684,5 +684,5 @@ public class TrainingSystem : MonoBehaviour
+         complete = true;
+ 
+-        // ���������� ����� ������, ���� �����
++        // ���������� ����� ������, ���� �����
+         if (CompleteQuest)
+         {
+@@ -690,12 +690,12 @@ public class TrainingSystem : MonoBehaviour
+         }
+ 
+-        // ��������� ������������ ������
++        // ��������� ������������ ������
+         player.characterMovement.canMove = true;
+ 
+-        // ����� ��������� ����������
++        // ����� ��������� ����������
+         dragAndDrop.training = false;
+         dragAndDrop.trainingSteal = false;
+ 
+-        // ��������� ��������������� ������
++        // ��������� ��������������� ������
+         var buttons = new[]
+         {
+@@ -711,5 +711,5 @@ public class TrainingSystem : MonoBehaviour
+         }
+ 
+-        // ��������� ������������� ��������
++        // ��������� ������������� ��������
+         foreach (var obj in interactableObjects)
+         {
+@@ -738,5 +738,5 @@ public class TrainingSystem : MonoBehaviour
+         }
+ 
+-        // ���������� � ���������� �������
++        // ���������� � ���������� �������
+         saveScript.Save();
+         gameObject.SetActive(false);

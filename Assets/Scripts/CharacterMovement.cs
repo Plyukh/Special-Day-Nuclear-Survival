@@ -79,6 +79,7 @@ public class CharacterMovement : MonoBehaviour
 
     const int RaycastBufferSize = 32;
     readonly RaycastHit[] raycastBuffer = new RaycastHit[RaycastBufferSize];
+    bool pointerDownStartedOverUI;
 
     void Awake()
     {
@@ -133,7 +134,24 @@ public class CharacterMovement : MonoBehaviour
         if (tag != "Player")
             return;
 
-        if (!PrimaryPointerInput.GetPrimaryUpThisFrame(out Vector2 tapScreen) || !canMove || playerCamera == null)
+        if (PrimaryPointerInput.GetPrimaryDownThisFrame(out Vector2 downScreen))
+        {
+            pointerDownStartedOverUI = PrimaryPointerInput.IsPointerOverUI(downScreen);
+        }
+
+        if (!PrimaryPointerInput.GetPrimaryUpThisFrame(out Vector2 tapScreen))
+            return;
+
+        bool startedOverUI = pointerDownStartedOverUI;
+        pointerDownStartedOverUI = false;
+
+        if (startedOverUI || PrimaryPointerInput.IsPointerOverUI(tapScreen))
+            return;
+
+        if (DialogueSystem.IsAnyDialogueOpen || DialogueSystem.WasClosedThisFrame)
+            return;
+
+        if (!canMove || playerCamera == null)
             return;
 
         if (cameraZoom != null && cameraZoom.CameraDrag)
@@ -513,10 +531,13 @@ public class CharacterMovement : MonoBehaviour
         oldInteractableTarget = interactableTarget;
         interact = true;
         StopMovement();
-        if (cameraZoom != null)
-            cameraZoom.OnPlayerPosition();
-        else if (Camera.main != null && Camera.main.TryGetComponent<CameraZoom>(out CameraZoom mainZoom))
-            mainZoom.OnPlayerPosition();
+        if (!DialogueSystem.IsAnyDialogueOpen)
+        {
+            if (cameraZoom != null)
+                cameraZoom.OnPlayerPosition();
+            else if (Camera.main != null && Camera.main.TryGetComponent<CameraZoom>(out CameraZoom mainZoom))
+                mainZoom.OnPlayerPosition();
+        }
     }
 
     private void Interact()
@@ -565,6 +586,13 @@ public class CharacterMovement : MonoBehaviour
     }
     public void MoveToInteractable()
     {
+        if (interactableTarget == null)
+            return;
+
+        if (target == null && interactableTarget.transform.parent != null)
+            target = interactableTarget.transform.parent.gameObject;
+
+        playerNavMeshAgent.stoppingDistance = interatableStoppingDistance;
         canMove = false;
         move = true;
         targetPoint = interactableTarget.GetComponent<Collider>().bounds.center;
@@ -572,6 +600,12 @@ public class CharacterMovement : MonoBehaviour
     }
     public void MoveToCombat()
     {
+        if (interactableTarget == null)
+            return;
+
+        if (target == null && interactableTarget.transform.parent != null)
+            target = interactableTarget.transform.parent.gameObject;
+
         Person person = interactableTarget.GetComponent<Person>();
         CombatSystem targetCombatSystem = person.Character.combatSystem;
         CharacterMovement leaderMovement = targetCombatSystem.GetComponent<CharacterMovement>();

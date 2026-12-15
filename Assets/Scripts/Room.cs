@@ -61,6 +61,10 @@ public class Room : MonoBehaviour
 
     public void MeshDisabled()
     {
+        CubeObject cube = mesh.GetComponent<CubeObject>();
+        if (cube != null)
+            cube.SuppressOutline();
+
         mesh.GetComponent<Outline>().enabled = false;
         mesh.GetComponent<Collider>().enabled = false;
     }

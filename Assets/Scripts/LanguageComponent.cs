@@ -1,11 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class LanguageComponent : MonoBehaviour
 {
-    Text LanguageText;
+    TMP_Text LanguageText;
     [SerializeField] string ruText;
     [SerializeField] string engText;
     [SerializeField] string indonesianText;
@@ -14,20 +15,11 @@ public class LanguageComponent : MonoBehaviour
     {
         if(LanguageText == null)
         {
-            LanguageText = GetComponent<Text>();
+            LanguageText = GetComponent<TMP_Text>();
         }
 
-        if(language == Language.Russian)
-        {
-            LanguageText.text = ruText;
-        }
-        else if(language == Language.English)
-        {
-            LanguageText.text = engText;
-        }
-        else if (language == Language.Indonesian)
-        {
-            LanguageText.text = indonesianText;
-        }
+        string value = Localization.T(language, ruText, engText, indonesianText);
+        if (LanguageText != null)
+            LanguageText.text = value;
     }
 }

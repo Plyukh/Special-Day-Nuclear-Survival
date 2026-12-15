@@ -13,6 +13,8 @@ public class Radiation : MonoBehaviour
     private float maxRad = 1000;
     public float currentRad;
     public float rad;
+    bool radIconKnown;
+    bool radIconOn;
 
     void Awake()
     {
@@ -27,7 +29,7 @@ public class Radiation : MonoBehaviour
 
         if (currentRad > 0)
         {
-            radiationIcon.SetBool("Rad", true);
+            SetRadIcon(true);
             if (characterMovement != null && characterMovement.CurrentRoom != null &&
                 characterMovement.CurrentRoom.GetComponent<Room>().radiactive)
             {
@@ -63,27 +65,40 @@ public class Radiation : MonoBehaviour
         }
 
         currentRad += (rad - newRad) * Time.deltaTime;
-        radiationSlider.value = currentRad;
 
         if (currentRad >= maxRad)
         {
             currentRad = maxRad - 1;
             rad = 0;
-            radiationIcon.SetBool("Rad", false);
+            SetRadIcon(false);
             if (healthSystem != null)
                 healthSystem.Death();
         }
         if (currentRad <= 0)
         {
             currentRad = 0;
-            radiationIcon.SetBool("Rad",false);
+            SetRadIcon(false);
         }
+
+        if (radiationSlider.value != currentRad)
+            radiationSlider.value = currentRad;
+    }
+
+    void SetRadIcon(bool on)
+    {
+        if (radiationIcon == null)
+            return;
+        if (radIconKnown && radIconOn == on)
+            return;
+        radIconKnown = true;
+        radIconOn = on;
+        radiationIcon.SetBool("Rad", on);
     }
 
     public void StartRadiation()
     {
         rad = 20;
-        radiationIcon.SetBool("Rad", true);
+        SetRadIcon(true);
     }
     public void StopRadiation()
     {

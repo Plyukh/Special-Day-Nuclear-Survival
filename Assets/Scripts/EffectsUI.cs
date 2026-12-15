@@ -21,15 +21,15 @@ public class EffectsUI : MonoBehaviour
 
     public static void EncumberedEffect(bool value)
     {
-        encumberedEffect.SetActive(value);
+        SetEffectActive(encumberedEffect, value);
     }
     public static void NotEnoughPowerEffect(bool value)
     {
-        notEnoughPowerEffect.SetActive(value);
+        SetEffectActive(notEnoughPowerEffect, value);
     }
     public static void RadiationEffect(bool value)
     {
-        radiationEffect.SetActive(value);
+        SetEffectActive(radiationEffect, value);
     }
     public static void SteathEffect(bool value, bool good = true)
     {
@@ -37,23 +37,30 @@ public class EffectsUI : MonoBehaviour
         {
             if (good)
             {
-                goodSteathEffect.SetActive(true);
-                badSteathEffect.SetActive(false);
+                SetEffectActive(goodSteathEffect, true);
+                SetEffectActive(badSteathEffect, false);
             }
             else
             {
-                goodSteathEffect.SetActive(false);
-                badSteathEffect.SetActive(true);
+                SetEffectActive(goodSteathEffect, false);
+                SetEffectActive(badSteathEffect, true);
             }
         }
         else
         {
-            goodSteathEffect.SetActive(false);
-            badSteathEffect.SetActive(false);
+            SetEffectActive(goodSteathEffect, false);
+            SetEffectActive(badSteathEffect, false);
         }
     }
     public static void AccuracySteathEffect(bool value)
     {
-        accuracySteathEffect.SetActive(value);
+        SetEffectActive(accuracySteathEffect, value);
+    }
+
+    static void SetEffectActive(GameObject effect, bool value)
+    {
+        if (effect == null || effect.activeSelf == value)
+            return;
+        effect.SetActive(value);
     }
 }

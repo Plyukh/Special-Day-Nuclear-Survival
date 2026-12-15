@@ -49,6 +49,11 @@
             }
         }
 
+        public float maxWidth
+        {
+            get { return -1f; }
+        }
+
         public float minHeight
         {
             get
@@ -83,6 +88,11 @@
                 }
                 return LayoutUtility.GetFlexibleHeight(CopySource.rectTransform);
             }
+        }
+
+        public float maxHeight
+        {
+            get { return -1f; }
         }
 
         public int layoutPriority

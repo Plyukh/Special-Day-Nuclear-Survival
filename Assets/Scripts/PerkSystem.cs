@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,21 +7,21 @@ public class PerkSystem : MonoBehaviour
     [SerializeField] private Character player;
 
     public int points;
-    [SerializeField] private Text pointText;
+    [SerializeField] private TMP_Text pointText;
 
     public Perk[] perks;
 
     [SerializeField] private Slider[] sliders;
-    [SerializeField] private Text[] skillTexts;
+    [SerializeField] private TMP_Text[] skillTexts;
 
     private float needTime = 0.05f;
     private float currentTime = 0;
 
     [SerializeField] private Image infoImage;
     [SerializeField] private Image infoPerkImage;
-    [SerializeField] private Text infoName;
-    [SerializeField] private Text infoNumber;
-    [SerializeField] private Text infoDescription;
+    [SerializeField] private TMP_Text infoName;
+    [SerializeField] private TMP_Text infoNumber;
+    [SerializeField] private TMP_Text infoDescription;
     [SerializeField] private Button perkButton;
 
     private Perk currentPerk;
@@ -36,18 +37,11 @@ public class PerkSystem : MonoBehaviour
 
     public void UpdateStats()
     {
-        if (languageManager.currentLanguage == Language.Russian)
-        {
-            pointText.text = "Нераспределенные очки перков: " + points.ToString();
-        }
-        else if (languageManager.currentLanguage == Language.English)
-        {
-            pointText.text = "Unallocated perk points: " + points.ToString();
-        }
-        else if (languageManager.currentLanguage == Language.Indonesian)
-        {
-            pointText.text = "Poin keistimewaan yang belum dialokasikan: " + points.ToString();
-        }
+        pointText.text = Localization.Format(languageManager.currentLanguage,
+            "РќРµСЂР°СЃРїСЂРµРґРµР»РµРЅРЅС‹Рµ РѕС‡РєРё РїРµСЂРєРѕРІ: {0}",
+            "Unallocated perk points: {0}",
+            "Poin keistimewaan yang belum dialokasikan: {0}",
+            points);
 
         for (int i = 0; i < sliders.Length; i++)
         {
@@ -144,33 +138,20 @@ public class PerkSystem : MonoBehaviour
         if (points > 0 && !perk.Active && perk.transform.GetChild(1).GetComponent<Image>().color == Color.white && !lvl)
         {
             perkButton.interactable = true;
-            perkButton.transform.GetChild(1).GetComponent<Text>().color = Color.white;
+            perkButton.transform.GetChild(1).GetComponent<TMP_Text>().color = Color.white;
         }
         else
         {
             perkButton.interactable = false;
-            perkButton.transform.GetChild(1).GetComponent<Text>().color = Color.gray;
+            perkButton.transform.GetChild(1).GetComponent<TMP_Text>().color = Color.gray;
         }
 
         infoImage.sprite = perk.transform.GetChild(1).GetComponent<Image>().sprite;
         infoPerkImage.sprite = perk.perkSprite;
         infoImage.rectTransform.localScale = perk.transform.GetChild(1).GetComponent<RectTransform>().localScale;
 
-        if(languageManager.currentLanguage == Language.Russian)
-        {
-            infoName.text = perk.perkName;
-            infoDescription.text = perk.perkDescription;
-        }
-        else if(languageManager.currentLanguage == Language.English)
-        {
-            infoName.text = perk.engPerkName;
-            infoDescription.text = perk.engPerkDescription;
-        }
-        else if (languageManager.currentLanguage == Language.Indonesian)
-        {
-            infoName.text = perk.indonesianPerkName;
-            infoDescription.text = perk.indonesianPerkDescription;
-        }
+        infoName.text = perk.LocalizedName(languageManager.currentLanguage);
+        infoDescription.text = perk.LocalizedDescription(languageManager.currentLanguage);
 
         if (perk.Active)
         {
@@ -202,17 +183,10 @@ public class PerkSystem : MonoBehaviour
         }
         ShowPerkInfo(currentPerk);
 
-        if (languageManager.currentLanguage == Language.Russian)
-        {
-            pointText.text = "Нераспределенные очки перков: " + points.ToString();
-        }
-        else if (languageManager.currentLanguage == Language.English)
-        {
-            pointText.text = "Unallocated perk points: " + points.ToString();
-        }
-        else if (languageManager.currentLanguage == Language.Indonesian)
-        {
-            pointText.text = "Poin keistimewaan yang belum dialokasikan: " + points.ToString();
-        }
+        pointText.text = Localization.Format(languageManager.currentLanguage,
+            "РќРµСЂР°СЃРїСЂРµРґРµР»РµРЅРЅС‹Рµ РѕС‡РєРё РїРµСЂРєРѕРІ: {0}",
+            "Unallocated perk points: {0}",
+            "Poin keistimewaan yang belum dialokasikan: {0}",
+            points);
     }
 }

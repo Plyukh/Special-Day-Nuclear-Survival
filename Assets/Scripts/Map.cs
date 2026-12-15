@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,8 +12,8 @@ public class Map : MonoBehaviour
     [SerializeField] private LanguageManager languageManager;
     [SerializeField] private Settings settings;
     [SerializeField] private Animator infoObject;
-    [SerializeField] private Text nameLocation;
-    [SerializeField] private Text descriptionLocation;
+    [SerializeField] private TMP_Text nameLocation;
+    [SerializeField] private TMP_Text descriptionLocation;
     [SerializeField] private Image imageLocation;
     [SerializeField] private Button locationsButton;
     [SerializeField] private Button closeButton;
@@ -140,21 +141,8 @@ public class Map : MonoBehaviour
             currentCell = null;
             infoObject.gameObject.SetActive(false);
             infoObject.gameObject.SetActive(true);
-            if(languageManager.currentLanguage == Language.Russian)
-            {
-                nameLocation.text = cellFog.location.locationName;
-                descriptionLocation.text = cellFog.location.description;
-            }
-            else if (languageManager.currentLanguage == Language.English)
-            {
-                nameLocation.text = cellFog.location.engLocationName;
-                descriptionLocation.text = cellFog.location.engDescription;
-            }
-            else if (languageManager.currentLanguage == Language.Indonesian)
-            {
-                nameLocation.text = cellFog.location.indonesianLocationName;
-                descriptionLocation.text = cellFog.location.indonesianDescription;
-            }
+            nameLocation.text = cellFog.location.LocalizedName(languageManager.currentLanguage);
+            descriptionLocation.text = cellFog.location.LocalizedDescription(languageManager.currentLanguage);
             imageLocation.sprite = cellFog.location.spriteLocation;
 
             locationsButton.onClick.RemoveAllListeners();

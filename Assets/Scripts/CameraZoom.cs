@@ -32,6 +32,7 @@ public class CameraZoom : MonoBehaviour
     private Vector3 playerPosition;
 
     private CharacterMovement characterMovement;
+    Camera viewCamera;
 
     [SerializeField] private GameObject inventoryCameraPoint;
     private Vector3 baseInventoryRotation;
@@ -39,7 +40,17 @@ public class CameraZoom : MonoBehaviour
 
     void Awake()
     {
+        viewCamera = GetComponent<Camera>();
         ResolvePlayerReferences();
+    }
+
+    Camera ViewCamera()
+    {
+        if (viewCamera == null)
+            viewCamera = GetComponent<Camera>();
+        if (viewCamera == null)
+            viewCamera = Camera.main;
+        return viewCamera;
     }
 
     void OnEnable()
@@ -96,7 +107,7 @@ public class CameraZoom : MonoBehaviour
     public void OnExitObject()
     {
         pointer = false;
-        Camera.main.transform.position = Camera.main.transform.position;
+        ViewCamera().transform.position = ViewCamera().transform.position;
     }
 
     public void OnPlayerPosition()
@@ -141,29 +152,44 @@ public class CameraZoom : MonoBehaviour
     {
         if (inventoryRotation)
         {
-            Vector3 direction = player.transform.localEulerAngles - Camera.main.ViewportToScreenPoint(Input.mousePosition);
+            Vector3 direction = player.transform.localEulerAngles - ViewCamera().ViewportToScreenPoint(Input.mousePosition);
             player.transform.localEulerAngles = new Vector3(0, direction.x * 0.00025f, 0);
         }
     }
 
     void LateUpdate()
     {
-        if (pointer == false)
+        bool dialogueOpen = DialogueSystem.IsAnyDialogueOpen;
+        if (dialogueOpen)
+        {
+            mouseDown = false;
+            panExceededThreshold = false;
+        }
+
+        if (pointer == false && !dialogueOpen)
         {
             if (Input.touchCount <= 1)
             {
                 if (PrimaryPointerInput.GetPrimaryDownThisFrame(out Vector2 downScreen))
                 {
-                    touchStart = Camera.main.ScreenToWorldPoint(downScreen);
+                    if (PrimaryPointerInput.IsPointerOverUI(downScreen))
+                    {
+                        mouseDown = false;
+                        panExceededThreshold = false;
+                    }
+                    else
+                    {
+                        touchStart = ViewCamera().ScreenToWorldPoint(downScreen);
 
-                    startPosition = transform.position;
-                    endPosition = transform.position;
-                    mouseDown = true;
-                    panExceededThreshold = false;
-                    panPointerStartScreen = downScreen;
-                    interactableUI.point.SetActive(false);
-                    if (characterMovement == null)
-                        ResolvePlayerReferences();
+                        startPosition = transform.position;
+                        endPosition = transform.position;
+                        mouseDown = true;
+                        panExceededThreshold = false;
+                        panPointerStartScreen = downScreen;
+                        interactableUI.point.SetActive(false);
+                        if (characterMovement == null)
+                            ResolvePlayerReferences();
+                    }
                 }
                 if (PrimaryPointerInput.GetPrimaryUpThisFrame(out _))
                 {
@@ -186,11 +212,11 @@ public class CameraZoom : MonoBehaviour
                     }
 
                     if (panExceededThreshold &&
-                        Camera.main.transform.position.z < maxPosition.x && Camera.main.transform.position.y < maxPosition.y &&
-                        Camera.main.transform.position.z > minPosition.x && Camera.main.transform.position.y > minPosition.y)
+                        ViewCamera().transform.position.z < maxPosition.x && ViewCamera().transform.position.y < maxPosition.y &&
+                        ViewCamera().transform.position.z > minPosition.x && ViewCamera().transform.position.y > minPosition.y)
                     {
-                        Vector3 direction = touchStart - Camera.main.ScreenToWorldPoint(currentScreen);
-                        Camera.main.transform.position += direction;
+                        Vector3 direction = touchStart - ViewCamera().ScreenToWorldPoint(currentScreen);
+                        ViewCamera().transform.position += direction;
                         endPosition = transform.position;
                     }
                     else if (panExceededThreshold)
@@ -206,19 +232,22 @@ public class CameraZoom : MonoBehaviour
                 Touch touchZero = Input.GetTouch(0);
                 Touch touchOne = Input.GetTouch(1);
 
-                Vector2 touchZeroPrevPos = touchZero.position - touchZero.deltaPosition;
-                Vector2 touchOnePrevPos = touchOne.position - touchOne.deltaPosition;
+                if (!PrimaryPointerInput.IsPointerOverUI(touchZero.position) && !PrimaryPointerInput.IsPointerOverUI(touchOne.position))
+                {
+                    Vector2 touchZeroPrevPos = touchZero.position - touchZero.deltaPosition;
+                    Vector2 touchOnePrevPos = touchOne.position - touchOne.deltaPosition;
 
-                float prevMagnitude = (touchZeroPrevPos - touchOnePrevPos).magnitude;
-                float currentMagnitude = (touchZero.position - touchOne.position).magnitude;
+                    float prevMagnitude = (touchZeroPrevPos - touchOnePrevPos).magnitude;
+                    float currentMagnitude = (touchZero.position - touchOne.position).magnitude;
 
-                float difference = currentMagnitude - prevMagnitude;
+                    float difference = currentMagnitude - prevMagnitude;
 
-                zoom(difference * 0.01f);
+                    zoom(difference * 0.01f);
+                }
             }
         }
 
-        if (startPosition != endPosition || pointer == true)
+        if (startPosition != endPosition || pointer == true || dialogueOpen)
         {
             CameraDrag = true;
         }
@@ -241,8 +270,8 @@ public class CameraZoom : MonoBehaviour
 
     void zoom(float increment)
     {
-        Camera.main.orthographicSize = Mathf.Clamp(Camera.main.orthographicSize - increment, zoomOutMin, zoomOutMax);
+        ViewCamera().orthographicSize = Mathf.Clamp(ViewCamera().orthographicSize - increment, zoomOutMin, zoomOutMax);
 
-        float x = Camera.main.orthographicSize - 5;
+        float x = ViewCamera().orthographicSize - 5;
     }
 }

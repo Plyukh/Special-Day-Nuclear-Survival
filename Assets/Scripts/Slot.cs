@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -16,7 +17,7 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IBeginDragHandler, IDra
 
     private Image slotTypeSprite;
     private Image slotSprite;
-    private Text numberText;
+    private TMP_Text numberText;
 
     [HideInInspector] public int id;
 
@@ -34,14 +35,14 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IBeginDragHandler, IDra
 
     public void UpdateStot(bool Trigger = true)
     {
-        //Один раз проходит
+        //РћРґРёРЅ СЂР°Р· РїСЂРѕС…РѕРґРёС‚
         if(slotSprite == null)
         {
             if (transform.parent.name == "Slots" || transform.parent.name == "Backpack Slots" || transform.parent.name == "Person Slots" || transform.parent.name == "Craft Slots")
             {
                 slotSprite = transform.GetChild(0).GetChild(0).GetComponent<Image>();
                 slotTypeSprite = transform.GetChild(0).GetChild(0).GetChild(1).GetComponent<Image>();
-                numberText = transform.GetChild(0).GetChild(0).GetChild(0).GetComponent<Text>();
+                numberText = transform.GetChild(0).GetChild(0).GetChild(0).GetComponent<TMP_Text>();
             }
         }
 

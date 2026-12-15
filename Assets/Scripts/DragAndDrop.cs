@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -50,7 +51,7 @@ public class DragAndDrop : MonoBehaviour
             if (player.Inventory.barter)
             {
                 Image BarterIcon = Instantiate(barterIcon, new Vector2(dragSlot.transform.position.x + 50, dragSlot.transform.position.y + 125), dragSlot.transform.rotation, dragSlot.transform);
-                Text BarterText = BarterIcon.transform.GetChild(0).GetChild(0).GetComponent<Text>();
+                TMP_Text BarterText = BarterIcon.transform.GetChild(0).GetChild(0).GetComponent<TMP_Text>();
 
                 currentCost = dragSlot.item.cost + (dragSlot.item.cost / 100 * dragSlot.inventory.transform.parent.GetComponent<Character>().FindSkill(Skills.Barter).points) -
                                (dragSlot.item.cost / 100 * player.FindSkill(Skills.Barter).points);
@@ -86,7 +87,7 @@ public class DragAndDrop : MonoBehaviour
                     if (player.stealthSystem.stealth)
                     {
                         Image stealIcon = Instantiate(player.stealthSystem.stealIcon, new Vector2(dragSlot.transform.position.x + 50, dragSlot.transform.position.y + 125), dragSlot.transform.rotation, dragSlot.transform);
-                        Text stealChanceText = stealIcon.transform.GetChild(0).GetChild(0).GetComponent<Text>();
+                        TMP_Text stealChanceText = stealIcon.transform.GetChild(0).GetChild(0).GetComponent<TMP_Text>();
 
                         stealChance = player.FindSkill(Skills.Steal).points - dragSlot.item.weight;
 
@@ -290,18 +291,9 @@ public class DragAndDrop : MonoBehaviour
         currentSlot2 = eventData;
         if(currentSlot2.item != null && currentSlot1 == null)
         {
-            if (languageManager.currentLanguage == Language.Russian)
-            {
-                ShowInfo(true, currentSlot2.item.itemName, currentSlot2.item.itemDescription);
-            }
-            else if (languageManager.currentLanguage == Language.English)
-            {
-                ShowInfo(true, currentSlot2.item.englishItemName, currentSlot2.item.englishItemDescription);
-            }
-            else if (languageManager.currentLanguage == Language.Indonesian)
-            {
-                ShowInfo(true, currentSlot2.item.indonesianItemName, currentSlot2.item.indonesianItemDescription);
-            }
+            ShowInfo(true,
+                currentSlot2.item.LocalizedName(languageManager.currentLanguage),
+                currentSlot2.item.LocalizedDescription(languageManager.currentLanguage));
         }
     }
 
@@ -350,7 +342,7 @@ public class DragAndDrop : MonoBehaviour
             {
                 HealthSystem healthSystem = player.GetComponent<HealthSystem>();
 
-                Text text = protection[i].transform.GetChild(1).GetComponent<Text>();
+                TMP_Text text = protection[i].transform.GetChild(1).GetComponent<TMP_Text>();
                 int value = 0;
                 if (slot.item != null)
                 {
@@ -367,7 +359,7 @@ public class DragAndDrop : MonoBehaviour
         }
         else if (slot.slotType == ItemType.Weapon)
         {
-            //Штраф по Силе
+            //РЁС‚СЂР°С„ РїРѕ РЎРёР»Рµ
             int StrengthPenalty = 0;
 
             if(player.currentWeapon != null)
@@ -386,7 +378,7 @@ public class DragAndDrop : MonoBehaviour
                 StrengthPenalty = 0;
             }
 
-            //Вероятность Попадания
+            //Р’РµСЂРѕСЏС‚РЅРѕСЃС‚СЊ РџРѕРїР°РґР°РЅРёСЏ
             float HitChance = 0;
 
             if (slot.item != null)
@@ -397,21 +389,21 @@ public class DragAndDrop : MonoBehaviour
 
                 if (weapon.weaponType == WeaponType.OneHandMeleeWeapon || weapon.weaponType == WeaponType.TwoHandsMeleeWeapon)
                 {
-                    //Вероятность Попадания
+                    //Р’РµСЂРѕСЏС‚РЅРѕСЃС‚СЊ РџРѕРїР°РґР°РЅРёСЏ
                     HitChance = 25 + Mathf.CeilToInt(player.FindSkill(Skills.MeleeWeapons).points / 2) - (20 * StrengthPenalty);
 
-                    //Количество патриков
+                    //РљРѕР»РёС‡РµСЃС‚РІРѕ РїР°С‚СЂРёРєРѕРІ
                     UpdateAmmoText(null);
                 }
                 else
                 {
-                    //Штраф по Силе
+                    //РЁС‚СЂР°С„ РїРѕ РЎРёР»Рµ
                     if (weapon.needStrength > player.Attributes.Strength)
                     {
                         StrengthPenalty = weapon.needStrength - player.Attributes.Strength;
                     }
 
-                    //Вероятность Попадания
+                    //Р’РµСЂРѕСЏС‚РЅРѕСЃС‚СЊ РџРѕРїР°РґР°РЅРёСЏ
                     if (weapon.englishItemName == "Flamethrower" || weapon.weaponType == WeaponType.RocketLauncher)
                     {
                         HitChance = 100 - (20 * StrengthPenalty);
@@ -432,12 +424,12 @@ public class DragAndDrop : MonoBehaviour
                         Distance *= 2f;
                     }
 
-                    //Количество патриков
+                    //РљРѕР»РёС‡РµСЃС‚РІРѕ РїР°С‚СЂРёРєРѕРІ
                     UpdateAmmoText(weapon);
                 }
 
-                // Дамаге
-                weaponInfo[0].transform.GetChild(1).GetComponent<Text>().text = weapon.minDamage + "-" + weapon.maxDamage;
+                // Р”Р°РјР°РіРµ
+                weaponInfo[0].transform.GetChild(1).GetComponent<TMP_Text>().text = weapon.minDamage + "-" + weapon.maxDamage;
                 for (int i = 0; i < weaponInfo[0].transform.GetChild(0).childCount; i++)
                 {
                     if (weaponInfo[0].transform.GetChild(0).GetChild(i).gameObject.name == weapon.damageType.ToString())
@@ -449,49 +441,49 @@ public class DragAndDrop : MonoBehaviour
                         weaponInfo[0].transform.GetChild(0).GetChild(i).gameObject.SetActive(false);
                     }
                 }
-                // Дистанция
-                weaponInfo[2].transform.GetChild(1).GetComponent<Text>().text = Distance.ToString();
+                // Р”РёСЃС‚Р°РЅС†РёСЏ
+                weaponInfo[2].transform.GetChild(1).GetComponent<TMP_Text>().text = Distance.ToString();
 
-                //Требование к Силе
+                //РўСЂРµР±РѕРІР°РЅРёРµ Рє РЎРёР»Рµ
 
                    //MeleeWeapons Perk
                 if (player.PerkSystem.FindPerk(Skills.MeleeWeapons, 1).Active)
                 {
-                    weaponInfo[4].transform.GetChild(1).GetComponent<Text>().text = (weapon.needStrength - 1).ToString();
+                    weaponInfo[4].transform.GetChild(1).GetComponent<TMP_Text>().text = (weapon.needStrength - 1).ToString();
 
                     if (weapon.needStrength - 1 > player.Attributes.Strength)
                     {
-                        weaponInfo[4].transform.GetChild(1).GetComponent<Text>().color = Color.red;
+                        weaponInfo[4].transform.GetChild(1).GetComponent<TMP_Text>().color = Color.red;
                         EffectsUI.NotEnoughPowerEffect(true);
                     }
                     else
                     {
-                        weaponInfo[4].transform.GetChild(1).GetComponent<Text>().color = Color.green;
+                        weaponInfo[4].transform.GetChild(1).GetComponent<TMP_Text>().color = Color.green;
                         EffectsUI.NotEnoughPowerEffect(false);
                     }
                 }
                 else
                 {
-                    weaponInfo[4].transform.GetChild(1).GetComponent<Text>().text = weapon.needStrength.ToString();
+                    weaponInfo[4].transform.GetChild(1).GetComponent<TMP_Text>().text = weapon.needStrength.ToString();
 
                     if (weapon.needStrength > player.Attributes.Strength)
                     {
-                        weaponInfo[4].transform.GetChild(1).GetComponent<Text>().color = Color.red;
+                        weaponInfo[4].transform.GetChild(1).GetComponent<TMP_Text>().color = Color.red;
                         EffectsUI.NotEnoughPowerEffect(true);
                     }
                     else
                     {
-                        weaponInfo[4].transform.GetChild(1).GetComponent<Text>().color = Color.green;
+                        weaponInfo[4].transform.GetChild(1).GetComponent<TMP_Text>().color = Color.green;
                         EffectsUI.NotEnoughPowerEffect(false);
                     }
                 }
             }
             else
             {
-                //Вероятность Попадания
+                //Р’РµСЂРѕСЏС‚РЅРѕСЃС‚СЊ РџРѕРїР°РґР°РЅРёСЏ
                 HitChance = 25 + Mathf.CeilToInt(player.FindSkill(Skills.Unarmed).points / 2) - (20 * StrengthPenalty);
 
-                //Дамаге
+                //Р”Р°РјР°РіРµ
                 int minDamage = Mathf.CeilToInt(player.FindSkill(Skills.Unarmed).points / 25);
                 int maxDamage = Mathf.CeilToInt(player.FindSkill(Skills.Unarmed).points / 25 + (player.Attributes.Strength + player.Attributes.Agility));
 
@@ -505,7 +497,7 @@ public class DragAndDrop : MonoBehaviour
                     minDamage += 5;
                 }
 
-                weaponInfo[0].transform.GetChild(1).GetComponent<Text>().text = minDamage + "-" + maxDamage;
+                weaponInfo[0].transform.GetChild(1).GetComponent<TMP_Text>().text = minDamage + "-" + maxDamage;
                 for (int i = 0; i < weaponInfo[0].transform.GetChild(0).childCount; i++)
                 {
                     if (i == 0)
@@ -517,15 +509,15 @@ public class DragAndDrop : MonoBehaviour
                         weaponInfo[0].transform.GetChild(0).GetChild(i).gameObject.SetActive(false);
                     }
                 }
-                //Дистанция
-                weaponInfo[2].transform.GetChild(1).GetComponent<Text>().text = "1,75";
+                //Р”РёСЃС‚Р°РЅС†РёСЏ
+                weaponInfo[2].transform.GetChild(1).GetComponent<TMP_Text>().text = "1,75";
 
-                //Количество патриков
+                //РљРѕР»РёС‡РµСЃС‚РІРѕ РїР°С‚СЂРёРєРѕРІ
                 UpdateAmmoText(null);
 
-                //Требование к Силе
-                weaponInfo[4].transform.GetChild(1).GetComponent<Text>().text = player.Attributes.Strength.ToString();
-                weaponInfo[4].transform.GetChild(1).GetComponent<Text>().color = Color.white;
+                //РўСЂРµР±РѕРІР°РЅРёРµ Рє РЎРёР»Рµ
+                weaponInfo[4].transform.GetChild(1).GetComponent<TMP_Text>().text = player.Attributes.Strength.ToString();
+                weaponInfo[4].transform.GetChild(1).GetComponent<TMP_Text>().color = Color.white;
                 EffectsUI.NotEnoughPowerEffect(false);
             }
 
@@ -538,7 +530,7 @@ public class DragAndDrop : MonoBehaviour
                 }
             }
 
-            //Вероятность Попадания
+            //Р’РµСЂРѕСЏС‚РЅРѕСЃС‚СЊ РџРѕРїР°РґР°РЅРёСЏ
             if (HitChance > 100)
             {
                 HitChance = 100;
@@ -547,7 +539,7 @@ public class DragAndDrop : MonoBehaviour
             {
                 HitChance = 0;
             }
-            weaponInfo[1].transform.GetChild(1).GetComponent<Text>().text = HitChance.ToString() + "%";
+            weaponInfo[1].transform.GetChild(1).GetComponent<TMP_Text>().text = HitChance.ToString() + "%";
         }
     }
 
@@ -581,25 +573,25 @@ public class DragAndDrop : MonoBehaviour
                     }
                 }
             }
-            weaponInfo[3].transform.GetChild(1).GetComponent<Text>().text = bulletValue.ToString();
+            weaponInfo[3].transform.GetChild(1).GetComponent<TMP_Text>().text = bulletValue.ToString();
         }
         else
         {
-            weaponInfo[3].transform.GetChild(1).GetComponent<Text>().text = "";
+            weaponInfo[3].transform.GetChild(1).GetComponent<TMP_Text>().text = "";
         }
     }
 
     void ShowInfo(bool Value,string Name = null, string Description = null)
     {
         infoObject.gameObject.SetActive(Value);
-        infoObject.transform.GetChild(1).GetComponent<Text>().text = Name;
-        infoObject.transform.GetChild(2).GetComponent<Text>().text = "";
+        infoObject.transform.GetChild(1).GetComponent<TMP_Text>().text = Name;
+        infoObject.transform.GetChild(2).GetComponent<TMP_Text>().text = "";
         if (Value)
         {
             infoObject.anchoredPosition = currentSlot2.infoPosition;
 
-            infoObject.transform.GetChild(5).GetComponent<Text>().text = currentSlot2.item.cost.ToString();
-            infoObject.transform.GetChild(6).GetComponent<Text>().text = currentSlot2.item.weight.ToString();
+            infoObject.transform.GetChild(5).GetComponent<TMP_Text>().text = currentSlot2.item.cost.ToString();
+            infoObject.transform.GetChild(6).GetComponent<TMP_Text>().text = currentSlot2.item.weight.ToString();
 
             if (currentSlot2.item.itemType == ItemType.Medkit)
             {
@@ -609,122 +601,74 @@ public class DragAndDrop : MonoBehaviour
 
                 if(medkit.maxHeal > 0)
                 {
+                    TMP_Text detail = infoObject.transform.GetChild(2).GetComponent<TMP_Text>();
                     if (newMin == medkit.maxHeal)
                     {
-                        if(languageManager.currentLanguage == Language.Russian)
-                        {
-                            infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ Лечение: " + medkit.maxHeal + " ]" + '\n' + Description;
-                        }
-                        else if(languageManager.currentLanguage == Language.English)
-                        {
-                            infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ Healing: " + medkit.maxHeal + " ]" + '\n' + Description;
-                        }
-                        else if (languageManager.currentLanguage == Language.Indonesian)
-                        {
-                            infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ Penyembuhan: " + medkit.maxHeal + " ]" + '\n' + Description;
-                        }
+                        detail.text = Localization.Format(languageManager.currentLanguage,
+                            "[\u041B\u0435\u0447\u0435\u043D\u0438\u0435: {0}]\n{1}",
+                            "[ Healing: {0} ]\n{1}",
+                            "[ Penyembuhan: {0} ]\n{1}",
+                            medkit.maxHeal, Description);
                     }
                     else
                     {
-                        if (languageManager.currentLanguage == Language.Russian)
-                        {
-                            infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ Лечение: " + newMin + "-" + medkit.maxHeal + " ]" + '\n' + Description;
-                        }
-                        else if (languageManager.currentLanguage == Language.English)
-                        {
-                            infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ Healing: " + newMin + "-" + medkit.maxHeal + " ]" + '\n' + Description;
-                        }
-                        else if (languageManager.currentLanguage == Language.Indonesian)
-                        {
-                            infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ Penyembuhan: " + newMin + "-" + medkit.maxHeal + " ]" + '\n' + Description;
-                        }
+                        detail.text = Localization.Format(languageManager.currentLanguage,
+                            "[\u041B\u0435\u0447\u0435\u043D\u0438\u0435: {0}-{1}]\n{2}",
+                            "[ Healing: {0}-{1} ]\n{2}",
+                            "[ Penyembuhan: {0}-{1} ]\n{2}",
+                            newMin, medkit.maxHeal, Description);
                     }
                 }
                 else if(medkit.removeRadiation > 0)
                 {
-                    if (languageManager.currentLanguage == Language.Russian)
-                    {
-                        infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ Выводит радиацию: " + medkit.removeRadiation + " ]" + '\n' + Description;
-                    }
-                    else if (languageManager.currentLanguage == Language.English)
-                    {
-                        infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ Removes radiation: " + medkit.removeRadiation + " ]" + '\n' + Description;
-                    }
-                    else if (languageManager.currentLanguage == Language.Indonesian)
-                    {
-                        infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ Menghilangkan radiasi: " + medkit.removeRadiation + " ]" + '\n' + Description;
-                    }
+                    infoObject.transform.GetChild(2).GetComponent<TMP_Text>().text = Localization.Format(languageManager.currentLanguage,
+                        "[\u0412\u044B\u0432\u043E\u0434\u0438\u0442 \u0440\u0430\u0434\u0438\u0430\u0446\u0438\u044E: {0}]\n{1}",
+                        "[ Removes radiation: {0} ]\n{1}",
+                        "[ Menghilangkan radiasi: {0} ]\n{1}",
+                        medkit.removeRadiation, Description);
                 }
             }
             else if (currentSlot2.item.itemType == ItemType.Weapon || currentSlot2.item.itemType == ItemType.Grenade)
             {
                 WeaponItem weapon = currentSlot2.item.GetComponent<WeaponItem>();
 
-                if (languageManager.currentLanguage == Language.Russian)
-                {
-                    infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ Урон: " + weapon.minDamage + "-" + weapon.maxDamage + " ]" + '\n' + Description;
-                }
-                else if (languageManager.currentLanguage == Language.English)
-                {
-                    infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ Damage: " + weapon.minDamage + "-" + weapon.maxDamage + " ]" + '\n' + Description;
-                }
-                else if (languageManager.currentLanguage == Language.Indonesian)
-                {
-                    infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ Kerusakan: " + weapon.minDamage + "-" + weapon.maxDamage + " ]" + '\n' + Description;
-                }
+                infoObject.transform.GetChild(2).GetComponent<TMP_Text>().text = Localization.Format(languageManager.currentLanguage,
+                    "[\u0423\u0440\u043E\u043D: {0}-{1}]\n{2}",
+                    "[ Damage: {0}-{1} ]\n{2}",
+                    "[ Kerusakan: {0}-{1} ]\n{2}",
+                    weapon.minDamage, weapon.maxDamage, Description);
             }
             else if (currentSlot2.item.itemType == ItemType.Backpack)
             {
                 BackpackItem backpack = currentSlot2.item.GetComponent<BackpackItem>();
 
-                if (languageManager.currentLanguage == Language.Russian)
-                {
-                    infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ Дополнительные ячейки: " + (backpack.dopSlots - 10) + " ]" + '\n' + Description;
-                }
-                else if (languageManager.currentLanguage == Language.English)
-                {
-                    infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ Additional cells: " + (backpack.dopSlots - 10) + " ]" + '\n' + Description;
-                }
-                else if (languageManager.currentLanguage == Language.Indonesian)
-                {
-                    infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ Sel tambahan: " + (backpack.dopSlots - 10) + " ]" + '\n' + Description;
-                }
+                infoObject.transform.GetChild(2).GetComponent<TMP_Text>().text = Localization.Format(languageManager.currentLanguage,
+                    "[\u0414\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0435 \u044F\u0447\u0435\u0439\u043A\u0438: {0}]\n{1}",
+                    "[ Additional cells: {0} ]\n{1}",
+                    "[ Sel tambahan: {0} ]\n{1}",
+                    backpack.dopSlots - 10, Description);
             }
             else if (currentSlot2.item.itemType == ItemType.Other)
             {
                 BackpackItem backpack = currentSlot2.item.GetComponent<BackpackItem>();
 
-                if (languageManager.currentLanguage == Language.Russian)
-                {
-                    infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ Предмет Задания ]" + '\n' + Description;
-                }
-                else if (languageManager.currentLanguage == Language.English)
-                {
-                    infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ The Subject of the Assignment ]" + '\n' + Description;
-                }
-                else if (languageManager.currentLanguage == Language.Indonesian)
-                {
-                    infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ Subjek Tugas ]" + '\n' + Description;
-                }
+                infoObject.transform.GetChild(2).GetComponent<TMP_Text>().text = Localization.Format(languageManager.currentLanguage,
+                    "[\u041F\u0440\u0435\u0434\u043C\u0435\u0442 \u0417\u0430\u0434\u0430\u043D\u0438\u044F]\n{0}",
+                    "[ The Subject of the Assignment ]\n{0}",
+                    "[ Subjek Tugas ]\n{0}",
+                    Description);
             }
             else if (currentSlot2.item.itemType == ItemType.Craft)
             {
-                if (languageManager.currentLanguage == Language.Russian)
-                {
-                    infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ Компонент ]" + '\n' + Description;
-                }
-                else if (languageManager.currentLanguage == Language.English)
-                {
-                    infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ Component ]" + '\n' + Description;
-                }
-                else if (languageManager.currentLanguage == Language.Indonesian)
-                {
-                    infoObject.transform.GetChild(2).GetComponent<Text>().text = "[ Komponen ]" + '\n' + Description;
-                }
+                infoObject.transform.GetChild(2).GetComponent<TMP_Text>().text = Localization.Format(languageManager.currentLanguage,
+                    "[\u041A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442]\n{0}",
+                    "[ Component ]\n{0}",
+                    "[ Komponen ]\n{0}",
+                    Description);
             }
             else
             {
-                infoObject.transform.GetChild(2).GetComponent<Text>().text = Description;
+                infoObject.transform.GetChild(2).GetComponent<TMP_Text>().text = Description;
             }
         }
     }

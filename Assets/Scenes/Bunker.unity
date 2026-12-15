@@ -324,7 +324,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &21235105 stripped
@@ -6901,7 +6901,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1001 &470671892
@@ -9152,7 +9152,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1001 &486428581
@@ -10563,7 +10563,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1001 &618509987
@@ -13872,7 +13872,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &834964248
@@ -14736,7 +14736,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &930026936
@@ -15239,7 +15239,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1001 &1000233390
@@ -16103,7 +16103,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!95 &1078455318
@@ -19873,7 +19873,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &1466593578 stripped
@@ -21272,7 +21272,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1001 &1613299177
@@ -21364,7 +21364,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1001 &1634417740
@@ -21729,7 +21729,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1001 &1698973213
@@ -23093,7 +23093,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1809566996
@@ -23761,8 +23761,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6430975673304087550, guid: 9bc7cc6a6b467c24ebe62fcc5db6af7c, type: 3}
       propertyPath: nodes.Array.data[25].femaleNPCText
-      value: Sayangku, betapa kita telah berdosa... Kita seharusnya tidak melakukan
-        ini. Tolong tinggalkan aku sendiri.
+      value: "\u041C\u043E\u0439 \u0445\u043E\u0440\u043E\u0448\u0438\u0439, \u043A\u0430\u043A \u0436\u0435 \u043C\u044B \u0441\u043E\u0433\u0440\u0435\u0448\u0438\u043B\u0438... \u041D\u0430\u043C \u043D\u0435 \u0441\u0442\u043E\u0438\u043B\u043E \u044D\u0442\u0438\u043C \u0437\u0430\u043D\u0438\u043C\u0430\u0442\u044C\u0441\u044F. \u041F\u0440\u043E\u0448\u0443 \u0442\u0435\u0431\u044F, \u043E\u0441\u0442\u0430\u0432\u044C \u043C\u0435\u043D\u044F."
       objectReference: {fileID: 0}
     - target: {fileID: 6430975673304087550, guid: 9bc7cc6a6b467c24ebe62fcc5db6af7c, type: 3}
       propertyPath: nodes.Array.data[2].engMaleNPCText
@@ -23960,7 +23959,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6430975673304087550, guid: 9bc7cc6a6b467c24ebe62fcc5db6af7c, type: 3}
       propertyPath: nodes.Array.data[25].engFemaleNPCText
-      value: 
+      value: My dear, how we have sinned... We shouldn't have been doing this. Please leave me alone.
+      objectReference: {fileID: 0}
+    - target: {fileID: 6430975673304087550, guid: 9bc7cc6a6b467c24ebe62fcc5db6af7c, type: 3}
+      propertyPath: nodes.Array.data[25].indonesianFemaleNPCText
+      value: Sayangku, betapa kita telah berdosa... Kita seharusnya tidak melakukan ini. Tolong tinggalkan aku sendiri.
       objectReference: {fileID: 0}
     - target: {fileID: 6430975673304087550, guid: 9bc7cc6a6b467c24ebe62fcc5db6af7c, type: 3}
       propertyPath: nodes.Array.data[0].indonesianMaleNPCText
@@ -28074,7 +28077,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &2054406138 stripped
@@ -28356,7 +28359,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!4 &2102303185 stripped
@@ -33248,7 +33251,7 @@ PrefabInstance:
       value: -65.624054
       objectReference: {fileID: 0}
     - target: {fileID: 5649127605999305653, guid: 731666dd274cf1746a08b36c7c61b9d9, type: 3}
-      propertyPath: m_Text
+      propertyPath: m_text
       value: "\u0411\u0443\u043D\u043A\u0435\u0440"
       objectReference: {fileID: 0}
     - target: {fileID: 5649127606009097494, guid: 731666dd274cf1746a08b36c7c61b9d9, type: 3}
@@ -37080,7 +37083,7 @@ PrefabInstance:
       value: ShowPerkInfo
       objectReference: {fileID: 0}
     - target: {fileID: 8790496869642564681, guid: 731666dd274cf1746a08b36c7c61b9d9, type: 3}
-      propertyPath: m_Color.a
+      propertyPath: m_fontColor.a
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8990778294726380930, guid: 731666dd274cf1746a08b36c7c61b9d9, type: 3}
@@ -38298,7 +38301,7 @@ PrefabInstance:
     m_TransformParent: {fileID: 2133387862}
     m_Modifications:
     - target: {fileID: 566188808838330496, guid: 7e4fea42d2cccce4a9e2c2d89a852a27, type: 3}
-      propertyPath: m_Text
+      propertyPath: m_text
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1116043657962861200, guid: 7e4fea42d2cccce4a9e2c2d89a852a27, type: 3}
@@ -40156,7 +40159,7 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2133387864}
     - target: {fileID: 3950956671175190483, guid: 7e4fea42d2cccce4a9e2c2d89a852a27, type: 3}
-      propertyPath: m_Text
+      propertyPath: m_text
       value: "\u0412\u044B \u0443\u0432\u0435\u0440\u0435\u043D\u044B, \u0447\u0442\u043E
         \u0445\u043E\u0442\u0438\u0442\u0435 \u043F\u0440\u043E\u043F\u0443\u0441\u0442\u0438\u0442\u044C
         \u043E\u0431\u0443\u0447\u0435\u043D\u0438\u0435? \u0415\u0441\u043B\u0438

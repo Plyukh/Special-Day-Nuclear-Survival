@@ -1,0 +1,1882 @@
+﻿[
+    {
+        "group":  "itemName",
+        "ru":  "Ракетная Установка",
+        "en":  "Rocket Launcher",
+        "id":  "Peluncur Roket",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Guns\\Rocket Launcher.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Пропустить обучение",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\Bunker.unity"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Корпус Бензопилы",
+        "en":  "Chainsaw Body",
+        "id":  "Tubuh Gergaji Mesin",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Craft\\Chainsaw Body.prefab"
+    },
+    {
+        "group":  "perkName",
+        "ru":  "Вакцинация",
+        "en":  "Vaccination",
+        "id":  "Vaksinasi",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Взять Всё",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Поздравляем! Вы смогла завершить игру! Мир по достоинству оценил ваши поступки.  Желаете продолжить игру или начать новую?",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Церковное Убежище",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\ChurchShelter.unity"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Карта",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Кожа 3",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "locName",
+        "ru":  "Парк",
+        "en":  "Park",
+        "id":  "Taman",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Пила",
+        "en":  "Saw",
+        "id":  "Gergaji",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Craft\\Saw.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "7,62мм",
+        "en":  "7,62mm",
+        "id":  "7,62mm",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Ammo\\7,62mm.prefab"
+    },
+    {
+        "group":  "perkName",
+        "ru":  "Домушник",
+        "en":  "The Burglar",
+        "id":  "Pencuri itu",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Сохранить игру",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Новая игра",
+        "en":  "",
+        "id":  "",
+        "count":  2,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Женщина",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Бункер",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\Bunker.unity"
+    },
+    {
+        "group":  "iconName",
+        "ru":  "Интеллект",
+        "en":  "Intelligence",
+        "id":  "Kecerdasan",
+        "count":  2,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "locName",
+        "ru":  "Маяк",
+        "en":  "Lighthouse",
+        "id":  "Mercusuar",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Музыка:",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "perkName",
+        "ru":  "Призрак",
+        "en":  "Ghost",
+        "id":  "Hantu",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "perkName",
+        "ru":  "Торговец",
+        "en":  "Trader",
+        "id":  "Trader",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Отображение кадров:",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Элитный Виски",
+        "en":  "Elite Whiskey",
+        "id":  "Wiski Elite",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Other\\Elite Whiskey.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Батарея",
+        "en":  "Battery",
+        "id":  "Baterai",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Other\\Battery.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Корпус Оружия",
+        "en":  "Weapon Body",
+        "id":  "Badan Senjata",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Craft\\Weapon Body.prefab"
+    },
+    {
+        "group":  "skillName",
+        "ru":  "Общение",
+        "en":  "Speech",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Охотничий Дробовик",
+        "en":  "Hunting Shotgun",
+        "id":  "Senapan Berburu",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Guns\\Hunting Shotgun.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Нож Вилкинса",
+        "en":  "Wilkins Knife",
+        "id":  "Pisau Wilkins",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Melee Weapons\\Wilkins Knife.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Физическая сила. Оказывает влияние на начальное здоровье, грузоподъемность и навыки.",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "iconName",
+        "ru":  "Здоровье",
+        "en":  "Health",
+        "id":  "Kesehatan",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Характеристики",
+        "en":  "",
+        "id":  "",
+        "count":  2,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Огнемет",
+        "en":  "Flamethrower",
+        "id":  "Penyembur Api",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Guns\\Flamethrower.prefab"
+    },
+    {
+        "group":  "perkName",
+        "ru":  "Снайпер",
+        "en":  "The Sniper",
+        "id":  "Penembak Jitu",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "skillName",
+        "ru":  "Взлом",
+        "en":  "Lockpick",
+        "id":  "Peretasan",
+        "count":  2,
+        "source":  "\\Prefabs\\Objects\\Characters\\NPC.prefab"
+    },
+    {
+        "group":  "iconName",
+        "ru":  "Харизма",
+        "en":  "Charisma",
+        "id":  "Karisma",
+        "count":  2,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Сила",
+        "en":  "",
+        "id":  "",
+        "count":  3,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "skillName",
+        "ru":  "Кража",
+        "en":  "Steal",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Свалка",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\Dump.unity"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Гранаты",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Игра успешно сохранена!",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Редактор Персонажа",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "locName",
+        "ru":  "Мотель",
+        "en":  "Motel",
+        "id":  "Motel",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Нож",
+        "en":  "Knife",
+        "id":  "Pisau",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Melee Weapons\\Knife.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Создать",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Топливный Бак",
+        "en":  "Fuel Tank",
+        "id":  "Tangki Bahan Bakar",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Craft\\Fuel Tank.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Лес",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\Forest.unity"
+    },
+    {
+        "group":  "perkName",
+        "ru":  "Прицельная Стрельба",
+        "en":  "Targeted Shooting",
+        "id":  "Penembakan yang Ditargetkan",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "iconName",
+        "ru":  "Взлом",
+        "en":  "Lockpick",
+        "id":  "Peretasan",
+        "count":  2,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "5,56мм",
+        "en":  "5,56mm",
+        "id":  "5,56mm",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Ammo\\5,56mm.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Рация",
+        "en":  "Transmitter",
+        "id":  "Pemancar",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Other\\Transmitter.prefab"
+    },
+    {
+        "group":  "iconName",
+        "ru":  "Кража",
+        "en":  "Steal",
+        "id":  "Pencurian",
+        "count":  2,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "locName",
+        "ru":  "Клиника",
+        "en":  "Hospital",
+        "id":  "Rumah Sakit",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Церковь",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\Church.unity"
+    },
+    {
+        "group":  "locName",
+        "ru":  "Свалка",
+        "en":  "Dump",
+        "id":  "Dump",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Боеприпасы",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Бензопила",
+        "en":  "Chainsaw",
+        "id":  "Gergaji Mesin",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Melee Weapons\\Chainsaw.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Приклад Оружия",
+        "en":  "Weapon\u0027s Butt",
+        "id":  "Pantat Senjata",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Craft\\Weapon\u0027s Butt.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Частота кадров:",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Граната",
+        "en":  "Grenade",
+        "id":  "Granat",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Grenades\\Grenade.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Случайная Встреча",
+        "en":  "",
+        "id":  "",
+        "count":  7,
+        "source":  "\\Scenes\\Random Encounter 1.unity"
+    },
+    {
+        "group":  "locName",
+        "ru":  "Завод",
+        "en":  "Factory",
+        "id":  "Pabrik",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Инвентарь",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Мелкая Руда",
+        "en":  "Small Ore",
+        "id":  "Bijih Kecil",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Other\\Small Uranium Ore.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Клапан",
+        "en":  "Valve",
+        "id":  "Katup",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Craft\\Valve.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Способности",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "questName",
+        "ru":  "Серьезность Намерений [XP: 500]",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\ChurchShelter.unity"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Воспламенитель",
+        "en":  "Igniter",
+        "id":  "Penyala",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Craft\\Igniter.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Звуки:",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Арбалет",
+        "en":  "Crossbow",
+        "id":  "Crossbow",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Guns\\Crossbow.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Блокпост",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\Roadblock.unity"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Укороченный Дробовик",
+        "en":  "Lever Action Shotgun",
+        "id":  "Senapan Aksi Tuas",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Guns\\Lever Action Shotgun.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Молотов",
+        "en":  "Molotov",
+        "id":  "Molotov",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Grenades\\Molotov.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "9мм Пистолет",
+        "en":  "9mm Pistol",
+        "id":  "Pistol 9mm",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Guns\\9mm Pistol.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Изучить",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "skillName",
+        "ru":  "",
+        "en":  "",
+        "id":  "Operator Radio [XP: 2500]",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Нет",
+        "en":  "",
+        "id":  "",
+        "count":  2,
+        "source":  "\\Scenes\\Bunker.unity"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Корпус Ружья",
+        "en":  "Hunting Rifle Body",
+        "id":  "Badan Senapan Berburu",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Craft\\Hunting Rifle Body.prefab"
+    },
+    {
+        "group":  "perkName",
+        "ru":  "Обращение с Оружием",
+        "en":  "Handling of Weapons",
+        "id":  "Penanganan Senjata",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Бита",
+        "en":  "Bat",
+        "id":  "Pemukul",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Melee Weapons\\Bat.prefab"
+    },
+    {
+        "group":  "perkName",
+        "ru":  "Мусорщик",
+        "en":  "The Scavenger",
+        "id":  "The Scavenger",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "questName",
+        "ru":  "",
+        "en":  "Radio Operator [XP: 2500]",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "iconName",
+        "ru":  "Ловкость",
+        "en":  "Agility",
+        "id":  "Agility",
+        "count":  2,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Туалетная Бумага",
+        "en":  "Toilet Roll",
+        "id":  "Gulungan Toilet",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Other\\Toilet Roll.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Йодид Калия",
+        "en":  "Potassium Iodide",
+        "id":  "Kalium Iodida",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Medicines\\Potassium Iodide.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Автосохранение завершено",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Медикаменты",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Загрузить игру",
+        "en":  "",
+        "id":  "",
+        "count":  2,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Барабан Револьвера",
+        "en":  "Revolver Drum",
+        "id":  "Drum Revolver",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Craft\\Revolver Drum.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Корпус Арбалета",
+        "en":  "Crossbow Body",
+        "id":  "Tubuh Panah Otomatis",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Craft\\Crossbow Body.prefab"
+    },
+    {
+        "group":  "iconName",
+        "ru":  "Торговля",
+        "en":  "Batert",
+        "id":  "Perdagangan",
+        "count":  2,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Ловкость",
+        "en":  "",
+        "id":  "",
+        "count":  2,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Финальный Штрих",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Судно",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\Ship.unity"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Ваша внешность превосходна!",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Язык:",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Корпус Установки",
+        "en":  "Rocket Launcher Body",
+        "id":  "Badan Peluncur Roket",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Craft\\Rocket Launcher Body.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Чтобы сохраниться, требуется выйти из режима скрытности и боя",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Алкоголь",
+        "en":  "Alcohol",
+        "id":  "Alkohol",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Craft\\Alcohol.prefab"
+    },
+    {
+        "group":  "questName",
+        "ru":  "Пожизненный Проездной [XP: 1000]",
+        "en":  "",
+        "id":  "",
+        "count":  2,
+        "source":  "\\Scenes\\Lighthouse.unity"
+    },
+    {
+        "group":  "iconName",
+        "ru":  "Общение",
+        "en":  "Speech",
+        "id":  "Komunikasi",
+        "count":  2,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Вы уверены, что хотите начать новую игру? Ваш игровой прогресс будет сброшен. Вам придется создавать нового персонажа.",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Колесо",
+        "en":  "Wheel",
+        "id":  "Roda",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Other\\Wheel.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Топливо",
+        "en":  "Fuel",
+        "id":  "Bahan Bakar",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Ammo\\Fuel.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Стальной Приклад",
+        "en":  "Metal Butt",
+        "id":  "Pantat Logam",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Craft\\Metal Butt.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Шахта",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\Mine.unity"
+    },
+    {
+        "group":  "skillName",
+        "ru":  "Ремонт",
+        "en":  "Repair",
+        "id":  "Perbaikan",
+        "count":  2,
+        "source":  "\\Prefabs\\Objects\\Characters\\NPC.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Научный Центр",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\ScienceCenter.unity"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Лут",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "5 Литров Воды",
+        "en":  "5 Liters Of Water",
+        "id":  "5 Liter Air",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Other\\5 Liters Of Water.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Борода",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Двигатель",
+        "en":  "Engine",
+        "id":  "Mesin",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Other\\Engine.prefab"
+    },
+    {
+        "group":  "skillName",
+        "ru":  "Без Оружия",
+        "en":  "Unarmed",
+        "id":  "Tanpa Senjata",
+        "count":  2,
+        "source":  "\\Prefabs\\Objects\\Characters\\NPC.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Таблетки",
+        "en":  "Pills",
+        "id":  "Pil",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Medicines\\Pills.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Безжизненный Бункер",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\LifelessBunker.unity"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Походный Рюкзак",
+        "en":  "Camping Gear",
+        "id":  "Peralatan Berkemah",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Backpacks\\Camping Gear.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Аптечка",
+        "en":  "First Aid Kit",
+        "id":  "First Aid Kit",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Medicines\\First Aid Kit.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Компас",
+        "en":  "Compass",
+        "id":  "Kompas",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Other\\Compass.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Средняя Руда",
+        "en":  "Medium Ore",
+        "id":  "Bijih Sedang",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Other\\Medium Uranium Ore.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Автосохранение...",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Ориентир",
+        "en":  "Landmark",
+        "id":  "Tengara",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Other\\Landmark.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Бар",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\Bar.unity"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Защитный Костюм",
+        "en":  "Hazmat",
+        "id":  "Hazmat",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Armor\\Hazmat.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Да",
+        "en":  "",
+        "id":  "",
+        "count":  2,
+        "source":  "\\Scenes\\Bunker.unity"
+    },
+    {
+        "group":  "iconName",
+        "ru":  "Медицина",
+        "en":  "Doctor",
+        "id":  "Dokter",
+        "count":  2,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "perkName",
+        "ru":  "Карманник",
+        "en":  "Pickpocket",
+        "id":  "Pencopet",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Вы уверены, что хотите пропустить обучение? Если играйте первый раз, то вам следует пройти обучение! Без обучения вы обречены.",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\Bunker.unity"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Какой урон может перенести ваш персонаж перед тем, как погибнуть.",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Мятежник Пустоши",
+        "en":  "Wasteland Rebel",
+        "id":  "Wasteland Rebel",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Guns\\Wasteland Rebel.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Харизма",
+        "en":  "",
+        "id":  "",
+        "count":  2,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Спусковой Механизм",
+        "en":  "Firing Mechanism",
+        "id":  "Mekanisme Penembakan",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Craft\\Firing Mechanism.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Внешние Данные",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "questName",
+        "ru":  "Рабочие Руки  [XP: 1000]",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\Dump.unity"
+    },
+    {
+        "group":  "perkName",
+        "ru":  "Похоронная",
+        "en":  "The Funeral Blow",
+        "id":  "Pukulan Pemakaman",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Букет",
+        "en":  "Bouquet",
+        "id":  "Bouquet",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Other\\Bouquet.prefab"
+    },
+    {
+        "group":  "locName",
+        "ru":  "Лес",
+        "en":  "Forest",
+        "id":  "Hutan",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "skillName",
+        "ru":  "Торговля",
+        "en":  "Barter",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "locName",
+        "ru":  "Бар",
+        "en":  "Bar",
+        "id":  "Bar",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Пожарный Топор",
+        "en":  "Fire Axe",
+        "id":  "Kapak Api",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Melee Weapons\\Fire Axe.prefab"
+    },
+    {
+        "group":  "skillName",
+        "ru":  "Кража",
+        "en":  "Steal",
+        "id":  "Pencurian",
+        "count":  2,
+        "source":  "\\Prefabs\\Objects\\Characters\\NPC.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Парк",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\Park.unity"
+    },
+    {
+        "group":  "skillName",
+        "ru":  "Наука",
+        "en":  "Science",
+        "id":  "Ilmu pengetahuan",
+        "count":  2,
+        "source":  "\\Prefabs\\Objects\\Characters\\NPC.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Приклад Ружья",
+        "en":  "Hunting Rifle Butt",
+        "id":  "Pantat Senapan Berburu",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Craft\\Hunting Rifle Butt.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Кожа 1",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "iconName",
+        "ru":  "Пушки",
+        "en":  "Guns",
+        "id":  "Senjata",
+        "count":  2,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "skillName",
+        "ru":  "Пушки",
+        "en":  "Guns",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "locName",
+        "ru":  "Бункер",
+        "en":  "Bunker",
+        "id":  "Bunker",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Маяк",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\Lighthouse.unity"
+    },
+    {
+        "group":  "perkName",
+        "ru":  "Убийца",
+        "en":  "Killer",
+        "id":  "Pembunuh",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Боевая Броня",
+        "en":  "Combat Armor",
+        "id":  "Combat Armor",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Armor\\Combat Armor.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Лом",
+        "en":  "Crowbar",
+        "id":  "Linggis",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Melee Weapons\\Crowbar.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Войти",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "questName",
+        "ru":  "Пополнение [XP: 500]",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\ChurchShelter.unity"
+    },
+    {
+        "group":  "perkName",
+        "ru":  "Сердцеед",
+        "en":  "The Heartthrob",
+        "id":  "The Heartthrob",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "perkName",
+        "ru":  "Фармакология",
+        "en":  "Pharmacology",
+        "id":  "Farmakologi",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Мотель",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\Motel.unity"
+    },
+    {
+        "group":  "skillName",
+        "ru":  "Торговля",
+        "en":  "Barter",
+        "id":  "Perdagangan",
+        "count":  2,
+        "source":  "\\Prefabs\\Objects\\Characters\\NPC.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Опасный Гриб",
+        "en":  "Dangerous Mushroom",
+        "id":  "Jamur Berbahaya",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Craft\\Dangerous Mushroom.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Некоторые замки были открыты",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Металл",
+        "en":  "Metal",
+        "id":  "Logam",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Craft\\Metal.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Ракеты",
+        "en":  "Rockets",
+        "id":  "Roket",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Ammo\\Rockets.prefab"
+    },
+    {
+        "group":  "perkName",
+        "ru":  "В Жбан!",
+        "en":  "Headshot!",
+        "id":  "Headshot!",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Настройки",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Мужчина",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "perkName",
+        "ru":  "Джонни Кейдж",
+        "en":  "Johnny Cage",
+        "id":  "Johnny Cage",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Частный Дом",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\PrivateHouse.unity"
+    },
+    {
+        "group":  "locName",
+        "ru":  "Шахта",
+        "en":  "Mine",
+        "id":  "Milikku",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Прическа",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "9мм",
+        "en":  "9mm",
+        "id":  "9mm",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Ammo\\9mm.prefab"
+    },
+    {
+        "group":  "iconName",
+        "ru":  "Без Оружия",
+        "en":  "Unarmed",
+        "id":  "Tanpa Senjata",
+        "count":  2,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Рулевое Колесо",
+        "en":  "Steering",
+        "id":  "Kemudi",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Other\\Steering.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Здоровье",
+        "en":  "",
+        "id":  "",
+        "count":  2,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "iconName",
+        "ru":  "Опыт",
+        "en":  "Experience",
+        "id":  "Pengalaman",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Дробь",
+        "en":  "12G",
+        "id":  "12G",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Ammo\\12G.prefab"
+    },
+    {
+        "group":  "perkName",
+        "ru":  "Каменная Кожа",
+        "en":  "Stone Skin",
+        "id":  "Kulit Batu",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "skillName",
+        "ru":  "Холодное Оружие",
+        "en":  "Melee Weapons",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Персонаж близок к оценке \"Идеален\", но ему явно чего-то не хватает... Например, имени. Вы же хотите чтобы его запомнил весь мир?",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "iconName",
+        "ru":  "Наука",
+        "en":  "Science",
+        "id":  "Ilmu pengetahuan",
+        "count":  2,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Ноутбук",
+        "en":  "Laptop",
+        "id":  "Laptop",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Other\\Laptop.prefab"
+    },
+    {
+        "group":  "locName",
+        "ru":  "Частный Дом",
+        "en":  "Private House",
+        "id":  "Rumah Pribadi",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "iconName",
+        "ru":  "Сила",
+        "en":  "Strength",
+        "id":  "Kekuatan",
+        "count":  2,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Внимание!",
+        "en":  "",
+        "id":  "",
+        "count":  2,
+        "source":  "\\Scenes\\Bunker.unity"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Оптический Прицел",
+        "en":  "Scope",
+        "id":  "Teropong Senapan",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Craft\\Scope.prefab"
+    },
+    {
+        "group":  "perkName",
+        "ru":  "Коронная",
+        "en":  "Signature Strike",
+        "id":  "Pemogokan Tanda Tangan",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "locName",
+        "ru":  "Судно",
+        "en":  "Ship",
+        "id":  "Kapal",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "perkName",
+        "ru":  "Бережливый",
+        "en":  "Thrifty",
+        "id":  "Hemat",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "skillName",
+        "ru":  "Взлом",
+        "en":  "Lockpick",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Продолжить",
+        "en":  "",
+        "id":  "",
+        "count":  2,
+        "source":  "\\Scenes\\Bunker.unity"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Оружие",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "skillName",
+        "ru":  "Наука",
+        "en":  "Science",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Арматура",
+        "en":  "Rebar Club",
+        "id":  "Pemukul Besi Beton",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Melee Weapons\\Rebar Club.prefab"
+    },
+    {
+        "group":  "locName",
+        "ru":  "Церковь",
+        "en":  "Church",
+        "id":  "Gereja",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Качество:",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "iconName",
+        "ru":  "Ремонт",
+        "en":  "Repair",
+        "id":  "Perbaikan",
+        "count":  2,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Охотничье Ружье",
+        "en":  "Hunting Rifle",
+        "id":  "Senapan Berburu",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Guns\\Hunting Rifle.prefab"
+    },
+    {
+        "group":  "skillName",
+        "ru":  "Без Оружия",
+        "en":  "Unarmed",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Завод",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\Factory.unity"
+    },
+    {
+        "group":  "skillName",
+        "ru":  "Доктор",
+        "en":  "Doctor",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "locName",
+        "ru":  "Блокпост",
+        "en":  "Roadblock",
+        "id":  "Penghalang Jalan",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Одежда Странника",
+        "en":  "The Wanderer\u0027s Clothes",
+        "id":  "Pakaian Pengembara",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Armor\\The Wanderer\u0027s Clothes.prefab"
+    },
+    {
+        "group":  "perkName",
+        "ru":  "Мутация",
+        "en":  "The Mutation",
+        "id":  "Mutasi tersebut",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Задания",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "iconName",
+        "ru":  "Уровень",
+        "en":  "Level",
+        "id":  "Tingkat",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Штурмовая Винтовка",
+        "en":  "Assault Rifle",
+        "id":  "Senapan Serbu",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Guns\\Assault Rifle.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Револьвер",
+        "en":  "Revolver",
+        "id":  "Revolver",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Guns\\Revolver.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Опыт",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Ткань",
+        "en":  "Cloth",
+        "id":  "Kain",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Craft\\Cloth.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Крупная Руда",
+        "en":  "Large Ore",
+        "id":  "Bijih Besar",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Other\\Large Uranium Ore.prefab"
+    },
+    {
+        "group":  "skillName",
+        "ru":  "Ремонт",
+        "en":  "Repair",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "skillName",
+        "ru":  "Пушки",
+        "en":  "Guns",
+        "id":  "Senjata",
+        "count":  2,
+        "source":  "\\Prefabs\\Objects\\Characters\\NPC.prefab"
+    },
+    {
+        "group":  "questName",
+        "ru":  "Долги [XP: 1000]",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\Mine.unity"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Странный Гриб",
+        "en":  "Strange Mushroom",
+        "id":  "Jamur Aneh",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Craft\\Strange Mushroom.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Библия",
+        "en":  "The Bible",
+        "id":  "Alkitab",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Other\\The Bible.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Камень",
+        "en":  "Stone",
+        "id":  "Batu",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Other\\Stone.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Рюкзак",
+        "en":  "Backpack",
+        "id":  "Ransel",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Backpacks\\Backpack.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Кожа 2",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "skillName",
+        "ru":  "Общение",
+        "en":  "Speech",
+        "id":  "Komunikasi",
+        "count":  2,
+        "source":  "\\Prefabs\\Objects\\Characters\\NPC.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Приклад Арбалета",
+        "en":  "Crossbow Butt",
+        "id":  "Pantat Busur Silang",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Craft\\Crossbow Butt.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Тени:",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Рюкзак Мальчика",
+        "en":  "Boy\u0027s Backpack",
+        "id":  "Ransel Anak Laki-Laki",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Backpacks\\Boy\u0027s Backpack.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Нейролептики",
+        "en":  "Antipsychotics",
+        "id":  "Antipsikotik",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Other\\Antipsychotics.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Рюкзак Девочки",
+        "en":  "Girl\u0027s Backpack",
+        "id":  "Ransel Anak Perempuan",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Backpacks\\Girl\u0027s Backpack.prefab"
+    },
+    {
+        "group":  "skillName",
+        "ru":  "Холодное Оружие",
+        "en":  "Melee Weapons",
+        "id":  "Baja Dingin",
+        "count":  2,
+        "source":  "\\Prefabs\\Objects\\Characters\\NPC.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Клиника",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\Hospital.unity"
+    },
+    {
+        "group":  "perkName",
+        "ru":  "Знание Анатомии",
+        "en":  "Knowledge of Anatomy",
+        "id":  "Pengetahuan tentang Anatomi",
+        "count":  1,
+        "source":  "\\Prefabs\\Other\\Canvas.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Интеллект",
+        "en":  "",
+        "id":  "",
+        "count":  2,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Внимание!                                                 Выбранные характеристики в дальнейшем изменить невозможно!",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Ствол Дробовика",
+        "en":  "Shotgun Barrel",
+        "id":  "Laras Senapan",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Craft\\Shotgun Barrel.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Порох",
+        "en":  "Gunpowder",
+        "id":  "Bubuk Mesiu",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Craft\\Gunpowder.prefab"
+    },
+    {
+        "group":  "ui",
+        "ru":  "Ваши навыки совершенны!",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "iconName",
+        "ru":  "Холодное Оружие",
+        "en":  "Melee Weapons",
+        "id":  "Baja Dingin",
+        "count":  2,
+        "source":  "\\Scenes\\CharecterCreator.unity"
+    },
+    {
+        "group":  "questName",
+        "ru":  "Завод - Наше Все  [XP: 4500]",
+        "en":  "",
+        "id":  "",
+        "count":  1,
+        "source":  "\\Scenes\\Dump.unity"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "0,45 \"Магнум\"",
+        "en":  "0,45 Magnum",
+        "id":  "0,45 Magnum",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Ammo\\0,45 Magnum.prefab"
+    },
+    {
+        "group":  "itemName",
+        "ru":  "Болты",
+        "en":  "Bolts",
+        "id":  "Bolts",
+        "count":  1,
+        "source":  "\\Prefabs\\Items\\Ammo\\Bolts.prefab"
+    },
+    {
+        "group":  "skillName",
+        "ru":  "Доктор",
+        "en":  "Doctor",
+        "id":  "Dokter",
+        "count":  2,
+        "source":  "\\Prefabs\\Objects\\Characters\\NPC.prefab"
+    }
+]

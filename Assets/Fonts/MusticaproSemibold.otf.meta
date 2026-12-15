@@ -10,7 +10,11 @@ TrueTypeFontImporter:
   includeFontData: 1
   fontNames:
   - Mustica Pro
-  fallbackFontReferences: []
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: 7c1e9a2b4d6f4803a5b7c9d1e3f50284, type: 3}
+  - {fileID: 12800000, guid: 8d2f0b3c5e704914b6c8d0e2f4061395, type: 3}
+  - {fileID: 12800000, guid: 9e301c4d6f815025c7d9e1f3051724a6, type: 3}
+  - {fileID: 12800000, guid: af412d5e70926136d8e0f204162835b7, type: 3}
   customCharacters: 
   fontRenderingMode: 0
   ascentCalculationMode: 1

@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,7 +12,7 @@ public class Keyboard : MonoBehaviour
     private TouchScreenKeyboard keyboard;
 
     public KeyboardType keyboardType;
-    public Text keyboardText;
+    public TMP_Text keyboardText;
 
     private void Update()
     {

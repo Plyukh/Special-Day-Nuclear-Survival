@@ -1,0 +1,947 @@
+[
+    {
+        "group":  "death",
+        "ru":  "Ваша смерть ничего не изменила.",
+        "en":  "Your death has not changed anything.",
+        "id":  "Kematianmu tidak mengubah apa pun.",
+        "source":  "Player.prefab"
+    },
+    {
+        "group":  "death",
+        "ru":  "Тьма поглотила вас. Покойся с миром.",
+        "en":  "The darkness has swallowed you up. Rest in peace.",
+        "id":  "Kegelapan telah menelanmu. Beristirahatlah dengan tenang.",
+        "source":  "Player.prefab"
+    },
+    {
+        "group":  "death",
+        "ru":  "Вы долго путешествовали в поисках чего-то, но нашли только смерть.",
+        "en":  "You have traveled for a long time in search of something, but you have found only death.",
+        "id":  "Anda telah melakukan perjalanan untuk waktu yang lama untuk mencari sesuatu, tetapi Anda hanya menemukan kematian.",
+        "source":  "Player.prefab"
+    },
+    {
+        "group":  "death",
+        "ru":  "Вы погибли. Ваш мерзкий труп не нужен даже падальщикам.",
+        "en":  "You\u0027re dead. Even scavengers don\u0027t need your filthy corpse.",
+        "id":  "Kau sudah mati. Bahkan pemulung pun tidak membutuhkan mayatmu yang kotor.",
+        "source":  "Player.prefab"
+    },
+    {
+        "group":  "death",
+        "ru":  "Ваше приключение завершилось.",
+        "en":  "Your adventure is over.",
+        "id":  "Petualangan Anda sudah berakhir.",
+        "source":  "Player.prefab"
+    },
+    {
+        "group":  "death",
+        "ru":  "Смерть - это не самое ужасное. Возможно, ваш труп используют для плотских утех.",
+        "en":  "Death is not the worst thing. Perhaps your corpse is being used for carnal pleasures.",
+        "id":  "Kematian bukanlah hal yang terburuk. Mungkin mayatmu digunakan untuk kesenangan duniawi.",
+        "source":  "Player.prefab"
+    },
+    {
+        "group":  "death",
+        "ru":  "Ваши мучения окончены.",
+        "en":  "Your torment is over.",
+        "id":  "Siksaan Anda sudah berakhir.",
+        "source":  "Player.prefab"
+    },
+    {
+        "group":  "death",
+        "ru":  "Сомневаюсь, что Бог ждет вас на небесах.",
+        "en":  "I doubt that God is waiting for you in heaven.",
+        "id":  "Saya ragu bahwa Tuhan sedang menunggu Anda di surga.",
+        "source":  "Player.prefab"
+    },
+    {
+        "group":  "death",
+        "ru":  "Этот мир слишком жесток. Может быть, загробный мир будет более дружелюбным.",
+        "en":  "This world is too cruel. Maybe the afterlife will be more friendly.",
+        "id":  "Dunia ini terlalu kejam. Mungkin akhirat akan lebih bersahabat.",
+        "source":  "Player.prefab"
+    },
+    {
+        "group":  "death",
+        "ru":  "Ваша смерть послужит примером того, как не стоит выживать в данном мире.",
+        "en":  "Your death will serve as an example of how not to survive in this world.",
+        "id":  "Kematianmu akan menjadi contoh bagaimana tidak bertahan hidup di dunia ini.",
+        "source":  "Player.prefab"
+    },
+    {
+        "group":  "train",
+        "ru":  "Добро пожаловать в обучение. Тут вас посвятят в базовые механики игры.",
+        "en":  "Welcome to learning. Here you will be introduced to the basic mechanics of the game.",
+        "id":  "Selamat datang untuk belajar. Di sini Anda akan diperkenalkan dengan mekanisme dasar permainan.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Для начала, попробуем перейти в следующую комнату. Комнаты, в которых вы еще не были, закрыты черным туманом.",
+        "en":  "First, let\u0027s try to move to the next room. The rooms you haven\u0027t been to yet are covered with black fog.",
+        "id":  "Pertama, mari kita coba pindah ke kamar sebelah. Kamar-kamar yang belum pernah Anda kunjungi tertutup kabut hitam.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Коснитесь пола для того, чтобы персонаж сдвинулся с места и развеял туман.",
+        "en":  "Tap the floor to make the character move and dispel the fog.",
+        "id":  "Ketuk lantai untuk membuat karakter bergerak dan menghilangkan kabut.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Отлично, теперь попробуем что-нибудь новенькое. Например, поискать полезные предметы.",
+        "en":  "Great, now let\u0027s try something new. For example, to search for useful items.",
+        "id":  "Bagus, sekarang mari kita coba sesuatu yang baru. Misalnya, untuk mencari barang-barang yang berguna.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Ящик, который находится в этой комнате, выглядит симпатично. Его следует обыскать.",
+        "en":  "The box that is in this room looks nice. He should be searched.",
+        "id":  "Kotak yang ada di ruangan ini terlihat bagus. Dia harus digeledah.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Коснитесь ящика для того, чтобы выбрать действие \"Обыскать\".",
+        "en":  "Tap the mailbox to select the \"Search\" action.",
+        "id":  "Ketuk kotak surat untuk memilih tindakan \"Cari\".",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Великолепно, теперь нужно забрать предметы из ящика в свой инвентарь, который находится слева.",
+        "en":  "Great, now you need to pick up the items from the drawer in your inventory, which is on the left.",
+        "id":  "Bagus, sekarang Anda perlu mengambil barang-barang dari laci di inventaris Anda, yang ada di sebelah kiri.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "На данный момент у вас свободно 10 ячеек, в дальнейшем вы сможете увеличить их количество, но для этого вам придется найти рюкзак.",
+        "en":  "At the moment, you have 10 free slots, in the future you can increase their number, but for this you will have to find a backpack.",
+        "id":  "Saat ini, Anda memiliki 10 slot gratis, di masa mendatang Anda dapat menambah jumlahnya, tetapi untuk ini Anda harus menemukan tas punggung.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Но о рюкзаке сейчас рано думать. Разберемся хотя бы с тем, что имеем.",
+        "en":  "But it\u0027s too early to think about a backpack right now. Let\u0027s at least figure out what we have.",
+        "id":  "Tapi masih terlalu dini untuk memikirkan tas punggung sekarang. Setidaknya mari kita cari tahu apa yang kita miliki.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Коснитесь и удерживайте предмет, пока не переместите его в свободную ячейку вашего инвентаря. Таким образом переместите оба предмета.",
+        "en":  "Tap and hold an item until you move it to an empty slot in your inventory. Move both items this way.",
+        "id":  "Ketuk dan tahan item hingga Anda memindahkannya ke slot kosong di inventaris Anda. Pindahkan kedua item dengan cara ini.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Вы делаете успехи! Так держать!",
+        "en":  "You\u0027re making progress! Keep it up!",
+        "id":  "Anda membuat kemajuan! Teruskan!",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Предметы у нас. Теперь закроем \"Меню Обыска\" и будем двигаться дальше.",
+        "en":  "We have the items. Now let\u0027s close the \"Search Menu\" and move on.",
+        "id":  "Kami memiliki barang-barangnya. Sekarang mari kita tutup \"Menu Pencarian\" dan lanjutkan.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Нажмите на кнопку в верхнем правом углу экрана для того, чтобы закрыть меню.",
+        "en":  "Click on the button in the upper-right corner of the screen to close the menu.",
+        "id":  "Klik tombol di sudut kanan atas layar untuk menutup menu.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Теперь стоит попробовать добыть предметы другим способом.",
+        "en":  "Now it\u0027s worth trying to get the items in another way.",
+        "id":  "Sekarang ada baiknya mencoba mendapatkan item dengan cara lain.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Видите вон тот железный лист? Отлично! Этот лист вы разберете на металлолом.",
+        "en":  "Do you see that iron sheet over there? Great! You will disassemble this sheet for scrap.",
+        "id":  "Apakah Anda melihat lembaran besi di sana? Bagus! Anda akan membongkar lembaran ini untuk memo.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Стоит вас предупредить, что некоторые объекты для взаимодействия требуют проверку ваших навыков. В данном случае это навык \"Ремонт\".",
+        "en":  "It is worth warning you that some objects require a test of your skills to interact. In this case, it\u0027s a \"Repair\" skill.",
+        "id":  "Perlu memperingatkan Anda bahwa beberapa objek memerlukan pengujian keterampilan Anda untuk berinteraksi. Dalam hal ini, ini adalah keterampilan \"Perbaikan\".",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Не волнуйтесь, у вас получится разобрать железный лист. Но в дальнейшем может не получиться.",
+        "en":  "Don\u0027t worry, you will be able to disassemble the iron sheet. But it may not work out in the future.",
+        "id":  "Jangan khawatir, Anda akan dapat membongkar lembaran besinya. Tapi itu mungkin tidak berhasil di masa depan.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Коснитесь железного листа для того, чтобы выбрать действие \"Разобрать\", а затем \"Обыскать\".",
+        "en":  "Tap the iron sheet to select the \"Disassemble\" action, and then \"Search\".",
+        "id":  "Ketuk lembaran besi untuk memilih tindakan \"Bongkar\", lalu \"Cari\".",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Не было сомнений, что у вас получится разобрать этот лист!",
+        "en":  "There was no doubt that you would be able to make out this sheet!",
+        "id":  "Tidak ada keraguan bahwa Anda akan dapat melihat lembaran ini!",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Заберите металл так же, как и раньше забирали гранату и аптечку.",
+        "en":  "Take the metal the same way you took the grenade and the first-aid kit before.",
+        "id":  "Ambil logamnya dengan cara yang sama seperti Anda mengambil granat dan kotak pertolongan pertama sebelumnya.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Коснитесь и удерживайте предмет, пока не переместите его в свободную ячейку вашего инвентаря.",
+        "en":  "Tap and hold an item until you move it to an empty slot in your inventory.",
+        "id":  "Ketuk dan tahan item hingga Anda memindahkannya ke slot kosong di inventaris Anda.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Вам определенно понадобится металл, если вы собираетесь использовать навык \"Наука\". Но об этом потом.",
+        "en":  "You will definitely need metal if you are going to use the Science skill. But more about that later.",
+        "id":  "Anda pasti akan membutuhkan logam jika Anda akan menggunakan keterampilan Sains. Tapi lebih lanjut tentang itu nanti.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Не устали? Будем двигаться дальше?",
+        "en":  "Aren\u0027t you tired? Are we going to move on?",
+        "id":  "Apakah kamu tidak lelah? Apakah kita akan melanjutkan?",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Превосходно! Нажмите на кнопку в верхнем правом углу экрана для того, чтобы закрыть меню.",
+        "en":  "Excellent! Click on the button in the upper-right corner of the screen to close the menu.",
+        "id":  "Luar biasa! Klik tombol di sudut kanan atas layar untuk menutup menu.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "В этой комнате, вы сделали все, что могли. Пришло время выдвигаться в следующую комнату.",
+        "en":  "In this room, you\u0027ve done everything you can. It\u0027s time to move into the next room.",
+        "id":  "Di ruangan ini, Anda telah melakukan semua yang Anda bisa. Sudah waktunya untuk pindah ke kamar sebelah.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Следующая задача потребует от вас открыть дверь. Справитесь ли вы с этим?",
+        "en":  "The next task will require you to open the door. Can you handle it?",
+        "id":  "Tugas selanjutnya akan mengharuskan Anda untuk membuka pintu. Bisakah kamu mengatasinya?",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Коснитесь двери для того, чтобы выбрать действие \"Открыть\". После этого, перейдите в следующую комнату.",
+        "en":  "Tap the door to select the \"Open\" action. After that, go to the next room.",
+        "id":  "Ketuk pintu untuk memilih tindakan \"Buka\". Setelah itu, pergi ke kamar sebelah.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "И вот мы уже в новой комнате. Не стоит пугаться, это всего лишь человек.",
+        "en":  "And now we\u0027re in a new room. Don\u0027t be scared, it\u0027s just a person.",
+        "id":  "Dan sekarang kita berada di ruangan baru. Jangan takut, itu hanya manusia.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Как вы видите, он не агрессивен. Попробуйте поговорить с ним.",
+        "en":  "As you can see, he is not aggressive. Try to talk to him.",
+        "id":  "Seperti yang Anda lihat, dia tidak agresif. Cobalah untuk berbicara dengannya.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Коснитесь персонажа для того, чтобы выбрать действие \"Поговорить\".",
+        "en":  "Tap the character to select the \"Talk\" action.",
+        "id":  "Ketuk karakter untuk memilih tindakan \"Bicara\".",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Вы открыли диалоговое меню. Вверху указано, что сказал вам персонаж, а внизу - что вы можете ответить.",
+        "en":  "You have opened the dialog menu. At the top it says what the character told you, and at the bottom it says what you can answer.",
+        "id":  "Anda telah membuka menu dialog. Di bagian atas tertulis apa yang dikatakan karakter tersebut kepada Anda, dan di bagian bawah tertulis apa yang dapat Anda jawab.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "На данный момент у вас только один вариант ответа, так как ваш собеседник не очень разговорчив.",
+        "en":  "At the moment, you have only one answer option, as your interlocutor is not very talkative.",
+        "id":  "Saat ini, Anda hanya memiliki satu pilihan jawaban, karena lawan bicara Anda tidak terlalu banyak bicara.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Что ж, расстраиваться из-за этого не стоит. В будущем вы найдете интересных собеседников.",
+        "en":  "Well, you shouldn\u0027t get upset about it. You will find interesting people to talk to in the future.",
+        "id":  "Nah, Anda tidak perlu kesal karenanya. Anda akan menemukan orang-orang yang menarik untuk diajak bicara di masa depan.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Оставим в покое этого беднягу.",
+        "en":  "Let\u0027s leave this poor guy alone.",
+        "id":  "Mari kita tinggalkan orang malang ini sendirian.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Нажмите на единственный вариант ответа, и диалоговое меню закроется.",
+        "en":  "Click on the only answer option, and the dialog menu will close.",
+        "id":  "Klik pada satu-satunya opsi jawaban, dan menu dialog akan ditutup.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Вам следует ознакомиться с возможностью \"Кража\". Возможно, это не очень этично, но иногда другого выхода нет.",
+        "en":  "You should familiarize yourself with the possibility of \"Theft\". It may not be very ethical, but sometimes there is no other way out.",
+        "id":  "Anda harus membiasakan diri dengan kemungkinan \"Pencurian\". Ini mungkin tidak terlalu etis, tetapi terkadang tidak ada jalan keluar lain.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "В нашей ситуации в этом нет необходимости. Но вам нужно обучиться этой механике.",
+        "en":  "In our situation, this is not necessary. But you need to learn these mechanics.",
+        "id":  "Dalam situasi kita, ini tidak perlu. Tetapi Anda perlu mempelajari mekanisme ini.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Для начала вам нужно переключиться в \"Режим Скрытности\". Для того, чтобы это сделать, вам требуется нажать кнопку снизу справа.",
+        "en":  "First you need to switch to the \"Stealth Mode\". In order to do this, you need to click the button on the bottom right.",
+        "id":  "Pertama, Anda perlu beralih ke \"Mode Siluman\". Untuk melakukan ini, Anda perlu mengklik tombol di kanan bawah.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Чудно, теперь вы в \"Режиме Скрытности\". В этом режиме вы можете передвигаться через агрессивных персонажей, а также применять навык \"Воровство\".",
+        "en":  "It\u0027s funny, now you\u0027re in \"Stealth Mode.\" In this mode, you can move through aggressive characters, as well as use the \"Stealing\" skill.",
+        "id":  "Ini lucu, sekarang Anda berada dalam \" Mode Sembunyi-sembunyi.\"Dalam mode ini, Anda dapat melewati karakter agresif, serta menggunakan skill \"Mencuri\".",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Стоит уточнить, что ваш навык \"Скрытность\" зависит от освещения.",
+        "en":  "It\u0027s worth clarifying that your \"Stealth\" skill depends on the lighting.",
+        "id":  "Perlu diklarifikasi bahwa keterampilan \"Sembunyi-sembunyi\" Anda bergantung pada pencahayaan.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Если в комнате темно, то навык повысится на 25, и вы увидите над собой луну, но если в комнате светло, то  навык понизится на 25, и вы увидите над собой солнце.",
+        "en":  "If the room is dark, the skill will increase by 25, and you will see the moon above you, but if the room is light, the skill will decrease by 25, and you will see the sun above you.",
+        "id":  "Dalam gelap, skill akan meningkat 25, dan kamu akan melihat bulan, tetapi jika ruangannya terang, skill akan berkurang 25, dan kamu akan melihat matahari di atasmu.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Теперь вы знаете, как работает \"Скрытность\". Перейдем к практике.",
+        "en":  "Now you know how \"Stealth\" works. Let\u0027s get down to practice.",
+        "id":  "Sekarang Anda tahu cara kerja \"Siluman\". Mari kita mulai berlatih.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Коснитесь персонажа для того, чтобы выбрать действие \"Кража\".",
+        "en":  "Tap the character to select the \"Steal\" action.",
+        "id":  "Ketuk karakter untuk memilih tindakan \"Mencuri\".",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Теперь вы видите инвентарь персонажа, которого хотите обворовать.",
+        "en":  "Now you can see the inventory of the character you want to steal from.",
+        "id":  "Sekarang Anda dapat melihat inventaris karakter yang ingin Anda curi.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Ничего сверхъестественного тут не будет. Только пару особенностей.",
+        "en":  "There will be nothing supernatural here. Just a couple of features.",
+        "id":  "Tidak akan ada yang supernatural di sini. Hanya beberapa fitur.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Когда вы будете перетаскивать предмет, вы увидите над предметом шанс кражи. Экипированные предметы на персонаже всегда будут иметь шанс кражи 0.",
+        "en":  "When you drag an item, you will see a chance of theft above the item. Equipped items on the character will always have a 0 chance of theft.",
+        "id":  "Saat Anda menyeret item, Anda akan melihat kemungkinan pencurian di atas item tersebut. Item yang dilengkapi pada karakter akan selalu memiliki peluang 0 untuk dicuri.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Вес предмета также влияет на вероятность кражи. Чем он тяжелее, тем меньше шансов на успех.",
+        "en":  "The weight of an item also affects the likelihood of theft. The heavier it is, the less likely it is to succeed.",
+        "id":  "Berat suatu barang juga mempengaruhi kemungkinan terjadinya pencurian. Semakin berat, semakin kecil kemungkinannya untuk berhasil.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Если же вам не удастся украсть, то персонаж нападет на вас. Имейте это в виду!",
+        "en":  "If you fail to steal, the character will attack you. Keep that in mind!",
+        "id":  "Jika Anda gagal mencuri, karakter tersebut akan menyerang Anda. Ingatlah itu!",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Коснитесь и удерживайте предмет, пока не переместите его в свободную ячейку вашего инвентаря.",
+        "en":  "Tap and hold an item until you move it to an empty slot in your inventory.",
+        "id":  "Ketuk dan tahan item hingga Anda memindahkannya ke slot kosong di inventaris Anda.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Он даже не заметил! Отличная работа!",
+        "en":  "He didn\u0027t even notice! Great job!",
+        "id":  "Dia bahkan tidak menyadarinya! Kerja bagus!",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Вы получили то, что хотели. Закроем \"Меню Обыска\".",
+        "en":  "You got what you wanted. Close the \"Search Menu\".",
+        "id":  "Anda mendapatkan apa yang Anda inginkan. Tutup \"Menu Pencarian\".",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Нажмите на кнопку в верхнем правом углу экрана для того, чтобы закрыть меню.",
+        "en":  "Click on the button in the upper-right corner of the screen to close the menu.",
+        "id":  "Klik tombol di sudut kanan atas layar untuk menutup menu.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Практика прошла успешно!",
+        "en":  "The practice was successful!",
+        "id":  "Latihan itu berhasil!",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Пора выйти из \"Режима Скрытности\".",
+        "en":  "It\u0027s time to get out of the \"Stealth Mode\".",
+        "id":  "Saatnya untuk keluar dari \"Mode Siluman\".",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Для начала вам нужно снова переключиться. Нажмите ту же кнопку снизу справа.",
+        "en":  "First you need to switch again. Click the same button from the bottom right.",
+        "id":  "Pertama, Anda perlu beralih lagi. Klik tombol yang sama dari kanan bawah.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "У вас собралось какое-то количество компонентов. Это отличная возможность обучить вас созданию предметов.",
+        "en":  "You have assembled a certain number of components. This is a great opportunity to teach you how to create objects.",
+        "id":  "Anda telah mengumpulkan sejumlah komponen. Ini adalah kesempatan bagus untuk mengajari Anda cara membuat objek.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Для этого вам придется открыть меню науки. В этом меню вам предоставится возможность создавать предметы.",
+        "en":  "To do this, you will have to open the science menu. In this menu, you will be given the opportunity to create items.",
+        "id":  "Untuk melakukan ini, Anda harus membuka menu sains. Di menu ini, Anda akan diberi kesempatan untuk membuat item.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Нажмите на кнопку в верхнем правом углу экрана для того, чтобы открыть меню науки.",
+        "en":  "Click on the button in the upper right corner of the screen to open the science menu.",
+        "id":  "Klik tombol di sudut kanan atas layar untuk membuka menu sains.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Вы уже перешли в меню науки? Неплохо! Пора ознакомиться.",
+        "en":  "Have you already gone to the science menu? Not bad! It\u0027s time to get acquainted.",
+        "id":  "Apakah Anda sudah masuk ke menu sains? Lumayan! Saatnya berkenalan.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "В этом меню вы можете создавать различные предметы: оружие, боеприпасы, гранаты и медикаменты.",
+        "en":  "In this menu, you can create various items: weapons, ammunition, grenades, and medicines.",
+        "id":  "Di menu ini, Anda dapat membuat berbagai item: senjata, amunisi, granat, dan obat-obatan.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Но для создания чего-либо, от вас потребуются определенные компоненты и развитие навыка \"Наука\".",
+        "en":  "But to create something, you will need certain components and the development of the \"Science\" skill.",
+        "id":  "Tetapi untuk menciptakan sesuatu, Anda akan membutuhkan komponen-komponen tertentu dan pengembangan keterampilan \"Sains\".",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Попробуйте создать что-нибудь. Например, патроны.",
+        "en":  "Try to create something. For example, cartridges.",
+        "id":  "Cobalah untuk menciptakan sesuatu. Misalnya, kartrid.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Перейдите во вкладку \"Боеприпасы\", нажав кнопку сверху. Затем нажмите на второй чертеж - справа откроется меню создания. После этого нажмите \"Создать\".",
+        "en":  "Go to the \"Ammunition\" tab by clicking the button on top. Then click on the second drawing to open the creation menu on the right. After that, click \"Create\".",
+        "id":  "Buka tab \"Amunisi\" dengan mengklik tombol di atas. Kemudian klik pada gambar kedua untuk membuka menu creation di sebelah kanan. Setelah itu, klik \"Buat\".",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Вы прирожденный инженер! Вам следует задуматься об этом в будущем!",
+        "en":  "You are a born engineer! You should think about it in the future!",
+        "id":  "Anda terlahir sebagai insinyur! Anda harus memikirkannya di masa depan!",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "В дальнейшем, если вы будете развивать навык \"Наука\", то вы сможете создавать мощнейшее оружие из мусора.",
+        "en":  "In the future, if you develop the skill \"Science\", you will be able to create powerful weapons from garbage.",
+        "id":  "Di masa depan, jika Anda mengembangkan keterampilan \"Sains\", Anda akan dapat membuat senjata yang kuat dari sampah.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Закройте меню науки, нажав кнопку в верхнем правом углу экрана.",
+        "en":  "Close the science menu by clicking the button in the upper-right corner of the screen.",
+        "id":  "Tutup menu sains dengan mengklik tombol di sudut kanan atas layar.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Вы уже многому обучились, но расслабляться не стоит!",
+        "en":  "You\u0027ve already learned a lot, but you shouldn\u0027t relax!",
+        "id":  "Anda sudah belajar banyak, tetapi Anda tidak boleh santai!",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Посмотрите на свое снаряжение.",
+        "en":  "Look at your gear.",
+        "id":  "Lihat perlengkapanmu.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Для того, чтобы это открыть снаряжение, вам требуется нажать кнопку снизу справа.",
+        "en":  "In order to open the equipment, you need to press the button on the bottom right.",
+        "id":  "Untuk membuka peralatan, Anda perlu menekan tombol di kanan bawah.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "В меню снарежения вы можете узнать: количество денег, вес снаряжения, боевые и защитные показатели.",
+        "en":  "In the equipment menu, you can find out: the amount of money, the weight of equipment, combat and defensive indicators.",
+        "id":  "Di menu peralatan, Anda dapat mengetahui: jumlah uang, berat peralatan, indikator pertempuran dan pertahanan.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "А также вы можете снарядиться оружием, броней, рюкзаком, гранатами и медикаментами.",
+        "en":  "You can also equip yourself with weapons, armor, a backpack, grenades and medicines.",
+        "id":  "Anda juga dapat melengkapi diri Anda dengan senjata, baju besi, ransel, granat, dan obat-obatan.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Коснитесь и удерживайте предмет, пока не переместите его в соответствующую ячейку снаряжения. Таким образом переместите гранату и аптечку.",
+        "en":  "Tap and hold the item until you move it to the appropriate equipment slot. In this way, move the grenade and the first-aid kit.",
+        "id":  "Ketuk dan tahan item tersebut hingga Anda memindahkannya ke slot peralatan yang sesuai. Dengan cara ini, pindahkan granat dan kotak pertolongan pertama.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Теперь эти предметы вы сможете использовать, но сейчас вы этого делать не будете.",
+        "en":  "Now you can use these items, but you won\u0027t do it now.",
+        "id":  "Sekarang Anda dapat menggunakan item ini, tetapi Anda tidak akan melakukannya sekarang.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Снарядились, а теперь двигаемся дальше.",
+        "en":  "We\u0027ve equipped up, and now we\u0027re moving on.",
+        "id":  "Kami telah mempersiapkan diri, dan sekarang kami akan melanjutkan.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Нажмите на кнопку в верхнем правом углу экрана для того, чтобы закрыть меню.",
+        "en":  "Click on the button in the upper-right corner of the screen to close the menu.",
+        "id":  "Klik tombol di sudut kanan atas layar untuk menutup menu.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Хотите двигаться дальше? Увы, дверь закрыта, а вашего ваш навык \"Взлом\" слишком низок.",
+        "en":  "Want to move on? Alas, the door is locked, and your \"Lockpick\" skill is too low.",
+        "id":  "Ingin melanjutkan? Sayangnya, pintunya terkunci, dan keterampilan \"Lockpick\" Anda terlalu rendah.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Единственное, что вам остается, это убить Неизвестного и забрать с его трупа ключ.",
+        "en":  "The only thing left for you is to kill the Unknown Man and take the key from his corpse.",
+        "id":  "Satu-satunya yang tersisa untukmu adalah membunuh Pria Tak Dikenal Itu dan mengambil kunci dari mayatnya.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Когда вы нападайте на персонажа, его союзники автоматически становятся агрессивными. Не волнуйтесь, у этого бедняги отсутствуют союзники.",
+        "en":  "When you attack a character, his allies automatically become aggressive. Don\u0027t worry, this poor guy has no allies.",
+        "id":  "Saat kamu menyerang sebuah karakter, sekutunya otomatis menjadi agresif. Jangan khawatir, pria malang ini tidak memiliki sekutu.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Коснитесь персонажа для того, чтобы выбрать действие \"Напасть\".",
+        "en":  "Tap the character to select the \"Attack\" action.",
+        "id":  "Ketuk karakter untuk memilih tindakan \"Serang\".",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Бой происходит автоматически. Дополнительно вы можете использовать гранаты и медикаменты.",
+        "en":  "The battle happens automatically. Additionally, you can use grenades and medicines.",
+        "id":  "Pertempuran terjadi secara otomatis. Selain itu, Anda dapat menggunakan granat dan obat-obatan.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Шанс попадания персонажей зависит от ваших боевых навыков. В данном случае, это навык \"Без Оружия\".",
+        "en":  "The chance of hitting the characters depends on your fighting skills. In this case, it\u0027s the \"Unarmed\" skill.",
+        "id":  "Peluang memukul karakter tergantung pada keterampilan bertarung Anda. Dalam hal ini, itu adalah keterampilan \"Tidak Bersenjata\".",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Ваши атаки случайным образом поражают конечности противника. Если вы попадете в голову или в пах, то нанесете критический урон.",
+        "en":  "Your attacks randomly hit the opponent\u0027s limbs. If you hit the head or groin, you will cause critical damage.",
+        "id":  "Serangan Anda secara acak mengenai anggota tubuh lawan. Jika Anda mengenai kepala atau selangkangan, Anda akan menyebabkan kerusakan kritis.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Мы остановили бой для того, чтобы вы могли использовать гранату.",
+        "en":  "We stopped the fight so that you could use the grenade.",
+        "id":  "Kami menghentikan pertarungan agar Anda bisa menggunakan granat.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Нажмите на кнопку в правом нижнем углу, чтобы использовать гранату.",
+        "en":  "Click on the button in the lower right corner to use the grenade.",
+        "id":  "Klik tombol di pojok kanan bawah untuk menggunakan granat.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Как вы видите, гранаты очень эффективны в бою.",
+        "en":  "As you can see, grenades are very effective in combat.",
+        "id":  "Seperti yang Anda lihat, granat sangat efektif dalam pertempuran.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Теперь вам необходимо восстановить потраченное здоровье, использовав аптечку.",
+        "en":  "Now you need to restore your spent health by using the first-aid kit.",
+        "id":  "Sekarang Anda perlu memulihkan kesehatan Anda yang dihabiskan dengan menggunakan kit pertolongan pertama.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Эффективность лечения зависит от вашего навыка \"Медицина\".",
+        "en":  "The effectiveness of treatment depends on your \"Medicine\" skill.",
+        "id":  "Efektivitas pengobatan tergantung pada keterampilan \"Obat\" Anda.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Нажмите на кнопку в правом нижнем углу, чтобы использовать аптечку.",
+        "en":  "Click on the button in the lower right corner to use the first aid kit.",
+        "id":  "Klik tombol di sudut kanan bawah untuk menggunakan kotak pertolongan pertama.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Победа над противником позволяет вам обыскать его труп.",
+        "en":  "Defeating an opponent allows you to search his corpse.",
+        "id":  "Mengalahkan lawan memungkinkan Anda untuk menggeledah mayatnya.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Обыщите его труп для того, чтобы забрать ключ от двери.",
+        "en":  "Search his corpse in order to get the key to the door.",
+        "id":  "Cari mayatnya untuk mendapatkan kunci pintu.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Коснитесь трупа для того, чтобы выбрать действие \"Обыскать\".",
+        "en":  "Tap the corpse to select the \"Search\" action.",
+        "id":  "Ketuk mayat untuk memilih tindakan \"Cari\".",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Ключи от дверей подбираются автоматически, и теперь двери открыты.",
+        "en":  "The keys to the doors are selected automatically, and now the doors are open.",
+        "id":  "Kunci pintu dipilih secara otomatis, dan sekarang pintu terbuka.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Автоматически также подбираются и деньги. Прошу заметить, что количество ваших денег увеличилось.",
+        "en":  "Money is also automatically selected. Please note that the amount of your money has increased.",
+        "id":  "Uang juga dipilih secara otomatis. Harap dicatat bahwa jumlah uang Anda telah meningkat.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Для чего нужны деньги? В этом вопросе вы разберетесь самостоятельно.",
+        "en":  "What is money for? You will figure out this issue on your own.",
+        "id":  "Untuk apa uang itu? Anda akan mengetahui masalah ini sendiri.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Нажмите на кнопку в верхнем правом углу экрана для того, чтобы закрыть меню.",
+        "en":  "Click on the button in the upper-right corner of the screen to close the menu.",
+        "id":  "Klik tombol di sudut kanan atas layar untuk menutup menu.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Ключи у вас, пора двигаться дальше. Готовы?",
+        "en":  "You have the keys, it\u0027s time to move on. Are you ready?",
+        "id":  "Anda memiliki kuncinya, saatnya untuk melanjutkan. Apakah kamu siap?",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Вас не остановить! Тогда открывайте двери, проходите в следующую комнату и поднимайтесь по лестнице.",
+        "en":  "There\u0027s no stopping you! Then open the doors, go to the next room and climb the stairs.",
+        "id":  "Tidak ada yang menghentikanmu! Kemudian buka pintunya, pergi ke kamar sebelah dan naiki tangga.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Коснитесь двери для того, чтобы выбрать действие \"Открыть\". После этого, переходите в следующие комнаты.",
+        "en":  "Tap the door to select the \"Open\" action. After that, move on to the next rooms.",
+        "id":  "Ketuk pintu untuk memilih tindakan \"Buka\". Setelah itu, lanjutkan ke kamar berikutnya.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Ваше обучение подходит к концу. Немного теории, и вы свободны.",
+        "en":  "Your training is coming to an end. A little theory, and you\u0027re free.",
+        "id":  "Pelatihanmu akan segera berakhir. Sedikit teori, dan Anda bebas.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Ознакомьтесь с вашими основными характеристиками.",
+        "en":  "Check out your main specifications.",
+        "id":  "Periksa spesifikasi utama Anda.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Нажмите на кнопку в верхнем правом углу экрана для того, чтобы открыть меню характеристик.",
+        "en":  "Click on the button in the upper-right corner of the screen to open the characteristics menu.",
+        "id":  "Klik tombol di sudut kanan atas layar untuk membuka menu karakteristik.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Давайте остановимся. Вам нужно разобраться с характеристиками.",
+        "en":  "Let\u0027s stop. You need to figure out the characteristics.",
+        "id":  "Mari kita berhenti. Anda perlu mengetahui karakteristiknya.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Тут указаны 4 основные характеристики: \"Сила\", \"Ловкость\", \"Интеллект\" и \"Харизма\". Они задаются при создании персонажа.",
+        "en":  "There are 4 main characteristics listed here: \"Strength\", \"Agility\", \"Intelligence\" and \"Charisma\". They are set when creating a character.",
+        "id":  "Ada 4 karakteristik utama yang tercantum di sini: \"Kekuatan\", \"Kelincahan\", \"Kecerdasan\", dan \"Karisma\". Mereka diatur saat membuat karakter.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Также есть 10 навыков, которые зависят от ваших основных характеристик. Их можно улучшить, когда вы получите новый уровень.",
+        "en":  "There are also 10 skills that depend on your basic stats. They can be improved when you get a new level.",
+        "id":  "Ada juga 10 keterampilan yang bergantung pada statistik dasar Anda. Mereka dapat ditingkatkan saat Anda mendapatkan level baru.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Остальное не так важно, двигаемся дальше.",
+        "en":  "The rest is not so important, let\u0027s move on.",
+        "id":  "Sisanya tidak begitu penting, mari kita lanjutkan.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Перейдите во вкладку \"Перки\", нажав кнопку сверху.",
+        "en":  "Go to the \"Perks\" tab by clicking the button on top.",
+        "id":  "Buka tab \"Perks\" dengan mengklik tombol di atas.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Перед вами меню перков. Готовы разбираться?",
+        "en":  "Here is a perk menu. Are you ready to figure it out?",
+        "id":  "Berikut adalah menu merembes. Apakah Anda siap untuk mengetahuinya?",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Отлично! Перки, как и навыки, усиливают вашего персонажа. Вам дают 1 очко перка за каждый второй уровень.",
+        "en":  "Great! Perks, like skills, enhance your character. You are given 1 perk point for every second level.",
+        "id":  "Bagus! Fasilitas, seperti keterampilan, meningkatkan karakter Anda. Anda diberi 1 poin perk untuk setiap level kedua.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Перк может быть недоступен, если у вас недостаточно навыка. На это все.",
+        "en":  "The perk may not be available if you don\u0027t have enough skill. That\u0027s all.",
+        "id":  "Keuntungannya mungkin tidak tersedia jika Anda tidak memiliki keterampilan yang cukup. Itu saja.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Нажмите на кнопку в верхнем правом углу экрана для того, чтобы закрыть меню перков.",
+        "en":  "Click on the button in the upper-right corner of the screen to close the perks menu.",
+        "id":  "Klik tombol di sudut kanan atas layar untuk menutup menu perks.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Еще чуть-чуть. Осталось последнее меню.",
+        "en":  "Just a little more. The last menu remains.",
+        "id":  "Sedikit lagi. Menu terakhir tetap ada.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Меню заданий и глобальная карта.",
+        "en":  "The task menu and the global map.",
+        "id":  "Menu tugas dan peta global.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Нажмите на кнопку в верхнем правом углу экрана для того, чтобы открыть меню заданий.",
+        "en":  "Click on the button in the upper-right corner of the screen to open the task menu.",
+        "id":  "Klik tombol di sudut kanan atas layar untuk membuka menu tugas.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Тут находится список ваших активных и завершенных заданий.",
+        "en":  "Here is a list of your active and completed tasks.",
+        "id":  "Berikut adalah daftar tugas Anda yang aktif dan selesai.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "На данный момент у вас два задания. Основное, которое позволит вам закончить игру, и второстепенное.",
+        "en":  "At the moment, you have two tasks. The main one that will allow you to finish the game, and the secondary one.",
+        "id":  "Saat ini, Anda memiliki dua tugas. Yang utama yang memungkinkan Anda menyelesaikan permainan, dan yang kedua.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Перейдите во вкладку \"Карта\", нажав кнопку сверху.",
+        "en":  "Go to the \"Map\" tab by clicking the button at the top.",
+        "id":  "Buka tab \"Peta\" dengan mengklik tombol di bagian atas.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "На карте вы можете посмотреть, в какой локации находится ваш персонаж.",
+        "en":  "On the map, you can see which location your character is in.",
+        "id":  "Di peta, Anda dapat melihat di lokasi mana karakter Anda berada.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Сейчас у вас открыта небольшая область карты, но в будущем в откройте ее всю!",
+        "en":  "You have a small area of the map open now, but in the future, open it all!",
+        "id":  "Anda memiliki area kecil di peta yang terbuka sekarang, tetapi di masa mendatang, buka semuanya!",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Вы можете путешествовать по карте, но для этого нужно воспользоваться выходом из локации.",
+        "en":  "You can travel on the map, but for this you need to use the exit from the location.",
+        "id":  "Anda dapat melakukan perjalanan di peta, tetapi untuk ini Anda perlu menggunakan pintu keluar dari lokasi.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Нажмите на кнопку в верхнем правом углу экрана для того, чтобы закрыть глобальную карту.",
+        "en":  "Click on the button in the upper-right corner of the screen to close the global map.",
+        "id":  "Klik tombol di sudut kanan atas layar untuk menutup peta global.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Поздравляю вас, вы закончили обучение!",
+        "en":  "Congratulations, you have completed your studies!",
+        "id":  "Selamat, Anda telah menyelesaikan studi Anda!",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Вы обучились основным механикам игры. Теперь вас можно смело отпускать!",
+        "en":  "You have learned the basic mechanics of the game. Now you can safely let go!",
+        "id":  "Anda telah mempelajari mekanisme dasar permainan. Sekarang Anda dapat melepaskannya dengan aman!",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Не забывайте сохраняться! И не бойтесь начинать игру заново. Другое распределение основных характеристик позволит вам играть по-другому.",
+        "en":  "Don\u0027t forget to save! And don\u0027t be afraid to start the game all over again. A different distribution of the main characteristics will allow you to play in a different way.",
+        "id":  "Jangan takut untuk memulai permainan dari awal. Distribusi karakteristik utama yang berbeda akan memungkinkan Anda bermain dengan cara yang berbeda.",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Взломайте эту чертову дверь и начните свои приключения!",
+        "en":  "Break down that damn door and start your adventures!",
+        "id":  "Hancurkan pintu sialan itu dan mulailah petualanganmu!",
+        "source":  "Bunker.unity"
+    },
+    {
+        "group":  "train",
+        "ru":  "Коснитесь двери для того, чтобы выбрать действие \"Взломать\", а затем \"Открыть\". После этого, перейдите в следующую комнату.",
+        "en":  "Tap the door to select the \"Hack\" action, and then \"Open\". After that, go to the next room.",
+        "id":  "Ketuk pintu untuk memilih tindakan \"Retas\", lalu \"Buka\". Setelah itu, pergi ke kamar sebelah.",
+        "source":  "Bunker.unity"
+    }
+]

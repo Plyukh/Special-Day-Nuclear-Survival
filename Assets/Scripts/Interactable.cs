@@ -14,6 +14,7 @@ public class Interactable : MonoBehaviour, IUse
     [HideInInspector] public Collider clickCollider;
     private Room room;
     protected Outline outline;
+    protected bool outlineSuppressed;
     protected AudioSource audioSource;
     protected LanguageManager languageManager;
 
@@ -50,24 +51,22 @@ public class Interactable : MonoBehaviour, IUse
         }
     }
 
+    public void SuppressOutline()
+    {
+        outlineSuppressed = true;
+        OutlineVisibility.Hide(outline);
+    }
+
     protected void Update()
     {
-        if (outline != null)
-        {
-            Transform parent = transform.parent;
-            if (parent != null && parent.name == "Car")
-            {
-                outline.OutlineWidth = 2;
-            }
-            else if (room != null && room.find)
-            {
-                outline.OutlineWidth = 2;
-            }
-            else
-            {
-                outline.OutlineWidth = 0;
-            }
-        }
+        if (outline == null || outlineSuppressed || training)
+            return;
+
+        Transform parent = transform.parent;
+        if ((parent != null && parent.name == "Car") || (room != null && room.find))
+            OutlineVisibility.Show(outline, 2f);
+        else
+            OutlineVisibility.Hide(outline);
     }
 
     public virtual void Use()
@@ -106,18 +105,11 @@ public class Interactable : MonoBehaviour, IUse
 
                 if (points >= needSkill.points)
                 {
-                    if(languageManager.currentLanguage == Language.Russian)
-                    {
-                        EventLog.Print("Применение навыка \"" + CurrentSkill.ruName + "\" прошел успешно", Color.green);
-                    }
-                    else if (languageManager.currentLanguage == Language.English)
-                    {
-                        EventLog.Print("The skill \"" + CurrentSkill.engName + "\" was successfully applied", Color.green);
-                    }
-                    else if (languageManager.currentLanguage == Language.Indonesian)
-                    {
-                        EventLog.Print("Keterampilan \"" + CurrentSkill.indonesianName + "\" berhasil diterapkan", Color.green);
-                    }
+                    EventLog.Print(Localization.Format(languageManager.currentLanguage,
+                        "РџСЂРёРјРµРЅРµРЅРёРµ РЅР°РІС‹РєР° \"{0}\" РїСЂРѕС€Р»Рѕ СѓСЃРїРµС€РЅРѕ",
+                        "The skill \"{0}\" was successfully applied",
+                        "Keterampilan \"{0}\" berhasil diterapkan",
+                        CurrentSkill.LocalizedName(languageManager.currentLanguage)), Color.green);
 
                     if (needSkill.points <= 25)
                     {
@@ -158,50 +150,17 @@ public class Interactable : MonoBehaviour, IUse
                 }
                 else
                 {
-                    if (languageManager.currentLanguage == Language.Russian)
-                    {
-                        EventLog.Print("Недостаточно навыка", Color.red);
-                    }
-                    else if (languageManager.currentLanguage == Language.English)
-                    {
-                        EventLog.Print("Not enough skill", Color.red);
-                    }
-                    else if (languageManager.currentLanguage == Language.Indonesian)
-                    {
-                        EventLog.Print("Keterampilan tidak cukup", Color.red);
-                    }
+                    EventLog.Print(Localization.T(languageManager.currentLanguage, "РќРµРґРѕСЃС‚Р°С‚РѕС‡РЅРѕ РЅР°РІС‹РєР°", "Not enough skill", "Keterampilan tidak cukup"), Color.red);
                 }
             }
             else
             {
-                if (languageManager.currentLanguage == Language.Russian)
-                {
-                    EventLog.Print("Ничего не происходит", Color.red);
-                }
-                else if (languageManager.currentLanguage == Language.English)
-                {
-                    EventLog.Print("Nothing happens", Color.red);
-                }
-                else if (languageManager.currentLanguage == Language.Indonesian)
-                {
-                    EventLog.Print("Tidak terjadi apa-apa", Color.red);
-                }
+                EventLog.Print(Localization.T(languageManager.currentLanguage, "РќРёС‡РµРіРѕ РЅРµ РїСЂРѕРёСЃС…РѕРґРёС‚", "Nothing happens", "Tidak terjadi apa-apa"), Color.red);
             }
         }
         else
         {
-            if (languageManager.currentLanguage == Language.Russian)
-            {
-                EventLog.Print("Ничего не происходит", Color.red);
-            }
-            else if (languageManager.currentLanguage == Language.English)
-            {
-                EventLog.Print("Nothing happens", Color.red);
-            }
-            else if (languageManager.currentLanguage == Language.Indonesian)
-            {
-                EventLog.Print("Tidak terjadi apa-apa", Color.red);
-            }
+            EventLog.Print(Localization.T(languageManager.currentLanguage, "РќРёС‡РµРіРѕ РЅРµ РїСЂРѕРёСЃС…РѕРґРёС‚", "Nothing happens", "Tidak terjadi apa-apa"), Color.red);
         }
     }
 

@@ -38,15 +38,27 @@ public class SceneManagerScript : MonoBehaviour
     public bool car;
     public bool reset;
 
+    private bool isLoadingScene;
+
     public void LoadScene(string SceneName)
     {
-        loadingWindow.SetActive(true);
+        if (isLoadingScene || string.IsNullOrEmpty(SceneName))
+            return;
+
+        isLoadingScene = true;
+        if (loadingWindow != null)
+            loadingWindow.SetActive(true);
         StartCoroutine(Loading(SceneName));
     }
 
     IEnumerator Loading(string SceneName)
     {
         AsyncOperation operation = SceneManager.LoadSceneAsync(SceneName);
+        if (operation == null)
+        {
+            isLoadingScene = false;
+            yield break;
+        }
 
         while (!operation.isDone)
         {

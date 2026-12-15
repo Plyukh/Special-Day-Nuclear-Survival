@@ -81,6 +81,16 @@ namespace SRDebugger.UI.Other
             get { return -1; }
         }
 
+        public float maxWidth
+        {
+            get { return -1f; }
+        }
+
+        public float maxHeight
+        {
+            get { return -1f; }
+        }
+
 #if UNITY_EDITOR
         protected override void OnValidate()
         {

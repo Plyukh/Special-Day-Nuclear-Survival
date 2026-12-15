@@ -34,6 +34,16 @@ public class Fog : MonoBehaviour
         public string engDescription;
         public string indonesianDescription;
         public Sprite spriteLocation;
+
+        public string LocalizedName(Language language)
+        {
+            return Localization.T(language, locationName, engLocationName, indonesianLocationName);
+        }
+
+        public string LocalizedDescription(Language language)
+        {
+            return Localization.T(language, description, engDescription, indonesianDescription);
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

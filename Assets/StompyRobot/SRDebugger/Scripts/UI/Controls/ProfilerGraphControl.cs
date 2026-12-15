@@ -81,9 +81,7 @@ namespace SRDebugger.UI.Controls
 #if LEGACY_UI
         private List<UIVertex> _vbo;
 #else
-        private readonly List<Vector3> _meshVertices = new List<Vector3>();
-        private readonly List<Color32> _meshVertexColors = new List<Color32>();
-        private readonly List<int> _meshTriangles = new List<int>();
+        private VertexHelper _vertexHelper;
 #endif
 
         protected override void Awake()
@@ -105,16 +103,14 @@ namespace SRDebugger.UI.Controls
 #if LEGACY_UI
         protected override void OnFillVBO(List<UIVertex> vbo)
 #else
-        [System.ObsoleteAttribute]
-        protected override void OnPopulateMesh(Mesh m)
+        protected override void OnPopulateMesh(VertexHelper vh)
 #endif
         {
 #if LEGACY_UI
             _vbo = vbo;
 #else
-            _meshVertices.Clear();
-            _meshVertexColors.Clear();
-            _meshTriangles.Clear();
+            vh.Clear();
+            _vertexHelper = vh;
 #endif
 
 #if LOGGING
@@ -228,14 +224,6 @@ namespace SRDebugger.UI.Controls
                 }
             }
 
-#if !LEGACY_UI
-
-            m.Clear();
-            m.SetVertices(_meshVertices);
-            m.SetColors(_meshVertexColors);
-            m.SetTriangles(_meshTriangles, 0);
-
-#endif
         }
 
         protected void DrawDataPoint(float xPosition, float verticalScale, ProfilerFrame frame)
@@ -341,25 +329,17 @@ namespace SRDebugger.UI.Controls
 
 #else
 
-    // New UI system uses triangles
+            var color = (Color32)c;
+            var uv = new Vector4(0f, 0f, 0f, 0f);
+            int start = _vertexHelper.currentVertCount;
 
-            _meshVertices.Add(tl);
-            _meshVertices.Add(tr);
-            _meshVertices.Add(bl);
-            _meshVertices.Add(br);
+            _vertexHelper.AddVert(tl, color, uv);
+            _vertexHelper.AddVert(tr, color, uv);
+            _vertexHelper.AddVert(bl, color, uv);
+            _vertexHelper.AddVert(br, color, uv);
 
-            _meshTriangles.Add(_meshVertices.Count - 4); // tl
-            _meshTriangles.Add(_meshVertices.Count - 3); // tr
-            _meshTriangles.Add(_meshVertices.Count - 1); // br
-
-            _meshTriangles.Add(_meshVertices.Count - 2); // bl
-            _meshTriangles.Add(_meshVertices.Count - 1); // br
-            _meshTriangles.Add(_meshVertices.Count - 3); // tr
-
-            _meshVertexColors.Add(c);
-            _meshVertexColors.Add(c);
-            _meshVertexColors.Add(c);
-            _meshVertexColors.Add(c);
+            _vertexHelper.AddTriangle(start, start + 1, start + 3);
+            _vertexHelper.AddTriangle(start + 2, start + 3, start + 1);
 
 #endif
         }

@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,9 +8,9 @@ public class CraftSystem : MonoBehaviour
     [SerializeField] private LanguageManager languageManager;
 
     [SerializeField] private Image itemImage;
-    [SerializeField] private Text nameText;
-    [SerializeField] private Text numberText;
-    [SerializeField] private Text skillText;
+    [SerializeField] private TMP_Text nameText;
+    [SerializeField] private TMP_Text numberText;
+    [SerializeField] private TMP_Text skillText;
     [SerializeField] private Button craftButton;
 
     [SerializeField] private Slot[] craftSlots;
@@ -21,22 +22,11 @@ public class CraftSystem : MonoBehaviour
         currentBlueprint = blueprint;
 
         craftButton.interactable = true;
-        craftButton.transform.GetChild(1).GetComponent<Text>().color = Color.white;
+        craftButton.transform.GetChild(1).GetComponent<TMP_Text>().color = Color.white;
 
         itemImage.sprite = blueprint.blueprintItem.itemSprite;
 
-        if(languageManager.currentLanguage == Language.Russian)
-        {
-            nameText.text = blueprint.blueprintItem.itemName;
-        }
-        else if (languageManager.currentLanguage == Language.English)
-        {
-            nameText.text = blueprint.blueprintItem.englishItemName;
-        }
-        else if (languageManager.currentLanguage == Language.Indonesian)
-        {
-            nameText.text = blueprint.blueprintItem.indonesianItemName;
-        }
+        nameText.text = blueprint.blueprintItem.LocalizedName(languageManager.currentLanguage);
 
         int points = player.FindSkill(Skills.Science).points;
 
@@ -79,7 +69,7 @@ public class CraftSystem : MonoBehaviour
         {
             skillText.color = Color.red;
             craftButton.interactable = false;
-            craftButton.transform.GetChild(1).GetComponent<Text>().color = Color.gray;
+            craftButton.transform.GetChild(1).GetComponent<TMP_Text>().color = Color.gray;
         }
 
         for (int i = 0; i < craftSlots.Length; i++)
@@ -98,7 +88,7 @@ public class CraftSystem : MonoBehaviour
                 {
                     craftSlots[i].SelectSpriteColor(Color.red);
                     craftButton.interactable = false;
-                    craftButton.transform.GetChild(1).GetComponent<Text>().color = Color.gray;
+                    craftButton.transform.GetChild(1).GetComponent<TMP_Text>().color = Color.gray;
                 }
             }
             else

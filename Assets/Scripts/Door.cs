@@ -31,18 +31,7 @@ public class Door : Interactable
             }
             else
             {
-                if (languageManager.currentLanguage == Language.Russian)
-                {
-                    EventLog.Print("Заперто", Color.red);
-                }
-                else if (languageManager.currentLanguage == Language.English)
-                {
-                    EventLog.Print("Locked", Color.red);
-                }
-                else if (languageManager.currentLanguage == Language.Indonesian)
-                {
-                    EventLog.Print("Terkunci", Color.red);
-                }
+                EventLog.Print(Localization.T(languageManager.currentLanguage, "Р—Р°РїРµСЂС‚Рѕ", "Locked", "Terkunci"), Color.red);
             }
         }
     }

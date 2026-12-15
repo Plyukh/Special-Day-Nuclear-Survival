@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
@@ -19,22 +20,22 @@ public class Settings : MonoBehaviour
     [SerializeField] private UniversalRenderPipelineAsset urpMediumOverride;
     [SerializeField] private UniversalRenderPipelineAsset urpHighOverride;
     public bool shadows;
-    public Text shadowsText;
+    public TMP_Text shadowsText;
     public Button shadowsButton;
 
     public int qualityLevel;
-    public Text qualityText;
+    public TMP_Text qualityText;
     public Button qualityButton;
 
     public int fpsTarget;
-    public Text fpsTargetText;
+    public TMP_Text fpsTargetText;
     public Button fpsTargetButton;
 
     public bool fps;
-    public Text fpsText;
+    public TMP_Text fpsText;
     public Button fpsButton;
 
-    [SerializeField] private Text FPSText;
+    [SerializeField] private TMP_Text FPSText;
 
     private int lastFrame;
     private float[] frameDeltaTimeArray = new float[50];
@@ -45,16 +46,16 @@ public class Settings : MonoBehaviour
 
     public AudioSource music;
     public float musicValue;
-    public Text musicText;
+    public TMP_Text musicText;
     public Slider musicSlider;
 
     public float soundsValue;
-    public Text soundsText;
+    public TMP_Text soundsText;
     public Slider soundsSlider;
 
     public LanguageManager languageManager;
     public int languageIndex;
-    public Text languageText;
+    public TMP_Text languageText;
     public Button languageButton;
     public SaveScript saveScript;
 
@@ -63,6 +64,7 @@ public class Settings : MonoBehaviour
     {
         if(saveScript.GetComponent<SceneManagerScript>().sceneName != "CharecterCreator")
         {
+            ApplyAndroidQualityDefault(false);
             frameDeltaTimeArray = new float[50];
 
             musicSlider.value = musicValue;
@@ -74,6 +76,7 @@ public class Settings : MonoBehaviour
             FPS();
             Music();
             Sounds();
+            languageIndex = (int)languageManager.currentLanguage;
             SelectLanguage(true);
         }
     }
@@ -82,6 +85,7 @@ public class Settings : MonoBehaviour
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
         ApplySfxVolumeToAllAudioSources();
+        ApplyAndroidQualityDefault(true);
     }
 
     void OnDisable()
@@ -148,6 +152,25 @@ public class Settings : MonoBehaviour
         }
 
         return total > 0f ? frameDeltaTimeArray.Length / total : 0f;
+    }
+
+    public void ApplyCurrentQuality()
+    {
+        ApplyUrpGraphicsPreset(qualityLevel);
+    }
+
+    void ApplyAndroidQualityDefault(bool applyPipeline)
+    {
+        if (Application.platform != RuntimePlatform.Android)
+            return;
+        if (PlayerPrefs.HasKey("Settings_QualityLevel"))
+            return;
+
+        qualityLevel = 0;
+        if (saveScript != null)
+            saveScript.NoteQualityUsesCurrentScale();
+        if (applyPipeline)
+            ApplyUrpGraphicsPreset(qualityLevel);
     }
 
     public void Quality(bool first = false)
@@ -402,6 +425,12 @@ public class Settings : MonoBehaviour
 
         saveScript.SaveSettings();
     }
+    public void ShowCurrentLanguage()
+    {
+        if (languageText != null && languageManager != null)
+            languageText.text = Localization.NativeName(languageManager.currentLanguage);
+    }
+
     public void SelectLanguage(bool first = false)
     {
         if (first == false)
@@ -413,20 +442,9 @@ public class Settings : MonoBehaviour
         {
             languageIndex = 0;
         }
+        languageIndex = Localization.ClampIndex(languageIndex);
         languageManager.SetLanguage(languageIndex);
-
-        if (languageIndex == 0)
-        {
-            languageText.text = "\u0420\u0443\u0441\u0441\u043a\u0438\u0439";
-        }
-        else if (languageIndex == 1)
-        {
-            languageText.text = "English";
-        }
-        else if (languageIndex == 2)
-        {
-            languageText.text = "Indonesia";
-        }
+        ShowCurrentLanguage();
 
         UpdateTexts(languageManager.currentLanguage);
 
@@ -439,104 +457,20 @@ public class Settings : MonoBehaviour
 
     public void UpdateTexts(Language language)
     {
-        if(language == Language.Russian)
-        {
-            if (qualityLevel == 0)
-            {
-                qualityText.text = "\u041d\u0438\u0437\u043a\u043e\u0435";
-            }
-            else if (qualityLevel == 1)
-            {
-                qualityText.text = "\u0421\u0440\u0435\u0434\u043d\u0435\u0435";
-            }
-            else
-            {
-                qualityText.text = "\u0412\u044b\u0441\u043e\u043a\u043e\u0435";
-            }
+        string low = Localization.T(language, "\u041d\u0438\u0437\u043a\u043e\u0435", "Low", "Rendah");
+        string medium = Localization.T(language, "\u0421\u0440\u0435\u0434\u043d\u0435\u0435", "Medium", "Sedang");
+        string high = Localization.T(language, "\u0412\u044b\u0441\u043e\u043a\u043e\u0435", "High", "Tinggi");
+        string on = Localization.T(language, "\u0412\u043a\u043b", "On", "Hidup");
+        string off = Localization.T(language, "\u0412\u044b\u043a\u043b", "Off", "Mati");
 
-            if(fps == true)
-            {
-                fpsText.text = "\u0412\u043a\u043b";
-            }
-            else
-            {
-                fpsText.text = "\u0412\u044b\u043a\u043b";
-            }
+        if (qualityLevel == 0)
+            qualityText.text = low;
+        else if (qualityLevel == 1)
+            qualityText.text = medium;
+        else
+            qualityText.text = high;
 
-            if(shadows == true)
-            {
-                shadowsText.text = "\u0412\u043a\u043b";
-            }
-            else
-            {
-                shadowsText.text = "\u0412\u044b\u043a\u043b";
-            }
-        }
-        else if(language == Language.English)
-        {
-            if (qualityLevel == 0)
-            {
-                qualityText.text = "Low";
-            }
-            else if (qualityLevel == 1)
-            {
-                qualityText.text = "Medium";
-            }
-            else
-            {
-                qualityText.text = "High";
-            }
-
-            if (fps == true)
-            {
-                fpsText.text = "On";
-            }
-            else
-            {
-                fpsText.text = "Off";
-            }
-
-            if (shadows == true)
-            {
-                shadowsText.text = "On";
-            }
-            else
-            {
-                shadowsText.text = "Off";
-            }
-        }
-        else if (language == Language.Indonesian)
-        {
-            if (qualityLevel == 0)
-            {
-                qualityText.text = "Rendah";
-            }
-            else if (qualityLevel == 1)
-            {
-                qualityText.text = "Sedang";
-            }
-            else
-            {
-                qualityText.text = "Tinggi";
-            }
-
-            if (fps == true)
-            {
-                fpsText.text = "Hidup";
-            }
-            else
-            {
-                fpsText.text = "Mati";
-            }
-
-            if (shadows == true)
-            {
-                shadowsText.text = "Hidup";
-            }
-            else
-            {
-                shadowsText.text = "Mati";
-            }
-        }
+        fpsText.text = fps ? on : off;
+        shadowsText.text = shadows ? on : off;
     }
 }

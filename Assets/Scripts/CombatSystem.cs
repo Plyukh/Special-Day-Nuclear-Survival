@@ -32,6 +32,11 @@ public class CombatSystem : MonoBehaviour
     private Inventory playerInventory;
     [HideInInspector] public LanguageManager languageManager;
 
+    // Same query as before, but not every frame: a full sweep each Update was the combat hitch.
+    const float AggroScanInterval = 0.1f;
+    float nextAggroScanTime;
+    bool aggroScanArmed;
+
     public bool Aggressive
     {
         get
@@ -84,95 +89,117 @@ public class CombatSystem : MonoBehaviour
         }
         if (aggressive)
         {
-            RaycastHit[] hits = Physics.SphereCastAll(transform.position, radius, transform.forward);
-            foreach (var hit in hits)
+            if (!aggroScanArmed)
             {
-                bool enemy = true;
-                foreach (var Ally in Allies)
-                {
-                    if (Ally.name == hit.collider.name)
-                    {
-                        enemy = false;
-                        break;
-                    }
-                }
-
-                if (hit.collider.name != gameObject.name && hit.collider.GetComponent<Character>() &&
-                    enemy && hit.collider.GetComponent<HealthSystem>().health > 0)
-                {
-                    Character Character = hit.collider.GetComponent<Character>();
-
-                    if (Character.characterMovement.CurrentRoom == character.characterMovement.CurrentRoom)
-                    {
-                        if (Character.stealthSystem.stealth)
-                        {
-                            foreach (var item in Character.combatSystem.targets)
-                            {
-                                if (item.name == gameObject.name)
-                                {
-                                    return;
-                                }
-                            }
-                            Character.combatSystem.targets.Add(gameObject);
-                        }
-                        else
-                        {
-                            if (canDialogue)
-                            {
-                                transform.GetChild(3).GetComponent<Person>().Dialogue();
-                                Character.characterMovement.StopMovement();
-                                Character.characterMovement.interactableTarget = transform.GetChild(3).GetComponent<Interactable>();
-                                canDialogue = false;
-                            }
-                            else
-                            {
-                                bool find = false;
-                                foreach (var item in Character.combatSystem.targets)
-                                {
-                                    if (item.name == gameObject.name)
-                                    {
-                                        find = true;
-                                        break;
-                                    }
-                                }
-                                if(find == false)
-                                {
-                                    Character.combatSystem.targets.Add(gameObject);
-                                    targets.Add(hit.collider.gameObject);
-                                }
-
-                                hit.collider.GetComponent<HealthSystem>().ActiveBodyParts(true);
-                                GetComponent<HealthSystem>().ActiveBodyParts(true);
-
-                                if (tag == "NPC")
-                                {
-                                    foreach (var item in Allies)
-                                    {
-                                        item.combatSystem.Aggressive = true;
-                                        item.combatSystem.CanDialogue = false;
-                                        if (GetComponent<CharacterMovement>().CurrentRoom.name == item.characterMovement.CurrentRoom.name)
-                                        {
-                                            item.combatSystem.radius = 99999;
-                                        }
-                                    }
-
-                                    if (character.characterMovement.Target == null && character.currentWeapon == null)
-                                    {
-                                        character.Inventory.TakeEquppedWeapon();
-                                    }
-                                }
-                            }
-
-                            aggressive = false;
-                        }
-                    }
-                }
+                aggroScanArmed = true;
+                nextAggroScanTime = 0f;
             }
+
+            if (Time.time >= nextAggroScanTime)
+            {
+                nextAggroScanTime = Time.time + AggroScanInterval;
+                if (ScanAggressiveTargets())
+                    return;
+            }
+        }
+        else
+        {
+            aggroScanArmed = false;
         }
 
         character.animator.SetBool("Combat", combat);
 
         CombatSkillCheck();
+    }
+
+    bool ScanAggressiveTargets()
+    {
+        RaycastHit[] hits = Physics.SphereCastAll(transform.position, radius, transform.forward);
+        foreach (var hit in hits)
+        {
+            bool enemy = true;
+            foreach (var Ally in Allies)
+            {
+                if (Ally.name == hit.collider.name)
+                {
+                    enemy = false;
+                    break;
+                }
+            }
+
+            if (hit.collider.name != gameObject.name && hit.collider.GetComponent<Character>() &&
+                enemy && hit.collider.GetComponent<HealthSystem>().health > 0)
+            {
+                Character Character = hit.collider.GetComponent<Character>();
+
+                if (Character.characterMovement.CurrentRoom == character.characterMovement.CurrentRoom)
+                {
+                    if (Character.stealthSystem.stealth)
+                    {
+                        foreach (var item in Character.combatSystem.targets)
+                        {
+                            if (item.name == gameObject.name)
+                            {
+                                return true;
+                            }
+                        }
+                        Character.combatSystem.targets.Add(gameObject);
+                    }
+                    else
+                    {
+                        if (canDialogue)
+                        {
+                            transform.GetChild(3).GetComponent<Person>().Dialogue();
+                            Character.characterMovement.StopMovement();
+                            Character.characterMovement.interactableTarget = transform.GetChild(3).GetComponent<Interactable>();
+                            canDialogue = false;
+                        }
+                        else
+                        {
+                            bool find = false;
+                            foreach (var item in Character.combatSystem.targets)
+                            {
+                                if (item.name == gameObject.name)
+                                {
+                                    find = true;
+                                    break;
+                                }
+                            }
+                            if(find == false)
+                            {
+                                Character.combatSystem.targets.Add(gameObject);
+                                targets.Add(hit.collider.gameObject);
+                            }
+
+                            hit.collider.GetComponent<HealthSystem>().ActiveBodyParts(true);
+                            GetComponent<HealthSystem>().ActiveBodyParts(true);
+
+                            if (tag == "NPC")
+                            {
+                                foreach (var item in Allies)
+                                {
+                                    item.combatSystem.Aggressive = true;
+                                    item.combatSystem.CanDialogue = false;
+                                    if (GetComponent<CharacterMovement>().CurrentRoom.name == item.characterMovement.CurrentRoom.name)
+                                    {
+                                        item.combatSystem.radius = 99999;
+                                    }
+                                }
+
+                                if (character.characterMovement.Target == null && character.currentWeapon == null)
+                                {
+                                    character.Inventory.TakeEquppedWeapon();
+                                }
+                            }
+                        }
+
+                        aggressive = false;
+                    }
+                }
+            }
+        }
+
+        return false;
     }
 
     public void StartCombat()
@@ -288,18 +315,7 @@ public class CombatSystem : MonoBehaviour
             {
                 if(tag == "Player")
                 {
-                    if (languageManager.currentLanguage == Language.Russian)
-                    {
-                        EventLog.Print("Промах!", Color.red);
-                    }
-                    else if (languageManager.currentLanguage == Language.English)
-                    {
-                        EventLog.Print("Miss!", Color.red);
-                    }
-                    else if (languageManager.currentLanguage == Language.Indonesian)
-                    {
-                        EventLog.Print("Nona!", Color.red);
-                    }
+                    EventLog.Print(Localization.T(languageManager.currentLanguage, "\u041F\u0440\u043E\u043C\u0430\u0445!", "Miss!", "Meleset!"), Color.red);
                 }
             }
 

@@ -89,6 +89,16 @@
             get { return -1; }
         }
 
+        public float maxWidth
+        {
+            get { return -1f; }
+        }
+
+        public float maxHeight
+        {
+            get { return -1f; }
+        }
+
         public void CalculateLayoutInputHorizontal() {}
         public void CalculateLayoutInputVertical() {}
     }

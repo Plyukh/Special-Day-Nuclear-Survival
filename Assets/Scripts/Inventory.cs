@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine.UI;
+using TMPro;
 using UnityEngine;
 
 public class Inventory : MonoBehaviour
@@ -20,14 +21,14 @@ public class Inventory : MonoBehaviour
     public Slot medicineSlot;
     public Slot backpackSlot;
 
-    private Text carryWeightText;
+    private TMP_Text carryWeightText;
     private Slider carryWeightSlider;
     public float currentCarryWeight;
     public float maxCarryWeight;
 
     public int money;
 
-    private Text moneyText;
+    private TMP_Text moneyText;
     public GameObject takeAllButton;
 
     public AudioClip[] moneyClips;
@@ -66,8 +67,8 @@ public class Inventory : MonoBehaviour
         {
             panel = mainPanel.transform.GetChild(0).gameObject;
             characterPanel = mainPanel.transform.GetChild(1).gameObject;
-            moneyText = panel.transform.GetChild(2).GetChild(1).GetComponent<Text>();
-            carryWeightText = panel.transform.GetChild(3).GetChild(1).GetComponent<Text>();
+            moneyText = panel.transform.GetChild(2).GetChild(1).GetComponent<TMP_Text>();
+            carryWeightText = panel.transform.GetChild(3).GetChild(1).GetComponent<TMP_Text>();
             carryWeightSlider = panel.transform.GetChild(3).GetChild(2).GetChild(0).GetChild(0).GetComponent<Slider>();
             for (int i = 0; i < items.Length; i++)
             {
@@ -93,7 +94,7 @@ public class Inventory : MonoBehaviour
                 slots[i] = panel.transform.GetChild(0).GetChild(i).GetComponent<Slot>();
                 slots[i].id = i;
             }
-            moneyText = panel.transform.GetChild(1).GetChild(1).GetComponent<Text>();
+            moneyText = panel.transform.GetChild(1).GetChild(1).GetComponent<TMP_Text>();
         }
     }
 
@@ -104,10 +105,12 @@ public class Inventory : MonoBehaviour
             Camera.main.GetComponent<CameraZoom>().OnExitObject();
         }
         Camera.main.GetComponent<CameraZoom>().InventoryCamera(false);
+        PortraitCameras.SetInventory(false);
     }
 
     public void ShowInventory(bool barter = false)
     {
+        PortraitCameras.SetInventory(true);
         Camera.main.GetComponent<CameraZoom>().OnPointerObject();
         Camera.main.GetComponent<CameraZoom>().InventoryCamera(true);
 
@@ -405,6 +408,7 @@ public class Inventory : MonoBehaviour
     }
     public void CloseInventory()
     {
+        PortraitCameras.SetInventory(false);
         Camera.main.GetComponent<CameraZoom>().InventoryCamera(false);
 
         mainPanel.SetActive(false);
@@ -539,18 +543,11 @@ public class Inventory : MonoBehaviour
             if(character.tag == "Player")
             {
                 LanguageManager languageManager = FindFirstObjectByType<LanguageManager>();
-                if(languageManager.currentLanguage == Language.Russian)
-                {
-                    carryWeightText.text = "   Перегрузка!  " + currentCarryWeight + "/" + maxCarryWeight;
-                }
-                else if(languageManager.currentLanguage == Language.English)
-                {
-                    carryWeightText.text = "   Overload!  " + currentCarryWeight + "/" + maxCarryWeight;
-                }
-                else if (languageManager.currentLanguage == Language.Indonesian)
-                {
-                    carryWeightText.text = " Kelebihan beban!";
-                }
+                carryWeightText.text = "   " + Localization.Format(languageManager.currentLanguage,
+                    "\u041F\u0435\u0440\u0435\u0433\u0440\u0443\u0437\u043A\u0430!  {0}/{1}",
+                    "Overload!  {0}/{1}",
+                    "Kelebihan beban!  {0}/{1}",
+                    currentCarryWeight, maxCarryWeight);
             }
         }
         else

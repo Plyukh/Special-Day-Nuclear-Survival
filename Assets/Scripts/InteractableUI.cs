@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -37,7 +38,7 @@ public class InteractableUI : MonoBehaviour
                     var go = interactableButtons[i].gameObject;
                     go.transform.localScale = InteractableButtonHiddenScale;
                     go.SetActive(true);
-                    Text skillText = interactableButtons[i].transform.GetChild(1).GetComponent<Text>();
+                    TMP_Text skillText = interactableButtons[i].transform.GetChild(1).GetComponent<TMP_Text>();
 
                     int points = Player.FindSkill(InteractableObject.needSkill.skill).points;
 
@@ -104,7 +105,9 @@ public class InteractableUI : MonoBehaviour
             interactableButtons[0].gameObject.SetActive(true);
         }
 
-        point.GetComponent<RectTransform>().position = Camera.main.WorldToScreenPoint(InteractableObject.transform.position);
+        Vector3 screenPoint = Camera.main.WorldToScreenPoint(InteractableObject.transform.position);
+        screenPoint.z = 0f;
+        point.GetComponent<RectTransform>().position = screenPoint;
         cancel.SetActive(true);
         point.SetActive(true);
     }
