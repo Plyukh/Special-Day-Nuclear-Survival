@@ -166,6 +166,7 @@ GameObject:
   - component: {fileID: 8624496167719081070}
   - component: {fileID: 8624496167719081066}
   - component: {fileID: 8624496167719081078}
+  - component: {fileID: 8624496167719081058}
   - component: {fileID: 7720899046189095312}
   - component: {fileID: 1750046633364793377}
   m_Layer: 0
@@ -303,7 +304,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9da99a09cbb250b409639b8ad6f80bd9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  needSkill: {fileID: 0}
+  needSkill: {fileID: 8624496167719081058}
   needAttributes: {fileID: 0}
   rightUsePosition: {fileID: 8624496165943848515}
   leftUsePosition: {fileID: 8624496166086550907}
@@ -316,6 +317,28 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 9ae40b68ff30b754bb769cd5fced6599, type: 3}
   - {fileID: 8300000, guid: 84f8e358b62196442a5c27bfeefd27a9, type: 3}
   - {fileID: 8300000, guid: a2a6c5ed834874748999ca996d5c9bf1, type: 3}
+--- !u!114 &8624496167719081058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8625756277524270349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d29a26de2657f59468d4e1bddbb8b989, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sprite: {fileID: 0}
+  skill: 4
+  attributePoints: 0
+  lvlPoints: 0
+  points: 15
+  newPoints: 0
+  ruName: 
+  engName: 
+  ruDescription: 
+  engDescription: 
 --- !u!114 &7720899046189095312
 MonoBehaviour:
   m_ObjectHideFlags: 0

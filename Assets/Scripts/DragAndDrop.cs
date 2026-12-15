@@ -28,6 +28,36 @@ public class DragAndDrop : MonoBehaviour
     [HideInInspector] public bool training;
     [HideInInspector] public bool trainingSteal;
 
+    int shownStat = -1;
+
+    void Awake()
+    {
+        BindStatTooltips(weaponInfo, 0);
+        BindStatTooltips(protection, 5);
+    }
+
+    void BindStatTooltips(Animator[] stats, int indexOffset)
+    {
+        if (stats == null)
+            return;
+
+        for (int i = 0; i < stats.Length; i++)
+        {
+            if (stats[i] == null)
+                continue;
+
+            GameObject target = stats[i].gameObject;
+            Graphic[] graphics = target.GetComponentsInChildren<Graphic>(true);
+            for (int g = 0; g < graphics.Length; g++)
+                graphics[g].raycastTarget = graphics[g].gameObject == target;
+
+            StatTooltip tip = target.GetComponent<StatTooltip>();
+            if (tip == null)
+                tip = target.AddComponent<StatTooltip>();
+            tip.Bind(this, indexOffset + i);
+        }
+    }
+
     public void OnBeginDrag(Slot slot)
     {
         if (training)
@@ -581,6 +611,73 @@ public class DragAndDrop : MonoBehaviour
         }
     }
 
+    public void ShowStat(int index, RectTransform source)
+    {
+        if (infoObject == null || languageManager == null || source == null)
+            return;
+
+        shownStat = index;
+        infoObject.gameObject.SetActive(true);
+        infoObject.transform.GetChild(1).GetComponent<TMP_Text>().text = StatText.Title(languageManager.currentLanguage, index);
+        infoObject.transform.GetChild(2).GetComponent<TMP_Text>().text = StatText.Body(languageManager.currentLanguage, index);
+        SetTradeRow(false);
+        PlaceBeside(source);
+    }
+
+    public void HideStat(int index)
+    {
+        if (shownStat != index)
+            return;
+
+        shownStat = -1;
+        ShowInfo(false);
+    }
+
+    void SetTradeRow(bool visible)
+    {
+        for (int i = 3; i <= 6 && i < infoObject.childCount; i++)
+            infoObject.GetChild(i).gameObject.SetActive(visible);
+    }
+
+    void PlaceBeside(RectTransform source)
+    {
+        RectTransform parent = infoObject.parent as RectTransform;
+        if (parent == null)
+            return;
+
+        Vector3[] corners = new Vector3[4];
+        source.GetWorldCorners(corners);
+        Vector3 leftMiddle = (corners[0] + corners[1]) * 0.5f;
+
+        Canvas canvas = parent.GetComponentInParent<Canvas>();
+        Camera cam = null;
+        if (canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay)
+            cam = canvas.worldCamera != null ? canvas.worldCamera : Camera.main;
+
+        Vector2 screen = RectTransformUtility.WorldToScreenPoint(cam, leftMiddle);
+        Vector2 local;
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screen, cam, out local))
+            return;
+
+        float gap = 16f;
+        float width = infoObject.rect.width * infoObject.localScale.x;
+        float height = infoObject.rect.height * infoObject.localScale.y;
+        Vector2 desired = new Vector2(local.x - gap - width * infoObject.pivot.x, local.y);
+
+        Rect bounds = parent.rect;
+        float minX = bounds.xMin + width * infoObject.pivot.x;
+        float maxX = bounds.xMax - width * (1f - infoObject.pivot.x);
+        float minY = bounds.yMin + height * infoObject.pivot.y;
+        float maxY = bounds.yMax - height * (1f - infoObject.pivot.y);
+        desired.x = Mathf.Clamp(desired.x, minX, maxX);
+        desired.y = Mathf.Clamp(desired.y, minY, maxY);
+
+        Vector2 anchor = new Vector2(
+            Mathf.Lerp(bounds.xMin, bounds.xMax, (infoObject.anchorMin.x + infoObject.anchorMax.x) * 0.5f),
+            Mathf.Lerp(bounds.yMin, bounds.yMax, (infoObject.anchorMin.y + infoObject.anchorMax.y) * 0.5f));
+        infoObject.anchoredPosition = desired - anchor;
+    }
+
     void ShowInfo(bool Value,string Name = null, string Description = null)
     {
         infoObject.gameObject.SetActive(Value);
@@ -588,6 +685,8 @@ public class DragAndDrop : MonoBehaviour
         infoObject.transform.GetChild(2).GetComponent<TMP_Text>().text = "";
         if (Value)
         {
+            shownStat = -1;
+            SetTradeRow(true);
             infoObject.anchoredPosition = currentSlot2.infoPosition;
 
             infoObject.transform.GetChild(5).GetComponent<TMP_Text>().text = currentSlot2.item.cost.ToString();

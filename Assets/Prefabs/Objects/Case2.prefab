@@ -265,6 +265,7 @@ GameObject:
   - component: {fileID: 2844637214978199445}
   - component: {fileID: 2833010740963926002}
   - component: {fileID: 2833010740963926003}
+  - component: {fileID: 2833010740963925996}
   - component: {fileID: 2833010740963925997}
   - component: {fileID: 2833010740963925998}
   m_Layer: 7
@@ -376,7 +377,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 306dd87e2dbc006449a486bd901c18c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  needSkill: {fileID: 0}
+  needSkill: {fileID: 2833010740963925996}
   needAttributes: {fileID: 0}
   rightUsePosition: {fileID: 2572568330405580976}
   leftUsePosition: {fileID: 2572568330895526291}
@@ -385,6 +386,28 @@ MonoBehaviour:
   clickCollider: {fileID: 0}
   inventory: {fileID: 2572568330935661224}
   destroy: 0
+--- !u!114 &2833010740963925996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2823377733755363901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d29a26de2657f59468d4e1bddbb8b989, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sprite: {fileID: 0}
+  skill: 4
+  attributePoints: 0
+  lvlPoints: 0
+  points: 0
+  newPoints: 0
+  ruName: 
+  engName: 
+  ruDescription: 
+  engDescription: 
 --- !u!82 &2833010740963925997
 AudioSource:
   m_ObjectHideFlags: 0

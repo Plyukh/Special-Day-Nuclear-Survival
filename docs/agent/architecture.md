@@ -56,7 +56,7 @@
 
 `Inventory` держит `items[]`, общие `slots[]` и отдельные слоты брони, оружия, гранаты, аптечки, рюкзака. Вес: `CheckCarryWeight` / `Encumbered` (иконка через `EffectsUI.EncumberedEffect`). Деньги: `AddMoney`. Добавление: `AddItem`, `CanAdd`. NPC-инвентарь открывается как бартер (`ShowInventory(true)`).
 
-`Slot.UpdateStot` обновляет ячейку (опечатка в имени метода). Перетаскивание: `DragAndDrop`.
+`Slot.UpdateStot` обновляет ячейку (опечатка в имени метода). Перетаскивание: `DragAndDrop`. Удержание иконки характеристики оружия или защиты открывает ту же панель, что и предмет: палец на иконке — текст, отпускание — панель скрывается. Подписи берёт `StatText` через `Localization.T`. Порядок иконок оружия: урон, шанс попадания, дальность, патроны, сила. Защита — `DamageType`: Blunt, Bullet, Explosion, Ignite, Radiation.
 
 `needStrength` на предмете. Если сила ниже — штраф к шансу попадания. Перк MeleeWeapons id 1 уменьшает штраф. Перк Steal id 1 даёт +15 к шансу в темноте (или всегда, если активен Steal id 2).
 
@@ -137,7 +137,7 @@ Outline — компонент QuickOutline. Ширина 0, пока комна
 
 Портреты — отдельные камеры в RenderTexture, не второй вид на локацию. `PortraitCameras` на загрузке каждой сцены их выключает. `DialogueSystem` включает камеру NPC (`NPC Render Texture`, тег `Dialogue Camera`, только слой NPC, far 1.5) и камеру игрока (`Player Render Texture`) на время диалога и сажает камеру NPC на якорь говорящего. `Inventory.ShowInventory` включает `Inventory Camera` (`Inventory Player`) и выключает её в `CloseInventory` / `CloseInventoryButton`. Пока окно закрыто, эти камеры не рендерят. Текстуры 1024×1024: портреты в UI 250 и 700 пикселей. Не оставлять эти камеры включёнными в сцене и не поднимать размер текстур обратно к 4096.
 
-`Settings`: качество 0–2 (три URP-тира), тени, лимит FPS 30 / 60 / без лимита (`FpsTargetUnlimited = -1`, в рантайме ставится 9999), счётчик FPS, громкость музыки и звуков, язык. Миграция старого качества: ключ `Settings_QualityMigratedToUrp3Tiers`. На Android, если `Settings_QualityLevel` ещё нет, старт с тира 0 (Low), не с High из префаба `Canvas`. Масштаб кадра: Low 0.8, Medium 0.9, High 1. Уже сохранённый уровень качества не перезаписывается.
+`Settings`: качество 0–2 (три URP-тира), тени, лимит FPS 30 / 60 / без лимита (`FpsTargetUnlimited = -1`, в рантайме ставится 9999), счётчик FPS, громкость музыки и звуков, язык. Консоль SRDebugger открывается только кнопкой `Debug Console Button` в левом нижнем углу этого окна (иконка терминала). Невидимый тройной тап сверху слева и горячие клавиши выключены в `Assets/StompyRobot/SRDebugger/usr/Resources/SRDebugger/Settings.asset`. Миграция старого качества: ключ `Settings_QualityMigratedToUrp3Tiers`. На Android, если `Settings_QualityLevel` ещё нет, старт с тира 0 (Low), не с High из префаба `Canvas`. Масштаб кадра: Low 0.8, Medium 0.9, High 1. Уже сохранённый уровень качества не перезаписывается.
 
 ## UI, который легко сломать
 

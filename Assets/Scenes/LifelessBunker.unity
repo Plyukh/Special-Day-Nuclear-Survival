@@ -11020,10 +11020,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1171707652}
     - target: {fileID: 8624496167719081078, guid: 7cee0e1015e03ef4a89b701126ec9868, type: 3}
-      propertyPath: needSkill
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 8624496167719081078, guid: 7cee0e1015e03ef4a89b701126ec9868, type: 3}
       propertyPath: leftUsePosition
       value: 
       objectReference: {fileID: 914580344}
@@ -18301,10 +18297,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1437753488}
     - target: {fileID: 8624496167719081078, guid: 7cee0e1015e03ef4a89b701126ec9868, type: 3}
-      propertyPath: needSkill
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 8624496167719081078, guid: 7cee0e1015e03ef4a89b701126ec9868, type: 3}
       propertyPath: leftUsePosition
       value: 
       objectReference: {fileID: 1551675695}
@@ -19952,10 +19944,6 @@ PrefabInstance:
       propertyPath: nextRoom
       value: 
       objectReference: {fileID: 1483439016}
-    - target: {fileID: 8624496167719081078, guid: 7cee0e1015e03ef4a89b701126ec9868, type: 3}
-      propertyPath: needSkill
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 8624496167719081078, guid: 7cee0e1015e03ef4a89b701126ec9868, type: 3}
       propertyPath: leftUsePosition
       value: 
